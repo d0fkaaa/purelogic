@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page not found</title>
+<meta name="theme-color" content="#070707">
 <meta name="robots" content="noindex">
 <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,10 +31,11 @@ main a { padding: 13px 30px; border-radius: 99px; background: var(--text); color
 // Pasiklydai? Vadinasi, radai vieną paslaptį.
 try {
   if (localStorage.getItem('day') === '1') { document.documentElement.classList.add('day'); Lights.day(true); }
-  Lights.setFx(localStorage.getItem('fx') in Lights.PALETTES ? localStorage.getItem('fx') : 'aurora');
+  const fx = localStorage.getItem('fx');
+  Lights.setFx(localStorage.getItem('colour') === '1' ? (fx in Lights.PALETTES ? fx : 'aurora') : 'mono');
   const had = (localStorage.getItem('secrets') || '').split(',').filter(Boolean);
   if (!had.includes('lost')) localStorage.setItem('secrets', had.concat('lost').join(','));
-} catch (e) { Lights.setFx('aurora'); }
+} catch (e) { Lights.setFx('mono'); }
 Lights.ambient('rain');
 addEventListener('pointermove', (e) => Lights.hand(e.clientX, e.clientY, true));
 addEventListener('pointerdown', (e) => Lights.blast(e.clientX, e.clientY));
