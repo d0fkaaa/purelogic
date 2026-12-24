@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pure Logic</title>
 <meta name="description" content="Pure Logic makes SoundZ, a music player for Android and Windows, and Lumiqo, an Android app that controls your lights.">
-<meta name="theme-color" content="#070914">
+<meta name="theme-color" content="#08080c">
 <link rel="canonical" href="https://purelogic.fun/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://purelogic.fun/">
@@ -16,91 +16,94 @@
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@200..900&display=swap">
 <link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 
+<canvas id="lights" aria-hidden="true"></canvas>
+
 <header class="top">
-  <a class="brand" href="#top"><img src="img/favicon.svg" width="34" height="34" alt=""><span data-studio>Pure Logic</span></a>
+  <a class="brand" id="brand" href="#top"><img src="img/favicon.svg" width="30" height="30" alt=""><span data-studio>Pure Logic</span></a>
   <nav>
     <a href="#soundz">SoundZ</a>
     <a href="#lumiqo">Lumiqo</a>
     <a href="#install" data-t="install">How to install</a>
   </nav>
+  <button class="round" id="sound" type="button" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
   <label class="lang"><span class="sr" data-t="language">Language</span><select id="lang"><option value="en">English</option></select></label>
 </header>
 
 <main id="top">
 
-  <section class="hero">
-    <canvas id="sign" aria-hidden="true"></canvas>
-    <div class="fx" id="fx">
-      <button type="button" data-fx="aurora" aria-pressed="true"><i></i><i></i><i></i><span data-t="fxAurora">Aurora</span></button>
-      <button type="button" data-fx="candy" aria-pressed="false"><i></i><i></i><i></i><span data-t="fxCandy">Candy cane</span></button>
-      <button type="button" data-fx="fire" aria-pressed="false"><i></i><i></i><i></i><span data-t="fxFire">Fire</span></button>
-      <button type="button" data-fx="rainbow" aria-pressed="false"><i></i><i></i><i></i><span data-t="fxRainbow">Rainbow</span></button>
-      <span class="hint" data-t="hint">Press the lights to send a wave.</span>
-    </div>
+  <section class="hero" data-lights="word">
+    <p class="plain" data-studio>Pure Logic</p>
+    <button class="cord" id="cord" type="button"><svg viewBox="-120 0 240 300" width="240" height="300" aria-hidden="true"><path fill="none"/><circle r="7"/></svg></button>
+    <button class="bulb" id="bulb" type="button"></button>
     <div class="lead">
-      <div>
-        <h1 data-t="title">Apps for sound and light</h1>
-        <p data-t="intro">{studio} makes SoundZ, a music player, and Lumiqo, an app that controls your lights.</p>
+      <h1 data-t="title">Apps for sound and light</h1>
+      <p data-t="intro">{studio} makes SoundZ, a music player, and Lumiqo, an app that controls your lights.</p>
+    </div>
+    <div class="mood">
+      <div class="fx" id="fx">
+        <button type="button" data-fx="aurora" aria-pressed="true"><i></i><span data-t="fxAurora">Aurora</span></button>
+        <button type="button" data-fx="candy" aria-pressed="false"><i></i><span data-t="fxCandy">Candy cane</span></button>
+        <button type="button" data-fx="fire" aria-pressed="false"><i></i><span data-t="fxFire">Fire</span></button>
+        <button type="button" data-fx="rainbow" aria-pressed="false"><i></i><span data-t="fxRainbow">Rainbow</span></button>
+        <button type="button" data-fx="gold" aria-pressed="false" hidden><i></i><span data-t="fxGold">Gold</span></button>
       </div>
-      <div class="pick">
-        <a href="#soundz"><span class="ico s"><img src="img/soundz-logo.png" width="44" height="44" alt=""></span><span><b>SoundZ</b><small>Android, Windows</small></span></a>
-        <a href="#lumiqo"><span class="ico"><img src="img/lumiqo-logo.svg" width="56" height="56" alt=""></span><span><b>Lumiqo</b><small>Android</small></span></a>
-      </div>
+      <p class="hint" data-t="hint">Press the lights to send a wave.</p>
     </div>
   </section>
 
-  <section class="band soundz" id="soundz">
-    <div class="split">
+  <section class="app" id="soundz">
+    <div class="scene" data-lights="disc">
       <div class="text">
-        <h2>SoundZ</h2>
+        <h2 class="name">SoundZ</h2>
         <p class="big" data-t="sP">A music player for Android and Windows. Bring your playlists with you and change how everything looks.</p>
-        <h3 data-t="download">Download</h3>
+        <h3 class="sr" data-t="download">Download</h3>
         <div class="files" data-app="soundz"></div>
         <p class="note" data-t="sLang">The app is in Lithuanian for now.</p>
       </div>
-      <figure class="window">
-        <img src="img/soundz-player.jpg" width="1920" height="1200" alt="SoundZ">
-        <figcaption data-t="sample">The songs and covers in the picture are made-up samples.</figcaption>
-      </figure>
     </div>
-    <dl>
-      <div><dt data-t="sF1t">Bring your playlists</dt><dd data-t="sF1d">Import them from Spotify, YouTube, SoundCloud, Deezer or a file.</dd></div>
-      <div><dt data-t="sF2t">Your own theme</dt><dd data-t="sF2d">Change colours, fonts and effects, then share your theme as a code.</dd></div>
-      <div><dt data-t="sF3t">Songs flow together</dt><dd data-t="sF3d">The next song fades in while the last one fades out.</dd></div>
-      <div><dt data-t="sF4t">Sleep timer</dt><dd data-t="sF4d">Music stops by itself after the time you choose.</dd></div>
-    </dl>
+    <figure class="shot" data-lights="calm">
+      <div class="tilt"><img src="img/soundz-player.jpg" width="1920" height="1200" alt="SoundZ"></div>
+      <figcaption data-t="sample">The songs and covers in the picture are made-up samples.</figcaption>
+    </figure>
+    <ul class="steps">
+      <li data-lights="note"><h3 data-t="sF1t">Bring your playlists</h3><p data-t="sF1d">Import them from Spotify, YouTube, SoundCloud, Deezer or a file.</p></li>
+      <li data-lights="theme"><h3 data-t="sF2t">Your own theme</h3><p data-t="sF2d">Change colours, fonts and effects, then share your theme as a code.</p></li>
+      <li data-lights="fade"><h3 data-t="sF3t">Songs flow together</h3><p data-t="sF3d">The next song fades in while the last one fades out.</p></li>
+      <li data-lights="moon"><h3 data-t="sF4t">Sleep timer</h3><p data-t="sF4d">Music stops by itself after the time you choose.</p></li>
+    </ul>
   </section>
 
-  <section class="band lumiqo" id="lumiqo">
-    <div class="split">
+  <section class="app" id="lumiqo">
+    <div class="scene" data-lights="tree">
       <div class="text">
-        <h2>Lumiqo</h2>
+        <h2 class="name">Lumiqo</h2>
         <p class="big" data-t="lP">Controls the lights at home from your Android phone: Lumiqo and Twinkly lights and many LED strips.</p>
-        <h3 data-t="download">Download</h3>
+        <h3 class="sr" data-t="download">Download</h3>
         <div class="files" data-app="lumiqo"></div>
         <p class="note" data-t="lLang">The app is in English and Lithuanian.</p>
         <p class="note" data-t="lPriv">No ads, no tracking and no Lumiqo server.</p>
       </div>
-      <div class="phones">
-        <img src="img/lumiqo-gallery.jpg" width="480" height="1067" alt="">
-        <img src="img/lumiqo-control.jpg" width="480" height="1067" alt="Lumiqo">
-        <img src="img/lumiqo-scan.jpg" width="480" height="1067" alt="">
-      </div>
     </div>
-    <dl>
-      <div><dt data-t="lF1t">Scan with the camera</dt><dd data-t="lF1d">The phone finds where every bulb is, so effects move the right way.</dd></div>
-      <div><dt data-t="lF2t">Lights that follow music</dt><dd data-t="lF2d">The phone listens to the music in the room. The sound is not recorded.</dd></div>
-      <div><dt data-t="lF3t">Your own effects</dt><dd data-t="lF3d">Pick a pattern and colours, or paint the lights with your finger.</dd></div>
-      <div><dt data-t="lF4t">All lights together</dt><dd data-t="lF4d">The tree, the window and the shelf can play one effect.</dd></div>
-    </dl>
+    <div class="phones" data-lights="calm">
+      <img src="img/lumiqo-gallery.jpg" width="480" height="1067" alt="" loading="lazy">
+      <img src="img/lumiqo-control.jpg" width="480" height="1067" alt="Lumiqo" loading="lazy">
+      <img src="img/lumiqo-scan.jpg" width="480" height="1067" alt="" loading="lazy">
+    </div>
+    <ul class="steps">
+      <li data-lights="scan"><h3 data-t="lF1t">Scan with the camera</h3><p data-t="lF1d">The phone finds where every bulb is, so effects move the right way.</p></li>
+      <li data-lights="bars"><h3 data-t="lF2t">Lights that follow music</h3><p data-t="lF2d">The phone listens to the music in the room. The sound is not recorded.</p></li>
+      <li data-lights="paint"><h3 data-t="lF3t">Your own effects</h3><p data-t="lF3d">Pick a pattern and colours, or paint the lights with your finger.</p></li>
+      <li data-lights="room"><h3 data-t="lF4t">All lights together</h3><p data-t="lF4d">The tree, the window and the shelf can play one effect.</p></li>
+    </ul>
   </section>
 
-  <section class="band install" id="install">
+  <section class="install" id="install" data-lights="calm">
     <h2 data-t="install">How to install</h2>
     <div class="ways">
       <div>
@@ -126,18 +129,66 @@
 
 </main>
 
-<footer>
-  <p data-t="legal">SoundZ and Lumiqo are independent apps. They are not made by or connected with Spotify, YouTube, SoundCloud, Deezer or Twinkly.</p>
-  <p>© <span id="year">2026</span> <span data-studio>Pure Logic</span></p>
+<footer data-lights="word">
+  <button class="row" id="row" type="button"></button>
+  <div class="small">
+    <p data-t="legal">SoundZ and Lumiqo are independent apps. They are not made by or connected with Spotify, YouTube, SoundCloud, Deezer or Twinkly.</p>
+    <p class="copy">© <button type="button" id="year">2026</button> <span data-studio>Pure Logic</span></p>
+  </div>
 </footer>
 
-<!-- Atsarginiai tekstai, kuriuos naudoja atsisiuntimo mygtukai -->
-<span hidden data-t="soon">Coming soon</span>
-<span hidden data-t="setup">Installer</span>
-<span hidden data-t="portable">Works without installing</span>
+<!-- Paslaptys -->
+<div id="dark" aria-hidden="true"></div>
+<div id="says" aria-live="polite"><button id="toast" type="button" hidden><i></i><span data-t="found">Secret found</span><b></b></button></div>
+
+<dialog id="secrets">
+  <form method="dialog">
+    <header><h2 data-t="secrets">Secrets</h2><b id="count"></b><button class="round x" value="close" data-label="close" formnovalidate></button></header>
+    <ul id="list"></ul>
+    <p id="won" data-t="allFound" hidden>All found. Gold lights are yours.</p>
+    <label><span class="sr" data-t="typeHere">Type here</span><input id="word" type="text" maxlength="18" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"></label>
+  </form>
+</dialog>
+
+<dialog id="puzzle">
+  <form method="dialog">
+    <header><p data-t="puzzle">Each light also switches the lights next to it. Turn them all on.</p><button class="round x" value="close" data-label="close"></button></header>
+    <div id="cells"></div>
+  </form>
+</dialog>
+
+<div id="game" hidden><b id="score">0</b><button class="round x" id="quit" type="button" data-label="close"></button></div>
+
+<!-- Tekstai, kuriuos naudoja mygtukai ir paslaptys -->
+<div hidden>
+  <span data-t="soon">Coming soon</span>
+  <span data-t="setup">Installer</span>
+  <span data-t="portable">Works without installing</span>
+  <span data-t="sound">Sound</span>
+  <span data-t="close">Close</span>
+  <span data-t="hBulb">One of the lights is loose.</span>
+  <span data-t="hSay">Type any word.</span>
+  <span data-t="hCord">Something is hanging from the top.</span>
+  <span data-t="hNova">Hold the lights and don’t let go.</span>
+  <span data-t="hBlackout">Press the logo five times.</span>
+  <span data-t="hShake">Shake the lights off the wall.</span>
+  <span data-t="hSleep">Do nothing for one minute.</span>
+  <span data-t="hAway">Go to another tab, then come back.</span>
+  <span data-t="hSnake">An old cheat code: ↑↑↓↓←→←→BA. Or type “snake”.</span>
+  <span data-t="hTwinkle">Number keys are notes. Play 1155665.</span>
+  <span data-t="hLogic">One small light in the footer speaks Morse code.</span>
+  <span data-t="hDisco">Type the name of a dance party from the seventies.</span>
+  <span data-t="hGravity">Type what Newton found under an apple tree.</span>
+  <span data-t="hClock">Press the year.</span>
+  <span data-t="hNight">Visit after midnight.</span>
+  <span data-t="hLost">Open a page that does not exist.</span>
+</div>
 
 <script src="js/config.js"></script>
 <script src="js/languages.js"></script>
+<script src="js/lights.js"></script>
+<script src="js/sound.js"></script>
 <script src="js/main.js"></script>
+<script src="js/secrets.js"></script>
 </body>
 </html>

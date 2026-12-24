@@ -4,16 +4,39 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page not found</title>
+<meta name="robots" content="noindex">
 <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@200..900&display=swap">
+<link rel="stylesheet" href="/css/style.css">
 <style>
-body { margin: 0; min-height: 100vh; display: grid; place-content: center; justify-items: center; gap: 18px; padding: 24px; text-align: center; background: #070914; color: #e8edf8; font: 18px/1.5 "Segoe UI", system-ui, sans-serif; }
-h1 { margin: 0; font-size: 40px; line-height: 1.1; }
-a { color: #070914; background: #4fe3c1; padding: 12px 24px; border-radius: 99px; text-decoration: none; font-weight: 600; }
+main { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 22px; padding: 24px 24px 12vh; text-align: center; }
+h1 { position: relative; isolation: isolate; font-size: clamp(22px, 2.6vw, 36px); }
+h1::before { content: ""; position: absolute; z-index: -1; inset: -40px -90px; background: radial-gradient(closest-side, var(--bg) 55%, transparent); }
+main a { padding: 13px 30px; border-radius: 99px; background: var(--text); color: var(--bg); text-decoration: none; font-weight: 600; }
 </style>
 </head>
 <body>
-<img src="/img/favicon.svg" width="72" height="72" alt="">
-<h1>Page not found</h1>
-<a href="/">Pure Logic</a>
+<canvas id="lights" aria-hidden="true"></canvas>
+<main>
+  <h1>Page not found</h1>
+  <a href="/">Pure Logic</a>
+</main>
+<script src="/js/config.js"></script>
+<script>SITE.sign = '404';</script>
+<script src="/js/lights.js"></script>
+<script>
+// Pasiklydai? Vadinasi, radai vieną paslaptį.
+try {
+  if (localStorage.getItem('day') === '1') { document.documentElement.classList.add('day'); Lights.day(true); }
+  Lights.setFx(localStorage.getItem('fx') in Lights.PALETTES ? localStorage.getItem('fx') : 'aurora');
+  const had = (localStorage.getItem('secrets') || '').split(',').filter(Boolean);
+  if (!had.includes('lost')) localStorage.setItem('secrets', had.concat('lost').join(','));
+} catch (e) { Lights.setFx('aurora'); }
+Lights.ambient('rain');
+addEventListener('pointermove', (e) => Lights.hand(e.clientX, e.clientY, true));
+addEventListener('pointerdown', (e) => Lights.blast(e.clientX, e.clientY));
+</script>
 </body>
 </html>
