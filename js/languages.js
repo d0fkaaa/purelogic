@@ -9,6 +9,9 @@ const TEXT_KEYS = [
   'sP', 'sF1t', 'sF1d', 'sF2t', 'sF2d', 'sF3t', 'sF3d', 'sF4t', 'sF4d', 'sLang', 'sample', 'setup', 'portable',
   'lP', 'lF1t', 'lF1d', 'lF2t', 'lF2d', 'lF3t', 'lF3d', 'lF4t', 'lF4d', 'lPriv', 'lLang',
   'a1', 'a2', 'a3', 'w1', 'w2', 'w3', 'reqA', 'reqW', 'legal', 'soon',
+  // paslaptys
+  'secrets', 'found', 'typeHere', 'allFound', 'sound', 'close', 'fxGold', 'puzzle',
+  'hBulb', 'hSay', 'hCord', 'hNova', 'hBlackout', 'hShake', 'hSleep', 'hAway', 'hSnake', 'hTwinkle', 'hLogic', 'hDisco', 'hGravity', 'hClock', 'hNight', 'hLost',
 ];
 
 const LANGUAGES = {
@@ -58,7 +61,31 @@ Pasirink aplanką ir užbaik diegimą.
 Reikia Android 7.0 arba naujesnės versijos.
 Reikia 64 bitų Windows 10 arba naujesnės versijos.
 SoundZ ir Lumiqo yra nepriklausomos programėlės. Jų nesukūrė Spotify, YouTube, SoundCloud, Deezer ar Twinkly ir jos su šiomis įmonėmis nesusijusios.
-Netrukus` },
+Netrukus
+Paslaptys
+Paslaptis rasta
+Rašyk čia
+Radai viską. Auksinės lemputės tavo.
+Garsas
+Uždaryti
+Auksas
+Kiekviena lemputė perjungia ir šalia esančias. Įjunk visas.
+Viena lemputė atsilaisvinusi.
+Parašyk bet kokį žodį.
+Kažkas kabo iš viršaus.
+Laikyk paspaudęs lemputes ir nepaleisk.
+Penkis kartus paspausk logotipą.
+Nukratyk lemputes nuo sienos.
+Vieną minutę nieko nedaryk.
+Nueik į kitą kortelę ir sugrįžk.
+Senas slaptas kodas: ↑↑↓↓←→←→BA. Arba parašyk „snake“.
+Skaičių klavišai yra natos. Pagrok 1155665.
+Viena maža lemputė puslapio apačioje kalba Morzės abėcėle.
+Parašyk, kaip vadinosi aštuntojo dešimtmečio šokių vakarėliai.
+Parašyk, ką Niutonas atrado po obelimi.
+Paspausk metus.
+Užsuk po vidurnakčio.
+Atidaryk puslapį, kurio nėra.` },
 
   lv: { name: 'Latviešu', text: `
 Lietotnes skaņai un gaismai
@@ -104,7 +131,31 @@ Izvēlies mapi un pabeidz instalēšanu.
 Nepieciešama Android 7.0 vai jaunāka versija.
 Nepieciešama 64 bitu Windows 10 vai jaunāka versija.
 SoundZ un Lumiqo ir neatkarīgas lietotnes. Tās nav veidojuši Spotify, YouTube, SoundCloud, Deezer vai Twinkly, un tās nav ar tiem saistītas.
-Drīzumā` },
+Drīzumā
+Noslēpumi
+Noslēpums atrasts
+Raksti šeit
+Viss atrasts. Zelta lampiņas ir tavas.
+Skaņa
+Aizvērt
+Zelts
+Katra lampiņa pārslēdz arī blakus esošās. Ieslēdz visas.
+Viena lampiņa ir vaļīga.
+Uzraksti jebkuru vārdu.
+Kaut kas karājas no augšas.
+Turi lampiņas nospiestas un nelaid vaļā.
+Piespied logotipu piecas reizes.
+Nokrati lampiņas no sienas.
+Vienu minūti nedari neko.
+Aizej uz citu cilni un atgriezies.
+Vecs slepenais kods: ↑↑↓↓←→←→BA. Vai uzraksti “snake”.
+Ciparu taustiņi ir notis. Nospēlē 1155665.
+Viena maza lampiņa lapas apakšā runā Morzes ābecē.
+Uzraksti, kā sauca septiņdesmito gadu deju ballītes.
+Uzraksti, ko Ņūtons atklāja zem ābeles.
+Piespied gadu.
+Ienāc pēc pusnakts.
+Atver lapu, kuras nav.` },
 
   et: { name: 'Eesti', text: `
 Rakendused heli ja valguse jaoks
@@ -150,7 +201,31 @@ Vali kaust ja lõpeta paigaldamine.
 Vajab Android 7.0 või uuemat.
 Vajab 64-bitist Windows 10 või uuemat.
 SoundZ ja Lumiqo on sõltumatud rakendused. Neid ei ole teinud Spotify, YouTube, SoundCloud, Deezer ega Twinkly ning need pole nendega seotud.
-Varsti` },
+Varsti
+Saladused
+Saladus leitud
+Kirjuta siia
+Kõik leitud. Kuldsed tuled on sinu.
+Heli
+Sulge
+Kuld
+Iga tuli lülitab ka kõrvalolevaid. Pane kõik põlema.
+Üks tuluke on lahti.
+Kirjuta ükskõik mis sõna.
+Midagi ripub ülevalt.
+Hoia tulukesi all ja ära lase lahti.
+Vajuta logole viis korda.
+Raputa tulukesed seinalt maha.
+Ära tee minut aega midagi.
+Mine teisele vahelehele ja tule tagasi.
+Vana salakood: ↑↑↓↓←→←→BA. Või kirjuta „snake“.
+Numbriklahvid on noodid. Mängi 1155665.
+Üks väike tuluke lehe allosas räägib morsekoodis.
+Kirjuta, kuidas nimetati seitsmekümnendate tantsupidu.
+Kirjuta, mille Newton õunapuu all avastas.
+Vajuta aastaarvule.
+Tule pärast südaööd.
+Ava leht, mida pole olemas.` },
 
   pl: { name: 'Polski', text: `
 Aplikacje do dźwięku i światła
@@ -196,7 +271,31 @@ Wybierz folder i dokończ instalację.
 Wymaga Androida 7.0 lub nowszego.
 Wymaga 64-bitowego systemu Windows 10 lub nowszego.
 SoundZ i Lumiqo to niezależne aplikacje. Nie stworzyły ich firmy Spotify, YouTube, SoundCloud, Deezer ani Twinkly i nie są one z nimi powiązane.
-Wkrótce` },
+Wkrótce
+Sekrety
+Znaleziono sekret
+Pisz tutaj
+Wszystko znalezione. Złote światła są twoje.
+Dźwięk
+Zamknij
+Złoto
+Każda lampka przełącza też sąsiednie. Zapal wszystkie.
+Jedna lampka jest poluzowana.
+Napisz dowolne słowo.
+Coś zwisa z góry.
+Przytrzymaj lampki i nie puszczaj.
+Naciśnij logo pięć razy.
+Strząśnij lampki ze ściany.
+Przez minutę nic nie rób.
+Przejdź na inną kartę i wróć.
+Stary tajny kod: ↑↑↓↓←→←→BA. Albo napisz „snake”.
+Klawisze z cyframi to nuty. Zagraj 1155665.
+Jedna mała lampka na dole strony mówi alfabetem Morse’a.
+Napisz, jak nazywały się imprezy taneczne z lat siedemdziesiątych.
+Napisz, co Newton odkrył pod jabłonią.
+Naciśnij rok.
+Zajrzyj po północy.
+Otwórz stronę, która nie istnieje.` },
 
   de: { name: 'Deutsch', text: `
 Apps für Klang und Licht
@@ -242,7 +341,31 @@ Wähle einen Ordner und schließe die Installation ab.
 Benötigt Android 7.0 oder neuer.
 Benötigt Windows 10 (64 Bit) oder neuer.
 SoundZ und Lumiqo sind unabhängige Apps. Sie stammen nicht von Spotify, YouTube, SoundCloud, Deezer oder Twinkly und stehen nicht mit ihnen in Verbindung.
-Demnächst` },
+Demnächst
+Geheimnisse
+Geheimnis gefunden
+Hier schreiben
+Alles gefunden. Die goldenen Lichter gehören dir.
+Ton
+Schließen
+Gold
+Jedes Licht schaltet auch die Lichter daneben um. Schalte alle ein.
+Eines der Lichter sitzt locker.
+Schreib irgendein Wort.
+Etwas hängt von oben herab.
+Halte die Lichter gedrückt und lass nicht los.
+Drück fünfmal auf das Logo.
+Schüttle die Lichter von der Wand.
+Tu eine Minute lang nichts.
+Wechsle in einen anderen Tab und komm zurück.
+Ein alter Geheimcode: ↑↑↓↓←→←→BA. Oder schreib „snake“.
+Die Zifferntasten sind Noten. Spiel 1155665.
+Ein kleines Licht ganz unten spricht Morsecode.
+Schreib, wie Tanzpartys in den Siebzigern hießen.
+Schreib, was Newton unter dem Apfelbaum entdeckte.
+Drück auf die Jahreszahl.
+Komm nach Mitternacht vorbei.
+Öffne eine Seite, die es nicht gibt.` },
 
   fr: { name: 'Français', text: `
 Des applis pour le son et la lumière
@@ -288,7 +411,31 @@ Choisissez un dossier et terminez l’installation.
 Nécessite Android 7.0 ou plus récent.
 Nécessite Windows 10 64 bits ou plus récent.
 SoundZ et Lumiqo sont des applis indépendantes. Elles ne sont ni créées par Spotify, YouTube, SoundCloud, Deezer ou Twinkly, ni liées à ces entreprises.
-Bientôt` },
+Bientôt
+Secrets
+Secret trouvé
+Écris ici
+Tout est trouvé. Les lumières dorées sont à toi.
+Son
+Fermer
+Or
+Chaque lumière change aussi ses voisines. Allume-les toutes.
+Une des lumières est mal vissée.
+Écris n’importe quel mot.
+Quelque chose pend d’en haut.
+Appuie sur les lumières et ne lâche pas.
+Appuie cinq fois sur le logo.
+Secoue les lumières pour les décrocher du mur.
+Ne fais rien pendant une minute.
+Va sur un autre onglet, puis reviens.
+Un vieux code secret : ↑↑↓↓←→←→BA. Ou écris « snake ».
+Les touches de chiffres sont des notes. Joue 1155665.
+Une petite lumière en bas de page parle en morse.
+Écris le nom des soirées dansantes des années soixante-dix.
+Écris ce que Newton a découvert sous un pommier.
+Appuie sur l’année.
+Passe après minuit.
+Ouvre une page qui n’existe pas.` },
 
   es: { name: 'Español', text: `
 Apps para el sonido y la luz
@@ -334,7 +481,31 @@ Elige una carpeta y termina la instalación.
 Requiere Android 7.0 o posterior.
 Requiere Windows 10 de 64 bits o posterior.
 SoundZ y Lumiqo son apps independientes. No están creadas por Spotify, YouTube, SoundCloud, Deezer ni Twinkly, ni tienen relación con ellos.
-Próximamente` },
+Próximamente
+Secretos
+Secreto encontrado
+Escribe aquí
+Lo encontraste todo. Las luces doradas son tuyas.
+Sonido
+Cerrar
+Oro
+Cada luz también cambia las de al lado. Enciéndelas todas.
+Una de las luces está floja.
+Escribe cualquier palabra.
+Algo cuelga desde arriba.
+Mantén pulsadas las luces y no las sueltes.
+Pulsa el logo cinco veces.
+Sacude las luces hasta que caigan de la pared.
+No hagas nada durante un minuto.
+Ve a otra pestaña y vuelve.
+Un viejo código secreto: ↑↑↓↓←→←→BA. O escribe «snake».
+Las teclas de números son notas. Toca 1155665.
+Una lucecita al pie de la página habla en código morse.
+Escribe cómo se llamaban las fiestas de baile de los setenta.
+Escribe lo que Newton descubrió bajo un manzano.
+Pulsa el año.
+Ven después de medianoche.
+Abre una página que no existe.` },
 
   pt: { name: 'Português', text: `
 Apps para som e luz
@@ -380,7 +551,31 @@ Escolha uma pasta e conclua a instalação.
 Requer Android 7.0 ou mais recente.
 Requer Windows 10 de 64 bits ou mais recente.
 SoundZ e Lumiqo são apps independentes. Não foram criadas por Spotify, YouTube, SoundCloud, Deezer ou Twinkly, nem têm ligação a eles.
-Em breve` },
+Em breve
+Segredos
+Segredo encontrado
+Escreve aqui
+Encontraste tudo. As luzes douradas são tuas.
+Som
+Fechar
+Ouro
+Cada luz também muda as do lado. Acende-as todas.
+Uma das luzes está solta.
+Escreve uma palavra qualquer.
+Há algo pendurado lá em cima.
+Carrega nas luzes e não largues.
+Carrega cinco vezes no logótipo.
+Sacode as luzes da parede.
+Não faças nada durante um minuto.
+Vai a outro separador e volta.
+Um velho código secreto: ↑↑↓↓←→←→BA. Ou escreve “snake”.
+As teclas dos números são notas. Toca 1155665.
+Uma luzinha no fundo da página fala em código Morse.
+Escreve como se chamavam as festas de dança dos anos setenta.
+Escreve o que Newton descobriu debaixo de uma macieira.
+Carrega no ano.
+Passa por cá depois da meia-noite.
+Abre uma página que não existe.` },
 
   it: { name: 'Italiano', text: `
 App per il suono e la luce
@@ -426,7 +621,31 @@ Scegli una cartella e completa l’installazione.
 Richiede Android 7.0 o successivo.
 Richiede Windows 10 a 64 bit o successivo.
 SoundZ e Lumiqo sono app indipendenti. Non sono create da Spotify, YouTube, SoundCloud, Deezer o Twinkly, né collegate a loro.
-Prossimamente` },
+Prossimamente
+Segreti
+Segreto trovato
+Scrivi qui
+Hai trovato tutto. Le luci dorate sono tue.
+Suono
+Chiudi
+Oro
+Ogni luce cambia anche quelle accanto. Accendile tutte.
+Una delle luci è allentata.
+Scrivi una parola qualsiasi.
+Qualcosa pende dall’alto.
+Tieni premute le luci e non lasciarle.
+Premi il logo cinque volte.
+Scuoti le luci giù dal muro.
+Non fare nulla per un minuto.
+Vai in un’altra scheda e poi torna.
+Un vecchio codice segreto: ↑↑↓↓←→←→BA. Oppure scrivi “snake”.
+I tasti dei numeri sono note. Suona 1155665.
+Una piccola luce in fondo alla pagina parla in codice Morse.
+Scrivi come si chiamavano le feste da ballo degli anni Settanta.
+Scrivi che cosa scoprì Newton sotto un melo.
+Premi l’anno.
+Torna dopo mezzanotte.
+Apri una pagina che non esiste.` },
 
   nl: { name: 'Nederlands', text: `
 Apps voor geluid en licht
@@ -472,7 +691,31 @@ Kies een map en rond de installatie af.
 Vereist Android 7.0 of nieuwer.
 Vereist 64-bits Windows 10 of nieuwer.
 SoundZ en Lumiqo zijn onafhankelijke apps. Ze zijn niet gemaakt door en niet verbonden met Spotify, YouTube, SoundCloud, Deezer of Twinkly.
-Binnenkort` },
+Binnenkort
+Geheimen
+Geheim gevonden
+Typ hier
+Alles gevonden. De gouden lampjes zijn van jou.
+Geluid
+Sluiten
+Goud
+Elk lampje schakelt ook de lampjes ernaast. Zet ze allemaal aan.
+Een van de lampjes zit los.
+Typ een willekeurig woord.
+Er hangt iets aan de bovenkant.
+Houd de lampjes ingedrukt en laat niet los.
+Druk vijf keer op het logo.
+Schud de lampjes van de muur.
+Doe een minuut lang niets.
+Ga naar een ander tabblad en kom terug.
+Een oude geheime code: ↑↑↓↓←→←→BA. Of typ “snake”.
+De cijfertoetsen zijn noten. Speel 1155665.
+Eén klein lampje onderaan de pagina spreekt morse.
+Typ hoe dansfeesten in de jaren zeventig heetten.
+Typ wat Newton onder een appelboom ontdekte.
+Druk op het jaartal.
+Kom na middernacht langs.
+Open een pagina die niet bestaat.` },
 
   sv: { name: 'Svenska', text: `
 Appar för ljud och ljus
@@ -518,7 +761,31 @@ Välj en mapp och slutför installationen.
 Kräver Android 7.0 eller nyare.
 Kräver 64-bitars Windows 10 eller nyare.
 SoundZ och Lumiqo är fristående appar. De är inte gjorda av eller kopplade till Spotify, YouTube, SoundCloud, Deezer eller Twinkly.
-Kommer snart` },
+Kommer snart
+Hemligheter
+Hemlighet hittad
+Skriv här
+Allt är hittat. De gyllene lamporna är dina.
+Ljud
+Stäng
+Guld
+Varje lampa ändrar också lamporna bredvid. Tänd alla.
+En av lamporna sitter löst.
+Skriv vilket ord som helst.
+Något hänger där uppe.
+Håll in lamporna och släpp inte.
+Tryck fem gånger på logotypen.
+Skaka ner lamporna från väggen.
+Gör ingenting i en minut.
+Gå till en annan flik och kom tillbaka.
+En gammal hemlig kod: ↑↑↓↓←→←→BA. Eller skriv ”snake”.
+Siffertangenterna är toner. Spela 1155665.
+En liten lampa längst ner talar morse.
+Skriv vad dansfesterna på sjuttiotalet kallades.
+Skriv vad Newton upptäckte under ett äppelträd.
+Tryck på årtalet.
+Kom hit efter midnatt.
+Öppna en sida som inte finns.` },
 
   no: { name: 'Norsk', text: `
 Apper for lyd og lys
@@ -564,7 +831,31 @@ Velg en mappe og fullfør installasjonen.
 Krever Android 7.0 eller nyere.
 Krever 64-biters Windows 10 eller nyere.
 SoundZ og Lumiqo er uavhengige apper. De er ikke laget av eller knyttet til Spotify, YouTube, SoundCloud, Deezer eller Twinkly.
-Kommer snart` },
+Kommer snart
+Hemmeligheter
+Hemmelighet funnet
+Skriv her
+Alt er funnet. De gylne lysene er dine.
+Lyd
+Lukk
+Gull
+Hvert lys endrer også lysene ved siden av. Slå på alle.
+Ett av lysene sitter løst.
+Skriv et hvilket som helst ord.
+Noe henger ned fra toppen.
+Hold inne lysene og ikke slipp.
+Trykk fem ganger på logoen.
+Rist lysene ned fra veggen.
+Ikke gjør noe i ett minutt.
+Gå til en annen fane og kom tilbake.
+En gammel hemmelig kode: ↑↑↓↓←→←→BA. Eller skriv «snake».
+Talltastene er toner. Spill 1155665.
+Et lite lys nederst på siden snakker morse.
+Skriv hva dansefestene på syttitallet het.
+Skriv hva Newton oppdaget under et epletre.
+Trykk på årstallet.
+Kom innom etter midnatt.
+Åpne en side som ikke finnes.` },
 
   fi: { name: 'Suomi', text: `
 Sovelluksia äänelle ja valolle
@@ -610,7 +901,31 @@ Valitse kansio ja viimeistele asennus.
 Vaatii Android 7.0:n tai uudemman.
 Vaatii 64-bittisen Windows 10:n tai uudemman.
 SoundZ ja Lumiqo ovat itsenäisiä sovelluksia. Spotify, YouTube, SoundCloud, Deezer tai Twinkly eivät ole tehneet niitä eivätkä liity niihin.
-Tulossa pian` },
+Tulossa pian
+Salaisuudet
+Salaisuus löytyi
+Kirjoita tähän
+Kaikki löytyi. Kultaiset valot ovat sinun.
+Ääni
+Sulje
+Kulta
+Jokainen valo vaihtaa myös viereiset valot. Sytytä kaikki.
+Yksi valoista on löysällä.
+Kirjoita mikä tahansa sana.
+Ylhäällä roikkuu jotain.
+Pidä valoja painettuna äläkä päästä irti.
+Paina logoa viisi kertaa.
+Ravista valot alas seinältä.
+Älä tee mitään minuuttiin.
+Käy toisella välilehdellä ja palaa takaisin.
+Vanha salainen koodi: ↑↑↓↓←→←→BA. Tai kirjoita ”snake”.
+Numeronäppäimet ovat nuotteja. Soita 1155665.
+Yksi pieni valo sivun alareunassa puhuu morsea.
+Kirjoita, millaisissa tanssibileissä käytiin 70-luvulla.
+Kirjoita, mitä Newton keksi omenapuun alla.
+Paina vuosilukua.
+Tule käymään keskiyön jälkeen.
+Avaa sivu, jota ei ole olemassa.` },
 
   cs: { name: 'Čeština', text: `
 Aplikace pro zvuk a světlo
@@ -656,7 +971,31 @@ Vyber složku a dokonči instalaci.
 Vyžaduje Android 7.0 nebo novější.
 Vyžaduje 64bitový Windows 10 nebo novější.
 SoundZ a Lumiqo jsou nezávislé aplikace. Nevytvořily je společnosti Spotify, YouTube, SoundCloud, Deezer ani Twinkly a nejsou s nimi spojené.
-Již brzy` },
+Již brzy
+Tajemství
+Tajemství nalezeno
+Piš sem
+Všechno nalezeno. Zlatá světla jsou tvoje.
+Zvuk
+Zavřít
+Zlato
+Každé světlo přepne i ta vedle. Rozsviť všechna.
+Jedno světýlko je uvolněné.
+Napiš libovolné slovo.
+Něco visí shora.
+Podrž světýlka a nepouštěj.
+Pětkrát stiskni logo.
+Setřes světýlka ze zdi.
+Minutu nic nedělej.
+Přejdi na jinou kartu a vrať se.
+Starý tajný kód: ↑↑↓↓←→←→BA. Nebo napiš „snake“.
+Klávesy s čísly jsou noty. Zahraj 1155665.
+Jedno malé světýlko dole na stránce mluví morseovkou.
+Napiš, jak se říkalo tanečním večírkům v sedmdesátých letech.
+Napiš, co Newton objevil pod jabloní.
+Stiskni letopočet.
+Přijď po půlnoci.
+Otevři stránku, která neexistuje.` },
 
   uk: { name: 'Українська', text: `
 Застосунки для звуку і світла
@@ -702,7 +1041,31 @@ Windows може показати попередження, бо застосу�
 Потрібен Android 7.0 або новіший.
 Потрібна 64-розрядна Windows 10 або новіша.
 SoundZ і Lumiqo є незалежними застосунками. Їх не створювали Spotify, YouTube, SoundCloud, Deezer чи Twinkly, і вони з ними не пов’язані.
-Незабаром` },
+Незабаром
+Секрети
+Секрет знайдено
+Пиши тут
+Усе знайдено. Золоті вогники твої.
+Звук
+Закрити
+Золото
+Кожен вогник перемикає і сусідні. Увімкни всі.
+Один із вогників розхитався.
+Напиши будь-яке слово.
+Щось звисає згори.
+Затисни вогники й не відпускай.
+Натисни на логотип п’ять разів.
+Струси вогники зі стіни.
+Хвилину нічого не роби.
+Перейди на іншу вкладку й повернися.
+Старий секретний код: ↑↑↓↓←→←→BA. Або напиши «snake».
+Клавіші з цифрами — це ноти. Зіграй 1155665.
+Один маленький вогник унизу сторінки говорить азбукою Морзе.
+Напиши, як називали танцювальні вечірки сімдесятих.
+Напиши, що Ньютон відкрив під яблунею.
+Натисни на рік.
+Завітай після півночі.
+Відкрий сторінку, якої не існує.` },
 
   ru: { name: 'Русский', text: `
 Приложения для звука и света
@@ -748,7 +1111,31 @@ Windows может показать предупреждение, потому �
 Нужен Android 7.0 или новее.
 Нужна 64-разрядная Windows 10 или новее.
 SoundZ и Lumiqo являются независимыми приложениями. Их не создавали Spotify, YouTube, SoundCloud, Deezer или Twinkly, и они с ними не связаны.
-Скоро` },
+Скоро
+Секреты
+Секрет найден
+Пиши здесь
+Всё найдено. Золотые огоньки твои.
+Звук
+Закрыть
+Золото
+Каждый огонёк переключает и соседние. Включи все.
+Один из огоньков разболтался.
+Напиши любое слово.
+Что-то свисает сверху.
+Зажми огоньки и не отпускай.
+Нажми на логотип пять раз.
+Стряхни огоньки со стены.
+Минуту ничего не делай.
+Перейди на другую вкладку и вернись.
+Старый секретный код: ↑↑↓↓←→←→BA. Или напиши «snake».
+Клавиши с цифрами — это ноты. Сыграй 1155665.
+Один маленький огонёк внизу страницы говорит азбукой Морзе.
+Напиши, как назывались танцевальные вечеринки семидесятых.
+Напиши, что Ньютон открыл под яблоней.
+Нажми на год.
+Загляни после полуночи.
+Открой страницу, которой не существует.` },
 
   tr: { name: 'Türkçe', text: `
 Ses ve ışık için uygulamalar
@@ -794,7 +1181,31 @@ Bir klasör seç ve kurulumu tamamla.
 Android 7.0 veya üstü gerekir.
 64 bit Windows 10 veya üstü gerekir.
 SoundZ ve Lumiqo bağımsız uygulamalardır. Spotify, YouTube, SoundCloud, Deezer veya Twinkly tarafından yapılmamıştır ve onlarla bağlantılı değildir.
-Yakında` },
+Yakında
+Sırlar
+Sır bulundu
+Buraya yaz
+Hepsini buldun. Altın ışıklar senin.
+Ses
+Kapat
+Altın
+Her ışık yanındakileri de değiştirir. Hepsini yak.
+Işıklardan biri gevşemiş.
+Herhangi bir kelime yaz.
+Yukarıdan bir şey sarkıyor.
+Işıklara basılı tut ve bırakma.
+Logoya beş kez bas.
+Işıkları silkeleyip duvardan düşür.
+Bir dakika boyunca hiçbir şey yapma.
+Başka bir sekmeye git, sonra geri dön.
+Eski bir gizli kod: ↑↑↓↓←→←→BA. Ya da “snake” yaz.
+Rakam tuşları birer nota. 1155665 çal.
+Sayfanın altındaki küçük bir ışık Mors alfabesiyle konuşuyor.
+Yetmişlerin dans partilerine ne dendiğini yaz.
+Newton’ın elma ağacının altında ne keşfettiğini yaz.
+Yıla bas.
+Gece yarısından sonra uğra.
+Var olmayan bir sayfa aç.` },
 
   ar: { name: 'العربية', text: `
 تطبيقات للصوت والضوء
@@ -840,7 +1251,31 @@ Yakında` },
 يتطلب Android 7.0 أو أحدث.
 يتطلب Windows 10 بنظام 64 بت أو أحدث.
 SoundZ وLumiqo تطبيقان مستقلان، وليسا من إنتاج Spotify أو YouTube أو SoundCloud أو Deezer أو Twinkly ولا يرتبطان بها.
-قريبًا` },
+قريبًا
+الأسرار
+عُثر على سر
+اكتب هنا
+عثرت على كل شيء. الأضواء الذهبية لك.
+الصوت
+إغلاق
+ذهبي
+كل ضوء يغيّر الأضواء المجاورة أيضًا. أشعلها كلها.
+أحد الأضواء غير مثبّت جيدًا.
+اكتب أي كلمة.
+هناك شيء يتدلى من الأعلى.
+اضغط على الأضواء ولا تتركها.
+اضغط على الشعار خمس مرات.
+هزّ الأضواء حتى تسقط عن الجدار.
+لا تفعل شيئًا لمدة دقيقة.
+انتقل إلى علامة تبويب أخرى ثم عد.
+رمز سري قديم: ⁦↑↑↓↓←→←→BA⁩. أو اكتب ⁦snake⁩.
+مفاتيح الأرقام نغمات. اعزف 1155665.
+ضوء صغير في أسفل الصفحة يتحدث بشفرة مورس.
+اكتب اسم حفلات الرقص في السبعينيات.
+اكتب ما اكتشفه نيوتن تحت شجرة التفاح.
+اضغط على السنة.
+زرنا بعد منتصف الليل.
+افتح صفحة غير موجودة.` },
 
   ja: { name: '日本語', text: `
 音と光のアプリ
@@ -886,7 +1321,31 @@ Androidに確認されたら、ブラウザーにアプリのインストール�
 Android 7.0以降が必要です。
 64ビット版のWindows 10以降が必要です。
 SoundZとLumiqoは独立したアプリです。Spotify、YouTube、SoundCloud、Deezer、Twinklyが作ったものではなく、これらの会社とは関係ありません。
-近日公開` },
+近日公開
+ひみつ
+ひみつを発見
+ここに入力
+すべて発見。金色のライトはあなたのものです。
+サウンド
+閉じる
+ゴールド
+ライトを押すと、となりのライトも切り替わります。全部つけてください。
+ライトがひとつゆるんでいます。
+好きな言葉を入力してみてください。
+上から何かがぶら下がっています。
+ライトを押したまま、はなさないで。
+ロゴを5回押してください。
+ライトを壁から振り落としてください。
+1分間、何もしないでください。
+別のタブに移動して、戻ってきてください。
+昔の隠しコマンド：↑↑↓↓←→←→BA。または「snake」と入力。
+数字キーは音符です。1155665を弾いてみて。
+ページの下の小さなライトがモールス信号で話しています。
+70年代のダンスパーティーの名前を入力してください。
+ニュートンがリンゴの木の下で発見したものを入力してください。
+年を押してください。
+真夜中を過ぎてから来てください。
+存在しないページを開いてください。` },
 
   ko: { name: '한국어', text: `
 소리와 빛을 위한 앱
@@ -932,7 +1391,31 @@ Android가 물으면 브라우저의 앱 설치를 허용합니다.
 Android 7.0 이상이 필요합니다.
 64비트 Windows 10 이상이 필요합니다.
 SoundZ와 Lumiqo는 독립적인 앱입니다. Spotify, YouTube, SoundCloud, Deezer, Twinkly가 만들지 않았으며 이들과 관련이 없습니다.
-곧 공개` },
+곧 공개
+비밀
+비밀 발견
+여기에 입력
+모두 찾았어요. 황금 조명은 당신의 것입니다.
+소리
+닫기
+골드
+조명을 누르면 옆의 조명도 바뀝니다. 모두 켜 보세요.
+조명 하나가 헐거워요.
+아무 단어나 입력해 보세요.
+위에 무언가 매달려 있어요.
+조명을 누른 채 놓지 마세요.
+로고를 다섯 번 누르세요.
+조명을 흔들어 벽에서 떨어뜨리세요.
+1분 동안 아무것도 하지 마세요.
+다른 탭에 갔다가 돌아오세요.
+오래된 비밀 코드: ↑↑↓↓←→←→BA. 또는 “snake”를 입력하세요.
+숫자 키는 음표예요. 1155665를 연주해 보세요.
+페이지 아래의 작은 조명 하나가 모스 부호로 말하고 있어요.
+70년대 댄스 파티의 이름을 입력하세요.
+뉴턴이 사과나무 아래에서 발견한 것을 입력하세요.
+연도를 누르세요.
+자정이 지난 뒤에 방문하세요.
+존재하지 않는 페이지를 여세요.` },
 
   zh: { name: '简体中文', text: `
 为声音与灯光而做的应用
@@ -978,5 +1461,29 @@ SoundZ와 Lumiqo는 독립적인 앱입니다. Spotify, YouTube, SoundCloud, Dee
 需要 Android 7.0 或更高版本。
 需要 64 位 Windows 10 或更高版本。
 SoundZ 和 Lumiqo 是独立应用，并非由 Spotify、YouTube、SoundCloud、Deezer 或 Twinkly 开发，也与它们无关。
-即将推出` },
+即将推出
+秘密
+发现秘密
+在这里输入
+全部找到了。金色灯光归你了。
+声音
+关闭
+金色
+每盏灯也会切换旁边的灯。把它们全部点亮。
+有一盏灯松了。
+输入任意一个词。
+上面挂着什么东西。
+按住灯光，不要松手。
+连按五次标志。
+把灯从墙上摇下来。
+一分钟内什么都不要做。
+切换到别的标签页，再回来。
+一个古老的秘籍：↑↑↓↓←→←→BA。或者输入“snake”。
+数字键就是音符。弹奏 1155665。
+页面底部有一盏小灯在用摩尔斯电码说话。
+输入七十年代舞会的名称。
+输入牛顿在苹果树下发现的东西。
+按一下年份。
+午夜之后再来。
+打开一个不存在的页面。` },
 };
