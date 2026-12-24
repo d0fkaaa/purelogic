@@ -14,7 +14,7 @@ const SITE = {
 
   // Ar jau galima atsisiųsti programėles?
   // false – vietoj mygtukų rodoma „Netrukus“, true – rodomi atsisiuntimo mygtukai
-  downloadsReady: false,
+  downloadsReady: true,
 
   // Iš kur siunčiami failai
   from: 'https://github.com/d0fkaaa/purelogic/releases/download/v1.0/',
