@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pure Logic</title>
-<meta name="description" content="Pure Logic makes apps that simplify everyday life. Download SoundZ, a music player for Android and Windows, and Lumiqo, an Android app for your lights.">
+<meta name="description" content="Pure Logic makes apps that simplify everyday life. Download SoundZ, a music player for Android, Windows and Mac, and Lumiqo, an Android app for your lights.">
 <meta name="theme-color" content="#070707">
 <link rel="canonical" href="https://purelogic.fun/">
 <meta property="og:type" content="website">
@@ -84,7 +84,7 @@ try { if ((localStorage.getItem('lang') || 'en') !== 'en') document.documentElem
     <div class="scene" data-lights="disc">
       <div class="text">
         <h2 class="name">SoundZ</h2>
-        <p class="big" data-t="sP">A music player for Android and Windows. Bring your playlists with you and change how everything looks.</p>
+        <p class="big" data-t="sP">A music player for Android, Windows and Mac. Bring your playlists with you and change how everything looks.</p>
         <h3 class="sr" data-t="download">Download</h3>
         <div class="files" data-app="soundz"></div>
         <p class="note" data-t="sLang">The app is in Lithuanian for now.</p>
@@ -127,7 +127,7 @@ try { if ((localStorage.getItem('lang') || 'en') !== 'en') document.documentElem
     <div class="sheet" data-lights="read">
       <h3 data-t="facts">Good to know</h3>
       <ul class="list">
-        <li><h4 data-t="kSystem">System</h4><p><span data-t="reqA">Needs Android 7.0 or newer.</span> <span data-t="reqW">Needs 64-bit Windows 10 or newer.</span></p></li>
+        <li><h4 data-t="kSystem">System</h4><p><span data-t="reqA">Needs Android 7.0 or newer.</span> <span data-t="reqW">Needs 64-bit Windows 10 or newer.</span> <span data-t="reqM">Needs macOS 11 or newer.</span></p></li>
         <li><h4 data-t="kAccount">Account</h4><p data-t="fAccount">Not required. One account works in both apps. What you save is kept on our server, so you will find it on another device too.</p></li>
         <li><h4 data-t="kNet">Internet</h4><p data-t="sNet">Required, because the music comes from SoundCloud and YouTube.</p></li>
         <li><h4 data-t="kPerm">Permissions</h4><p data-t="sPerm">Notifications, so you can control the music from the lock screen. The microphone is not needed.</p></li>
@@ -230,6 +230,16 @@ try { if ((localStorage.getItem('lang') || 'en') !== 'en') document.documentElem
           </ol>
           <p class="note" data-t="reqW">Needs 64-bit Windows 10 or newer.</p>
         </div>
+        <div>
+          <h3>Mac</h3>
+          <ol class="count">
+            <li data-t="m1">Check your chip in the Apple menu, “About This Mac”, and download the right file: Apple M1+ or Intel.</li>
+            <li data-t="m2">Open the file and drag SoundZ onto the folder next to it.</li>
+            <li data-t="m3">Open SoundZ. The first time, your Mac will block it, because Apple has not checked the app.</li>
+            <li data-t="m4">If the file came from this page, open “Privacy &amp; Security” in System Settings, scroll down and press “Open Anyway”.</li>
+          </ol>
+          <p class="note" data-t="reqM">Needs macOS 11 or newer.</p>
+        </div>
       </div>
       <details class="fold">
         <summary data-t="sum">File check (SHA-256)</summary>
@@ -246,8 +256,8 @@ try { if ((localStorage.getItem('lang') || 'en') !== 'en') document.documentElem
         <div class="folds">
           <details class="fold"><summary data-t="q1">Do the apps cost anything?</summary><p data-t="r1">Not at the moment. You can download both without paying. Later SoundZ Plus, which lets you make your own themes, will cost €1.49 a month.</p></details>
           <details class="fold"><summary data-t="q2">Why are they not on Google Play?</summary><p data-t="r2">For now this page is the only place to get them. That is also why Android asks you to allow the installation.</p></details>
-          <details class="fold"><summary data-t="q3">Why do I see a warning?</summary><p data-t="r3">Android and Windows warn about apps from developers they do not know yet. Make sure the file came from purelogic.fun.</p></details>
-          <details class="fold"><summary data-t="q4">Is there an iPhone version?</summary><p data-t="r4">Not at the moment. SoundZ runs on Android and Windows, Lumiqo on Android.</p></details>
+          <details class="fold"><summary data-t="q3">Why do I see a warning?</summary><p data-t="r3">Android, Windows and Mac warn about apps from developers they do not know yet. Make sure the file came from purelogic.fun.</p></details>
+          <details class="fold"><summary data-t="q4">Is there an iPhone version?</summary><p data-t="r4">Not at the moment. SoundZ runs on Android, Windows and Mac, Lumiqo on Android.</p></details>
           <details class="fold"><summary data-t="q5">What do you know about me?</summary><p data-t="r5">Without an account, nothing. If you create one, our server keeps your email and what the apps save: playlists, themes, listening statistics and your lights. You can delete it all in the app. There are no ads and no tracking. This page only remembers your language, colours and found secrets in your own browser.</p></details>
           <details class="fold"><summary data-t="q6">How do I get a new version?</summary><p data-t="r6">Come back to this page. The apps do not update by themselves yet.</p></details>
           <details class="fold"><summary data-t="q7">What will you make next?</summary><p data-t="r7">We will show it here when it is ready. It will make some other everyday job simpler.</p></details>

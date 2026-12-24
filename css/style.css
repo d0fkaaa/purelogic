@@ -180,7 +180,7 @@ nav a:hover::after { transform: none; }
 .get a:is(:hover, :focus-visible)::before { transform: none; }
 .install { padding: 6vh var(--gut) 10vh; scroll-margin-top: 40px; }
 .install h2 { font-size: clamp(28px, 3.6vw, 56px); }
-.ways { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 7vw; margin: 40px 0 44px; }
+.ways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 4vw; margin: 40px 0 44px; }
 .ways h3 { font-size: 22px; margin-bottom: 16px; }
 
 /* ---------- klausimai ---------- */

@@ -41,7 +41,7 @@ const Site = (() => {
     const app = SITE.downloads[box.dataset.app], big = box.classList.contains('get'), short = box.classList.contains('short');
     const items = app.files.filter((d) => !(short && d.note === 'portable')).map((d) => {
       const note = d.note === 'setup' ? texts.setup : d.note === 'portable' ? texts.portable : d.note, size = `${d.mb}\u00a0MB`;
-      const name = tag('b', short ? app.name : d.system), info = tag('small', SITE.downloadsReady ? `${short ? d.system : note}, ${size}` : texts.soon);
+      const name = tag('b', short ? app.name : d.system), info = tag('small', SITE.downloadsReady ? `${short ? (d.system === 'Mac' ? `Mac ${d.note.replace('Apple ', '')}` : d.system) : note}, ${size}` : texts.soon);
       if (!SITE.downloadsReady) return tag('p', '', name, info);
       const a = tag('a', '', name, info);
       a.href = SITE.from + encodeURIComponent(d.file); a.download = d.file;
