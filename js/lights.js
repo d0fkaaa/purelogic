@@ -1,6 +1,7 @@
 // ============================================================================
 // LEMPUTĖS. Viena siena iš ~12000 lempučių (telefone ~7000) už viso puslapio (WebGL).
-// Jos rašo žodžius, virsta figūromis ir reaguoja į pelę, garsą bei paslaptis.
+// Lemputės visada lieka savo vietose sienoje: žodžiai ir figūros atsiranda tik
+// keičiant jų ryškumą. Siena reaguoja į pelę, prisilietimus ir paslaptis.
 // ============================================================================
 const Lights = (() => {
   const cv = document.getElementById('lights');
@@ -8,9 +9,11 @@ const Lights = (() => {
   const gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false });
   const WAVES = 6, TAU = Math.PI * 2;
 
+  // mono – pradinė juodai balta tema (dienos režime lemputės juodos), kitos – spalvų režimui
   const PALETTES = {
+    mono: { style: 0, css: ['', ''], stops: ['#dcdcdc', '#ffffff', '#c4c4c4', '#ffffff', '#dcdcdc'], day: ['#2a2a2a', '#0a0a0a', '#3a3a3a', '#0a0a0a', '#2a2a2a'] },
     aurora: { style: 0, css: ['#4fe3c1', '#6d8bff'], stops: ['#4fe3c1', '#36d69a', '#3fb6e8', '#5b7cff', '#b48cff'] },
-    candy: { style: 1, css: ['#ff4a5c', '#ffffff'], stops: ['#ff3b4e', '#ff3b4e', '#ffffff', '#ffffff', '#ffffff'] },
+    candy: { style: 1, css: ['#ff4a5c', '#ffffff'], stops: ['#ff3b4e', '#ff3b4e', '#ffffff', '#ffffff', '#ffffff'], day: ['#e8253a', '#e8253a', '#f2b3ba', '#f2b3ba', '#f2b3ba'] },
     fire: { style: 2, css: ['#ff6a2a', '#ffc04a'], stops: ['#c81e12', '#ff4a1c', '#ff8a2a', '#ffc04a', '#ffe9a8'] },
     rainbow: { style: 3, css: ['#ff5f9e', '#5b9bff'], stops: ['#ff4a5e', '#ffc23d', '#4fe07a', '#4c8dff', '#ff4a5e'] },
     gold: { style: 0, css: ['#ffcf5c', '#fff0c2'], stops: ['#c47d17', '#f0ad32', '#ffd36b', '#fff0c2', '#ffd36b'] },
@@ -24,32 +27,20 @@ const Lights = (() => {
   // ---------- šešėliuotojai ----------
   const VERT = `
 precision highp float;
-attribute vec4 a, b, r;
-attribute vec2 g;
+attribute vec4 a, r;      // ankstesnė vieta bei ryškumas; atsitiktiniai skaičiai
+attribute vec2 w, g;      // vieta sienoje pikseliais ir nuo 0 iki 1
+attribute float b;        // naujas ryškumas
 uniform vec2 uView, uEye;
-uniform float uDpr, uT, uMix, uStep, uStyle, uLoud, uFall, uFly;
+uniform float uDpr, uT, uMix, uStep, uStyle, uFall, uFly;
 uniform mediump float uPower, uDay;
-uniform vec4 uTurn, uAt, uHand, uBlast, uPull;
+uniform vec3 uFrom;
+uniform vec4 uHand, uBlast, uPull;
 uniform vec4 uWave[${WAVES}];
 uniform vec2 uAmb;
 uniform vec3 uPal[5];
 varying vec3 vC;
 varying float vB;
 
-vec3 place(vec4 q) {
-  if (q.w < .05) return q.xyz;
-  vec3 p = q.xyz;
-  p.z += sin(length(p.xy) * .055 - uT * 3.4) * uTurn.w * (.4 + uLoud);
-  float s = sin(uTurn.z), c = cos(uTurn.z);
-  p.xy = vec2(c * p.x - s * p.y, s * p.x + c * p.y);
-  s = sin(uTurn.x); c = cos(uTurn.x);
-  p.xz = vec2(c * p.x + s * p.z, c * p.z - s * p.x);
-  s = sin(uTurn.y); c = cos(uTurn.y);
-  p.yz = vec2(c * p.y - s * p.z, s * p.y + c * p.z);
-  p *= uAt.z;
-  p.xy += uAt.xy;
-  return p;
-}
 vec3 pal(float c) {
   float f = clamp(c, 0., .9999) * 4.;
   int i = int(f);
@@ -62,11 +53,14 @@ vec3 pal(float c) {
 float hash(float x) { return fract(sin(x * 913.7) * 4375.5); }
 
 void main() {
-  float d = clamp(uMix * 1.6 - r.x * .6, 0., 1.);
+  float late = min(1., length(w - uFrom.xy) / uFrom.z) * .6 + r.x * .4;
+  float d = clamp(uMix * 1.6 - late * .6, 0., 1.);
   d = d * d * (3. - 2. * d);
-  vec3 p = mix(a.xyz, place(b), d);
-  p += (r.yzw - .5) * vec3(240., 240., 460.) * sin(d * 3.14159) * uFly;
-  float br = mix(a.w, b.w, d);
+  float turn = sin(d * 3.14159);
+  vec3 p = mix(a.xyz, vec3(w, 0.), d);
+  p += (r.yzw - .5) * vec3(240., 240., 460.) * turn * uFly;     // tik atsidarant puslapiui
+  p.z += abs(b - a.w) * turn * 46.;
+  float br = mix(a.w, b, d);
   float white = clamp(br - 1., 0., 1.);
   br = min(br, 1.);
 
@@ -89,10 +83,10 @@ void main() {
 
   // bangos
   for (int i = 0; i < ${WAVES}; i++) {
-    vec4 w = uWave[i];
-    if (w.w > 0.) {
-      float k = 1. - abs(length(p.xy - w.xy) - w.z * 640.) / 74.;
-      if (k > 0.) { k *= k * (1. - w.z / 1.9) * w.w; br += k * .85; p.z += k * 120.; }
+    vec4 v = uWave[i];
+    if (v.w > 0.) {
+      float k = 1. - abs(length(p.xy - v.xy) - v.z * 640.) / 74.;
+      if (k > 0.) { k *= k * (1. - v.z / 1.9) * v.w; br += k * .85; p.z += k * 120.; }
     }
   }
   // ranka
@@ -149,7 +143,7 @@ void main() {
   float d = length(gl_PointCoord - .5) * 2.;
   if (d > 1.) discard;
   float on = min(vB, 1.), core = 1. - smoothstep(.16 + .1 * on, .24 + .12 * on, d), halo = pow(1. - d, 2.7);
-  vec3 off = mix(vec3(.42, .46, .62), vec3(.5, .53, .6), uDay);
+  vec3 off = vec3(mix(.47, .52, uDay));
   vec3 lit = mix(vC + core * .28 * on, vC * .82, uDay);
   vec3 c = mix(off, lit, smoothstep(.02, .3, vB));
   float a = core * (mix(.2, .3, uDay) * (.35 + .65 * uPower) + .8 * on) + halo * vB * mix(.4, .12, uDay);
@@ -176,12 +170,12 @@ void main() {
       const name = gl.getActiveUniform(prog, i).name.replace('[0]', '');
       loc[name] = gl.getUniformLocation(prog, name);
     }
-    for (const name of ['a', 'b', 'r', 'g']) {
+    for (const [name, size] of [['a', 4], ['b', 1], ['r', 4], ['g', 2], ['w', 2]]) {
       buf[name] = gl.createBuffer();
       gl.bindBuffer(gl.ARRAY_BUFFER, buf[name]);
       const l = gl.getAttribLocation(prog, name);
       gl.enableVertexAttribArray(l);
-      gl.vertexAttribPointer(l, name === 'g' ? 2 : 4, gl.FLOAT, false, 0, 0);
+      gl.vertexAttribPointer(l, size, gl.FLOAT, false, 0, 0);
     }
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
@@ -190,7 +184,7 @@ void main() {
 
   // ---------- siena ----------
   let W = 0, H = 0, dpr = 1, step = 12, cols = 0, rows = 0, N = 0, side = 1;
-  let A, R, G, wall, order;
+  let A, R, G, wall;
   let now = { name: 'word', data: null }, mix = 1, dur = 1.5, fly = 1;
 
   function resize() {
@@ -204,30 +198,28 @@ void main() {
     cols = Math.ceil(W / step) + 2; rows = Math.ceil(H / step) + 2;
     const first = !N;
     N = cols * rows;
-    A = new Float32Array(N * 4); R = new Float32Array(N * 4); G = new Float32Array(N * 2); wall = new Float32Array(N * 4);
+    A = new Float32Array(N * 4); R = new Float32Array(N * 4); G = new Float32Array(N * 2); wall = new Float32Array(N * 2);
     for (let j = 0, i = 0; j < rows; j++) for (let k = 0; k < cols; k++, i++) {
-      wall[i * 4] = (k - (cols - 1) / 2) * step;
-      wall[i * 4 + 1] = ((rows - 1) / 2 - j) * step;
+      wall[i * 2] = (k - (cols - 1) / 2) * step;
+      wall[i * 2 + 1] = ((rows - 1) / 2 - j) * step;
       G[i * 2] = k / cols; G[i * 2 + 1] = 1 - j / rows;
       for (let q = 0; q < 4; q++) R[i * 4 + q] = Math.random();
     }
-    order = Uint32Array.from({ length: N }, (_, i) => i);
-    for (let i = N - 1; i > 0; i--) { const k = (Math.random() * (i + 1)) | 0, v = order[i]; order[i] = order[k]; order[k] = v; }
-    load('r', R); load('g', G);
-    if (first) {                                         // pirmą kartą lemputės suskrenda iš tolumos
-      for (let i = 0; i < N; i++) {
-        A[i * 4] = wall[i * 4] * 2.2 + (R[i * 4 + 1] - 0.5) * W; A[i * 4 + 1] = wall[i * 4 + 1] * 2.2 + (R[i * 4 + 2] - 0.5) * H;
-        A[i * 4 + 2] = -900 + R[i * 4 + 3] * 1700; A[i * 4 + 3] = 0.12;
-      }
-      mix = 0; dur = 2.4;
-    } else { A.set(wall); mix = 1; }
-    load('a', A);
+    for (let i = 0; i < N; i++) {
+      const x = wall[i * 2], y = wall[i * 2 + 1], q = i * 4;
+      if (first) {                                       // pirmą kartą lemputės suskrenda iš tolumos
+        A[q] = x * 2.2 + (R[q + 1] - 0.5) * W; A[q + 1] = y * 2.2 + (R[q + 2] - 0.5) * H;
+        A[q + 2] = -900 + R[q + 3] * 1700; A[q + 3] = 0.12;
+      } else { A[q] = x; A[q + 1] = y; }
+    }
+    if (first) { mix = 0; dur = 2.4; } else mix = 1;
+    load('r', R); load('g', G); load('w', wall); load('a', A);
     now = make(now.name, now.arg); load('b', now.data);
     if (calm.matches) { mix = 1; paint(2); }
   }
 
   // Kur stovi figūra: plačiame ekrane – šone, telefone – viršuje
-  const spot = () => (W >= 900 ? { x: side * W * 0.235, y: 0, s: Math.min(W * 0.42, H * 0.72) } : { x: 0, y: H * 0.205, s: Math.min(W * 0.78, H * 0.375) });
+  const spot = () => (W >= 900 ? { x: side * W * 0.235, y: 0, s: Math.min(W * 0.42, H * 0.72) } : { x: 0, y: H * 0.222, s: Math.min(W * 0.78, H * 0.375) });
 
   // ---------- žodžiai sienoje ----------
   const FONT = (px) => `800 ${px}px Unbounded, "Segoe UI Black", "Arial Black", sans-serif`;
@@ -260,215 +252,264 @@ void main() {
   }
 
   // ---------- figūros ----------
-  // Piešinys 100×100 paverčiamas taškais nuo -0.5 iki 0.5
-  function drawn(draw, cells = 50) {
-    const k = 4, c = document.createElement('canvas');
-    c.width = c.height = cells * k;
-    const g = c.getContext('2d', { willReadFrequently: true });
-    g.scale((cells * k) / 100, (cells * k) / 100);
-    g.lineCap = g.lineJoin = 'round'; g.lineWidth = 7;
-    draw(g);
-    const d = g.getImageData(0, 0, c.width, c.height).data, pts = [];
-    for (let j = 0; j < cells; j++) for (let i = 0; i < cells; i++) {
-      if (d[((j * k + 2) * c.width + i * k + 2) * 4 + 3] > 120) pts.push([(i + 0.5) / cells - 0.5, 0.5 - (j + 0.5) / cells, 0, 1]);
-    }
-    return pts;
-  }
-  const deep = (pts, z = 0.05) => pts.concat(pts.map(([x, y, , b]) => [x, y, -z, b * 0.45]));
-  const panel = (nx, ny, w = 1, h = 1) => {
-    const pts = [];
-    for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) pts.push([((i + 0.5) / nx - 0.5) * w, (0.5 - (j + 0.5) / ny) * h, 0, 0.1]);
-    return pts;
-  };
-  const sway = (t) => Math.sin(t * 0.6) * 0.42;
+  // Kiekviena figūra pasako, kaip ryškiai šviečia sienos lemputės (0 – išjungta, 1 – dega, 2 – balta kibirkštis).
+  //   draw(g, t)          – piešinys 100×100 lauke: permatomumas yra ryškumas, balta spalva – kibirkštis
+  //   light(x, y, t, c)   – ryškumas taške nuo -0.5 iki 0.5 (c – kiek ten uždengia piešinys)
+  //   frame(t, s)         – pasiruošimas prieš kiekvieną kadrą
+  const glint = (x, y, t, c) => c * (0.86 + Math.exp(-(((x + y * 0.5 - ((t * 0.5) % 2.6) + 1.3) / 0.09) ** 2)));
+  const star5 = (g, cx, cy, r) => { g.beginPath(); for (let i = 0; i < 10; i++) { const an = (i / 10) * TAU - Math.PI / 2, q = i % 2 ? r * 0.42 : r; g.lineTo(cx + Math.cos(an) * q, cy + Math.sin(an) * q); } g.closePath(); g.fill(); };
+  const squeeze = (g, k) => { g.translate(50, 50); g.scale(Math.max(0.1, Math.abs(k)), 1); g.translate(-50, -50); };
+  const line = (g, ...pts) => { g.beginPath(); pts.forEach(([x, y]) => g.lineTo(x, y)); g.stroke(); };
+  const write = (g, text, px, x, y, font = FONT(px)) => { g.font = font; g.textAlign = 'center'; g.fillText(text, x, y); };
+  const loops = (t, n) => { const v = (((t / n) % 1) + 1) % 1; return v; };
 
   let brush = [], loud = [0.4, 0.4, 0.4];
   const SHAPES = {
-    calm: () => ({ pts: [] }),
-    // SoundZ: banguojanti plokštelė
-    disc: () => {
-      const pts = [];
-      for (let i = 4; i <= 24; i++) {
-        const r = (i / 24) * 0.56, n = Math.round((TAU * r) / 0.0155), b = i % 5 === 0 ? 1 : 0.42;
-        for (let k = 0; k < n; k++) { const an = (k / n) * TAU; pts.push([Math.cos(an) * r, Math.sin(an) * r, 0, b * (0.75 + 0.25 * Math.sin(an * 2))]); }
-      }
-      return { pts, tilt: () => -0.95 + eye[1] * 0.25, spin: (t) => t * 0.35, turn: () => eye[0] * 0.35, ripple: 0.05 };
-    },
-    // Lumiqo: eglutė iš lempučių
+    calm: () => ({}),
+    // {studio}
+    logo: () => { const path = new Path2D(SITE.logo); return { draw: (g, t) => {      // šviesa bėga logotipo linija
+      g.lineCap = 'butt'; g.lineJoin = 'miter'; g.lineWidth = 19; g.globalAlpha = 0.8; g.stroke(path);
+      g.globalAlpha = 1; g.strokeStyle = '#fff'; g.setLineDash([34, 400]); g.lineDashOffset = 40 - loops(t, 4.2) * 340; g.stroke(path); g.setLineDash([]);
+    } }; },
+    tangle: () => ({ draw: (g, t) => {                        // susipainiojusi linija išsitiesia
+      const v = loops(t, 8), k = smooth(clamp(v < 0.62 ? (v - 0.14) / 0.24 : (1 - v) / 0.16, 0, 1)), run = loops(t, 2.2);
+      const P = (u) => [50 + (1 - k) * 42 * Math.sin(u * TAU * 2 + 0.7 + t * 0.12) + k * (u - 0.5) * 100, 50 + (1 - k) * 38 * Math.sin(u * TAU * 3 + t * 0.17)];
+      g.lineWidth = 4.4; g.beginPath(); for (let i = 0; i <= 200; i++) g.lineTo(...P(i / 200)); g.stroke();
+      g.fillStyle = '#fff'; g.globalAlpha = k; g.beginPath(); g.arc(...P(run), 5.5, 0, TAU); g.fill();
+    } }),
+    coin: () => ({ draw: (g, t) => {
+      squeeze(g, Math.cos(t * 1.3)); g.lineWidth = 7;
+      g.globalAlpha = 0.16; g.beginPath(); g.arc(50, 50, 42, 0, TAU); g.fill(); g.globalAlpha = 1;
+      g.beginPath(); g.arc(50, 50, 42, 0, TAU); g.stroke(); write(g, '€', 50, 50, 68);
+    }, light: glint }),
+    grow: () => ({ light: (x, y, t, c, u, v) => {             // iš vienos lemputės išauga visas tinklas
+      const far = Math.abs(u) + Math.abs(v), age = loops(t, 7) * 7 * 7 - far;
+      if (Math.abs(u) > 25 || Math.abs(v) > 25 || far > 34 || age < 0) return 0;
+      const end = smooth(clamp((49 - (age + far)) / 6, 0, 1)), a = Math.abs(u) % 5, b = Math.abs(v) % 5;
+      return end * (a === 0 && b === 0 ? 1 + clamp(1 - age / 9, 0, 1) : a === 0 || b === 0 ? 0.2 + 0.6 * clamp(1 - age / 7, 0, 1) : 0);
+    } }),
+    // SoundZ
+    disc: () => ({ light: (x, y, t) => {
+      const r = Math.hypot(x, y) / 0.5, an = Math.atan2(y, x) + t * 0.9;
+      if (r > 1.02 || r < 0.05) return 0;
+      if (r < 0.31) return r > 0.27 ? 0.1 : 0.9 + 0.7 * Math.max(0, Math.cos(an)) ** 8;
+      const shine = Math.max(0, Math.cos(an * 2)) ** 5, groove = 0.5 + 0.5 * Math.cos(r * 58);
+      return r > 0.96 ? 0.75 : 0.13 + groove * 0.2 + shine * (0.35 + groove * 0.75) + 0.16 * loud[0] * Math.sin(r * 20 - t * 5);
+    } }),
+    note: () => ({ draw: (g, t) => {
+      g.translate(0, Math.sin(t * 1.6) * 2.5); squeeze(g, 0.9 + 0.1 * Math.cos(t * 0.9));
+      g.beginPath(); g.ellipse(25, 79, 14, 10.5, -0.35, 0, TAU); g.fill();
+      g.beginPath(); g.ellipse(73, 69, 14, 10.5, -0.35, 0, TAU); g.fill();
+      line(g, [35.5, 77], [35.5, 22], [83.5, 12], [83.5, 67]);
+      g.beginPath(); g.moveTo(35, 22); g.lineTo(84, 12); g.lineTo(84, 28); g.lineTo(35, 38); g.fill();
+    }, light: glint }),
+    theme: () => ({ draw: (g, t) => {                         // „Aa“ vis kitu šriftu
+      const fonts = [FONT(56), '700 74px Georgia, serif', '700 66px Consolas, monospace', 'italic 700 74px "Segoe Print", "Comic Sans MS", cursive'], v = t / 2.1, i = Math.floor(v), k = smooth(clamp((v - i) / 0.22, 0, 1));
+      if (k < 1) { g.globalAlpha = 1 - k; write(g, 'Aa', 0, 50, 71, fonts[(i + fonts.length - 1) % fonts.length]); }
+      g.globalAlpha = k; write(g, 'Aa', 0, 50, 71, fonts[i % fonts.length]);
+    }, light: glint, fx: 'rainbow' }),
+    fade: () => ({ light: (x, y, t) => {                      // viena daina nutyla, kita įsibėgėja
+      if (Math.abs(x) > 0.54) return 0;
+      const u = x / 1.08 + 0.5, v = Math.abs(y) / 0.27, e = smooth(clamp((u - 0.14) / 0.72, 0, 1));
+      const one = (1 - e) * (0.42 + 0.55 * Math.abs(Math.sin(u * 21 - t * 2.4) * Math.sin(u * 7 + t)));
+      const two = e * (0.42 + 0.55 * Math.abs(Math.sin(u * 15 - t * 2.9) * Math.cos(u * 9 - t * 1.3)));
+      return v < two ? 1.7 : v < one ? 0.42 : 0;
+    } }),
+    moon: () => ({ draw: (g, t) => {
+      g.beginPath(); g.arc(42, 56, 38, 0, TAU); g.fill();
+      g.globalCompositeOperation = 'destination-out'; g.beginPath(); g.arc(60, 45, 33, 0, TAU); g.fill(); g.globalCompositeOperation = 'source-over';
+      for (let i = 0; i < 3; i++) { const u = loops(t / 5 + i / 3, 1); g.globalAlpha = Math.sin(u * Math.PI); write(g, 'z', 14 + u * 15, 56 + u * 34, 62 - u * 50); }
+    } }),
+    loop: () => ({ draw: (g, t) => {                          // muzika be pabaigos
+      const P = (u) => { const s = Math.sin(u * TAU), c = Math.cos(u * TAU), k = 1 + s * s; return [50 + (49 * c) / k, 50 + (62 * s * c) / k]; };
+      g.lineWidth = 9; g.globalAlpha = 0.24; g.beginPath(); for (let i = 0; i <= 120; i++) g.lineTo(...P(i / 120)); g.stroke();
+      const at = loops(t, 4.4);
+      for (let i = 0; i < 34; i++) { g.globalAlpha = (i / 34) ** 2 * 0.5; g.beginPath(); g.arc(...P(at + i * 0.009), 4.6, 0, TAU); g.fill(); }
+      g.fillStyle = '#fff'; g.globalAlpha = 1; g.beginPath(); g.arc(...P(at + 0.31), 6, 0, TAU); g.fill();
+    } }),
+    search: () => ({ draw: (g, t) => {
+      const x = 46 + Math.sin(t * 0.9) * 17, y = 42 + Math.sin(t * 1.4) * 14, rows = () => { for (let i = 0; i < 6; i++) { g.fillRect(4, 8 + i * 16, 7, 7); g.fillRect(17, 8 + i * 16, 40 + ((i * 37) % 38), 7); } };
+      g.globalAlpha = 0.2; rows();
+      g.globalAlpha = 1; g.save(); g.beginPath(); g.arc(x, y, 23, 0, TAU); g.clip(); g.clearRect(0, 0, 100, 100); rows(); g.restore();
+      g.lineWidth = 6; g.beginPath(); g.arc(x, y, 26, 0, TAU); g.stroke(); g.lineWidth = 9; line(g, [x + 20, y + 20], [x + 34, y + 34]);
+    } }),
+    // Lumiqo
     tree: () => {
-      const pts = [];
-      for (let k = 0; k < 560; k++) {
-        const u = k / 560, t = 1 - Math.sqrt(1 - u), an = t * TAU * 11, r = (1 - t) * 0.36 + 0.004;
-        pts.push([Math.cos(an) * r, t * 0.98 - 0.52, Math.sin(an) * r, 1]);
-      }
-      for (let k = 0; k < 1500; k++) {
-        const t = 1 - Math.sqrt(Math.random()), an = Math.random() * TAU, r = (1 - t) * 0.33 * Math.sqrt(0.4 + 0.6 * Math.random());
-        pts.push([Math.cos(an) * r, t * 0.96 - 0.52, Math.sin(an) * r, 0.2 + 0.2 * Math.random()]);
-      }
-      for (const [x, y] of drawn((g) => {
-        g.beginPath();
-        for (let i = 0; i < 10; i++) { const an = (i / 10) * TAU - Math.PI / 2, r = i % 2 ? 20 : 48; g.lineTo(50 + Math.cos(an) * r, 50 + Math.sin(an) * r); }
-        g.fill();
-      }, 13)) pts.push([x * 0.13, y * 0.13 + 0.49, 0, 2]);
-      return { pts, turn: (t) => t * 0.45, tilt: () => 0.12 + eye[1] * 0.15 };
-    },
-    ball: () => {
-      const pts = [];
-      for (let j = 0; j < 30; j++) {
-        const la = ((j + 0.5) / 30 - 0.5) * Math.PI, n = Math.max(4, Math.round(Math.cos(la) * 66));
-        for (let i = 0; i < n; i++) { const lo = (i / n) * TAU; pts.push([Math.cos(la) * Math.cos(lo) * 0.44, Math.sin(la) * 0.44, Math.cos(la) * Math.sin(lo) * 0.44, (i + j) % 5 === 0 ? 2 : (i + j) % 2 ? 0.75 : 0.28]); }
-      }
-      return { pts, turn: (t) => t * 1.1, tilt: () => 0.25, centre: true };
-    },
-    // SoundZ savybės
-    note: () => ({ pts: deep(drawn((g) => {
-      g.beginPath(); g.ellipse(27, 77, 14, 10.5, -0.35, 0, TAU); g.fill();
-      g.beginPath(); g.ellipse(73, 67, 14, 10.5, -0.35, 0, TAU); g.fill();
-      g.beginPath(); g.moveTo(37, 75); g.lineTo(37, 24); g.lineTo(83, 14); g.lineTo(83, 65); g.stroke();
-      g.beginPath(); g.moveTo(37, 24); g.lineTo(83, 14); g.lineTo(83, 28); g.lineTo(37, 38); g.fill();
-    })), turn: sway }),
-    theme: () => ({ pts: deep(drawn((g) => { g.font = FONT(56); g.textAlign = 'center'; g.fillText('Aa', 50, 70); }, 58)), turn: sway, fx: 'rainbow' }),
-    fade: () => {
-      const nx = 54, ny = 27;
-      return { pts: panel(nx, ny, 1.1, 0.55), live: (k, t) => {
-        const u = (k % nx) / (nx - 1), v = Math.abs(((k / nx) | 0) / (ny - 1) - 0.5) * 2, e = smooth(clamp((u - 0.12) / 0.76, 0, 1));
-        const one = (1 - e) * (0.42 + 0.5 * Math.abs(Math.sin(u * 21 - t * 2.4) * Math.sin(u * 7 + t)));
-        const two = e * (0.42 + 0.5 * Math.abs(Math.sin(u * 15 - t * 2.9) * Math.cos(u * 9 - t * 1.3)));
-        return v < two ? 1.9 : v < one ? 0.9 : 0.09;
+      const bulbs = Array.from({ length: 230 }, (_, k) => { const h = 1 - Math.sqrt(1 - k / 230); return { h, an: h * TAU * 7.5, tw: Math.random() * TAU }; });
+      return { draw: (g, t) => {
+        g.globalAlpha = 0.17; g.beginPath(); g.moveTo(50, 9); g.lineTo(88, 95); g.quadraticCurveTo(50, 104, 12, 95); g.fill();
+        for (const b of bulbs) {
+          const an = b.an + t * 0.5, z = Math.cos(an), r = (1 - b.h) * 38;
+          g.globalAlpha = z > -0.15 ? 0.62 + 0.38 * Math.sin(b.tw + t * 2.2) : 0.16;
+          g.beginPath(); g.arc(50 + Math.sin(an) * r, 95 - b.h * 86 + z * r * 0.13, z > -0.15 ? 1.75 : 1.2, 0, TAU); g.fill();
+        }
+        g.globalAlpha = 1; g.fillStyle = '#fff'; star5(g, 50, 7, 9.5);
       } };
     },
-    moon: () => ({ pts: deep(drawn((g) => {
-      g.beginPath(); g.arc(44, 54, 36, 0, TAU); g.fill();
-      g.globalCompositeOperation = 'destination-out'; g.beginPath(); g.arc(60, 44, 31, 0, TAU); g.fill();
-      g.globalCompositeOperation = 'source-over'; g.font = FONT(24); g.fillText('z', 58, 50); g.font = FONT(17); g.fillText('z', 78, 32); g.font = FONT(12); g.fillText('z', 91, 19);
-    }, 58)), turn: sway }),
-    // Lumiqo savybės
-    scan: () => {
-      const frame = drawn((g) => {
-        for (const [x, y, sx, sy] of [[8, 8, 1, 1], [92, 8, -1, 1], [8, 92, 1, -1], [92, 92, -1, -1]]) { g.beginPath(); g.moveTo(x, y + 20 * sy); g.lineTo(x, y); g.lineTo(x + 20 * sx, y); g.stroke(); }
-      });
-      const n = frame.length, bulbs = Array.from({ length: 420 }, (_, i) => { const u = i / 420; return [Math.sin(u * TAU * 5.5) * (0.06 + u * 0.27), 0.33 - u * 0.66 + Math.cos(u * 60) * 0.012, 0, 0.1]; });
-      return { pts: frame.concat(bulbs), live: (k, t) => {
-        if (k < n) return 0.9;
-        const line = 0.42 * Math.cos(t * 1.1), d = line - bulbs[k - n][1];
-        return Math.abs(d) < 0.02 ? 2 : (Math.sin(t * 1.1) > 0 ? d < 0 : d > 0) ? 0.85 : 0.12;
-      } };
-    },
+    scan: () => ({ draw: (g, t) => {
+      g.lineWidth = 6;
+      for (const [x, y, sx, sy] of [[4, 4, 1, 1], [96, 4, -1, 1], [4, 96, 1, -1], [96, 96, -1, -1]]) line(g, [x, y + 19 * sy], [x, y], [x + 19 * sx, y]);
+      const at = 50 - 42 * Math.cos(t * 1.1), down = Math.sin(t * 1.1) > 0;
+      g.globalAlpha = 0.3; g.lineWidth = 1.6; line(g, [10, at], [90, at]);
+      for (let i = 0; i < 130; i++) {
+        const u = i / 130, y = 16 + u * 68, d = at - y;
+        g.fillStyle = Math.abs(d) < 3 ? '#fff' : '#000'; g.globalAlpha = Math.abs(d) < 3 ? 1 : (down ? d > 0 : d < 0) ? 0.9 : 0.16;
+        g.beginPath(); g.arc(50 + Math.sin(u * TAU * 4.5) * (6 + u * 27), y, 1.8, 0, TAU); g.fill();
+      }
+    } }),
     bars: () => {
-      const nx = 45, ny = 34, level = new Float32Array(9);
-      return { pts: panel(nx, ny, 1, 0.76), frame: (t) => {
+      const level = new Float32Array(9);
+      return { frame: (t) => {
         for (let i = 0; i < 9; i++) level[i] += (clamp(loud[i < 3 ? 0 : i < 6 ? 1 : 2] * (0.75 + 0.55 * Math.sin(i * 2.4 + t * (2.6 + i * 0.5))), 0.06, 1) - level[i]) * soft(0.2);
-      }, live: (k) => {
-        const i = k % nx, up = 1 - ((k / nx) | 0) / ny;
-        if (i % 5 === 4) return 0.06;
-        const l = level[(i / 5) | 0];
-        return up < l ? (up > l - 0.05 ? 1.9 : 0.95) : 0.1;
+      }, light: (x, y) => {
+        const i = (x + 0.5) * 9, k = Math.floor(i), up = (y + 0.4) / 0.8;
+        if (k < 0 || k > 8 || i - k > 0.76 || up < 0 || up > 1) return 0;
+        return up < level[k] ? (up > level[k] - 0.05 ? 1.9 : 0.9) : 0.1;
       } };
     },
     paint: () => {
-      const n = 34, pts = panel(n, n, 0.86, 0.86), ink = new Float32Array(n * n);
-      return { pts, flat: true, frame: (t) => {
-        const sp = spot(), dots = brush.length ? brush : [[Math.sin(t * 1.5) * 0.3, Math.sin(t * 2.25 + 0.6) * 0.3]];
-        for (let k = 0; k < ink.length; k++) {
-          ink[k] *= Math.pow(0.9955, beat60);
+      let ink = null;
+      return { frame: (t, s) => {
+        ink = ink || (s.ink = new Float32Array(s.n));
+        const dots = brush.length ? brush : [[Math.sin(t * 1.5) * 0.34, Math.sin(t * 2.25 + 0.6) * 0.34]], fade = Math.pow(0.9955, beat60);
+        for (let k = 0; k < s.n; k++) {
+          ink[k] *= fade;
           for (const [px, py] of dots) {
-            const x = brush.length ? (px - sp.x) / sp.s : px, y = brush.length ? (py - sp.y) / sp.s : py;
-            const d = Math.hypot(pts[k][0] - x, pts[k][1] - y);
-            if (d < 0.05) ink[k] = 1;
+            const x = brush.length ? (px - s.at.x) / s.at.s : px, y = brush.length ? (py - s.at.y) / s.at.s : py;
+            if (Math.hypot(s.xs[k] - x, s.ys[k] - y) < 0.045) ink[k] = 1;
           }
         }
         brush = [];
-      }, live: (k) => Math.max(0.1, ink[k]) };
+      }, light: (x, y, t, c, u, v, k) => (Math.max(Math.abs(x), Math.abs(y)) > 0.47 ? 0 : Math.max(0.13, ink[k])) };
     },
-    room: () => ({ pts: deep(drawn((g) => {
+    room: () => ({ draw: (g) => {
       g.lineWidth = 4;
-      g.beginPath(); g.moveTo(24, 14); g.lineTo(6, 78); g.lineTo(42, 78); g.closePath(); g.stroke();
-      g.beginPath(); g.moveTo(17, 40); g.lineTo(32, 46); g.moveTo(11, 60); g.lineTo(37, 66); g.stroke();
-      g.strokeRect(55, 12, 38, 38); g.beginPath(); g.moveTo(74, 12); g.lineTo(74, 50); g.moveTo(55, 31); g.lineTo(93, 31); g.stroke();
-      g.beginPath(); g.moveTo(54, 66); g.lineTo(94, 66); g.moveTo(54, 80); g.lineTo(94, 80); g.stroke();
-    }, 64)), turn: (t) => sway(t) * 0.7 }),
+      line(g, [23, 14], [4, 84], [42, 84], [23, 14]); line(g, [15, 44], [31, 50]); line(g, [9, 64], [37, 70]);
+      g.strokeRect(56, 8, 40, 40); line(g, [76, 8], [76, 48]); line(g, [56, 28], [96, 28]);
+      line(g, [55, 66], [97, 66]); line(g, [55, 84], [97, 84]);
+    }, light: (x, y, t, c) => c * (0.3 + 1.1 * Math.max(0, Math.sin(x * 7 - y * 4 - t * 2.4)) ** 2) }),
+    cycle: () => ({ draw: (g, t) => {                         // efektai vienas po kito
+      const v = t / 2, i = Math.floor(v), k = smooth(clamp((v - i) / 0.25, 0, 1));
+      const four = [() => { g.beginPath(); g.arc(50, 42, 34, 0, TAU); g.fill(); }, () => star5(g, 50, 45, 42), () => { for (let q = 0; q < 5; q++) g.fillRect(14 + q * 15.5, 8, 8, 68); }, () => heart(g, 0.78, -5)];
+      if (k < 1) { g.globalAlpha = 1 - k; four[(i + 3) % 4](); }
+      g.globalAlpha = k; four[i % 4]();
+      for (let q = 0; q < 4; q++) { g.globalAlpha = q === i % 4 ? 1 : 0.25; g.beginPath(); g.arc(29 + q * 14, 93, 3.6, 0, TAU); g.fill(); }
+    } }),
+    clock: () => ({ draw: (g) => {                            // tikras laikas
+      const d = new Date(), s = d.getSeconds() + d.getMilliseconds() / 1000, m = d.getMinutes() + s / 60, h = d.getHours() + m / 60;
+      const hand = (v, r, w) => { g.lineWidth = w; line(g, [50, 50], [50 + Math.sin(v * TAU) * r, 50 - Math.cos(v * TAU) * r]); };
+      g.lineWidth = 5.5; g.beginPath(); g.arc(50, 50, 45, 0, TAU); g.stroke();
+      g.globalAlpha = 0.5; g.lineWidth = 3; for (let i = 0; i < 12; i++) { const an = (i / 12) * TAU; line(g, [50 + Math.sin(an) * 34, 50 - Math.cos(an) * 34], [50 + Math.sin(an) * 38, 50 - Math.cos(an) * 38]); }
+      g.globalAlpha = 1; hand(h / 12, 20, 7); hand(m / 60, 32, 5); g.strokeStyle = '#fff'; hand(s / 60, 36, 2);
+    } }),
+    // kiti skyriai
+    arrow: () => ({ draw: (g, t) => {
+      const y = Math.abs(Math.sin(t * 1.7)) * 11 - 6; g.lineWidth = 11;
+      line(g, [50, 10 + y], [50, 62 + y]); line(g, [27, 41 + y], [50, 64 + y], [73, 41 + y]); line(g, [10, 74], [10, 93], [90, 93], [90, 74]);
+    }, light: glint }),
+    ask: () => ({ draw: (g, t) => { squeeze(g, 0.82 + 0.18 * Math.cos(t * 0.8)); write(g, '?', 108, 50, 89); }, light: glint }),
     // paslaptys
-    heart: () => ({ pts: deep(drawn((g) => {
-      g.beginPath(); g.moveTo(50, 88); g.bezierCurveTo(-18, 44, 18, -6, 50, 26); g.bezierCurveTo(82, -6, 118, 44, 50, 88); g.fill();
-    })), turn: sway, beat: true, centre: true, fx: 'candy' }),
-    star: () => ({ pts: deep(drawn((g) => {
-      g.beginPath();
-      for (let i = 0; i < 10; i++) { const an = (i / 10) * TAU - Math.PI / 2, r = i % 2 ? 20 : 48; g.lineTo(50 + Math.cos(an) * r, 52 + Math.sin(an) * r); }
-      g.fill();
-    })), turn: (t) => t * 0.8, beat: true, centre: true, fx: 'gold' }),
+    ball: () => ({ light: (x, y, t) => {
+      const r = Math.hypot(x, y) / 0.47; if (r > 1) return Math.abs(x) < 0.012 && y > 0 ? 0.6 : 0;
+      const lat = Math.asin(y / 0.47), lon = Math.atan2(x, Math.sqrt(Math.max(0, 0.2209 - x * x - y * y))) + t * 1.1;
+      const a = Math.floor(lat * 6.4), b = Math.floor(lon * 6.4), k = Math.abs(Math.sin(a * 12.9 + b * 78.2) * 43758.5) % 1;
+      return (0.16 + 0.55 * k + (k > 0.82 ? 1.2 * Math.max(0, Math.sin(t * 5 + k * 90)) : 0)) * (1.15 - 0.6 * r * r);
+    }, centre: true }),
+    heart: () => ({ draw: (g, t) => heart(g, 0.93 + 0.07 * Math.abs(Math.sin(t * 2.6)) ** 6), light: glint, centre: true, fx: 'candy' }),
+    star: () => ({ draw: (g, t) => { squeeze(g, Math.cos(t * 0.8)); star5(g, 50, 53, 49); }, light: glint, centre: true, fx: 'gold' }),
   };
+  function heart(g, k = 1, up = 0) {
+    g.save(); g.translate(50, 50 + up); g.scale(k, k); g.translate(-50, -50);
+    g.beginPath(); g.moveTo(50, 92); g.bezierCurveTo(-24, 44, 16, -10, 50, 24); g.bezierCurveTo(84, -10, 124, 44, 50, 92); g.fill(); g.restore();
+  }
 
   function make(name, arg) {
-    const data = new Float32Array(wall);
+    const data = new Float32Array(N), at = { x: 0, y: 0, s: 1 };
     if (name === 'word' || name === 'say') {
-      const text = name === 'word' ? SITE.sign : arg;
-      const m = name === 'word' ? wordMask(text, W < 900 ? 0.17 : 0.17, W < 900 ? 0.55 : 0.68) : wordMask(text, 0.18, 0.82);
-      for (let i = 0; i < N; i++) if (m[i]) data[i * 4 + 3] = 1;
-      return { name, arg, data, wall: true };
+      const lead = document.querySelector('.hero .lead'), end = lead ? (lead.offsetTop - 26) / H : 1;     // pavadinimas telpa virš teksto
+      const m = name === 'word' ? wordMask(SITE.sign, Math.max(0.15, 88 / H), clamp(end, 0.36, W < 900 ? 0.55 : 0.68)) : wordMask(arg, 0.18, 0.82);
+      for (let i = 0; i < N; i++) if (m[i]) data[i] = 1;
+      return { name, arg, data, at };
     }
-    if (name === 'board') return { name, arg, data, wall: true };
-    const s = SHAPES[name](), sp = s.centre ? { x: 0, y: 0, s: Math.min(W, H) * 0.74 } : spot(), n = Math.min(s.pts.length, N);
-    for (let k = 0; k < n; k++) {
-      const p = s.pts[k], i = order[k] * 4;
-      data[i] = p[0] * sp.s; data[i + 1] = p[1] * sp.s; data[i + 2] = p[2] * sp.s; data[i + 3] = p[3];
+    if (name === 'read') return { name, arg, data, at, hush: 0.1 };          // prie ilgesnio teksto siena pritemsta
+    if (name === 'board' || name === 'calm') return { name, arg, data, at };
+    // Figūros kvadrate esančios sienos lemputės
+    const s = SHAPES[name](), sp = s.centre ? { x: 0, y: 0, s: Math.min(W, H) * 0.74 } : spot(), C = (cols - 1) / 2, Q = (rows - 1) / 2;
+    const cu = Math.round(sp.x / step + C), cv2 = Math.round(Q - sp.y / step), half = Math.ceil((sp.s * 0.58) / step);
+    sp.x = (cu - C) * step; sp.y = (Q - cv2) * step;
+    const ids = [], xs = [], ys = [], us = [], vs = [];
+    for (let v = -half; v <= half; v++) for (let u = -half; u <= half; u++) {
+      const k = cu + u, j = cv2 + v;
+      if (k < 0 || j < 0 || k >= cols || j >= rows) continue;
+      ids.push(j * cols + k); xs.push((u * step) / sp.s); ys.push((-v * step) / sp.s); us.push(u); vs.push(v);
     }
-    return { ...s, name, arg, data, n, at: sp };
+    return Object.assign(s, { name, arg, data, at: sp, ids, xs, ys, us, vs, half, n: ids.length });
   }
 
-  // Dabartinė kiekvienos lemputės vieta, kad naujas virsmas prasidėtų nuo jos
-  function pose(s, t) {
-    if (s.wall || !s.at) return { turn: [0, 0, 0, 0], at: [0, 0, 1, 0] };
-    const beat = s.beat ? 1 + 0.06 * Math.pow(Math.abs(Math.sin(t * 2.6)), 6) : 1;
-    return { turn: [s.turn ? s.turn(t) : 0, s.tilt ? s.tilt(t) : 0, s.spin ? s.spin(t) : 0, (s.ripple || 0) * s.at.s], at: [s.at.x, s.at.y, beat, 0] };
-  }
-  function bake(t) {
-    const { turn: [tx, ty, tz, rip], at } = pose(now, t), D = now.data;
-    const sz = Math.sin(tz), cz = Math.cos(tz), sy = Math.sin(tx), cy = Math.cos(tx), sx = Math.sin(ty), cx = Math.cos(ty);
-    for (let i = 0; i < N * 4; i += 4) {
-      let x = D[i], y = D[i + 1], z = D[i + 2]; const b = D[i + 3];
-      if (b >= 0.05) {
-        z += Math.sin(Math.hypot(x, y) * 0.055 - t * 3.4) * rip * (0.4 + loud[0]);
-        let u = cz * x - sz * y; y = sz * x + cz * y; x = u;
-        u = cy * x + sy * z; z = cy * z - sy * x; x = u;
-        u = cx * y - sx * z; z = sx * y + cx * z; y = u;
-        x = x * at[2] + at[0]; y = y * at[2] + at[1]; z *= at[2];
+  // Uždega figūros lemputes. Piešinys perskaitomas po 3×3 taškus kiekvienai lemputei, todėl kraštai švelnūs.
+  const pad = document.createElement('canvas'), pen = pad.getContext('2d', { willReadFrequently: true }), K = 3;
+  function shine(s, t) {
+    if (s.frame) s.frame(t, s);
+    const side = (s.half * 2 + 1) * K;
+    let px = null;
+    if (s.draw) {
+      if (pad.width !== side) pad.width = pad.height = side;
+      const k = (s.at.s / 100 / step) * K, o = side / 2 - 50 * k;
+      pen.setTransform(1, 0, 0, 1, 0, 0); pen.clearRect(0, 0, side, side);
+      pen.save(); pen.setTransform(k, 0, 0, k, o, o);
+      pen.globalAlpha = 1; pen.globalCompositeOperation = 'source-over'; pen.fillStyle = pen.strokeStyle = '#000'; pen.lineCap = pen.lineJoin = 'round'; pen.lineWidth = 7;
+      s.draw(pen, t); pen.restore();
+      px = pen.getImageData(0, 0, side, side).data;
+    }
+    for (let i = 0; i < s.n; i++) {
+      let c = 0;
+      if (px) {
+        const x0 = (s.us[i] + s.half) * K, y0 = (s.vs[i] + s.half) * K;
+        for (let v = 0; v < K; v++) for (let u = 0; u < K; u++) { const q = ((y0 + v) * side + x0 + u) * 4; c += px[q + 3] * (1 + px[q] / 255); }
+        c /= 255 * K * K;
       }
-      const d = smooth(clamp(mix * 1.6 - R[i] * 0.6, 0, 1)), m = Math.sin(d * Math.PI) * fly;
-      A[i] += (x - A[i]) * d + (R[i + 1] - 0.5) * 240 * m;
-      A[i + 1] += (y - A[i + 1]) * d + (R[i + 2] - 0.5) * 240 * m;
-      A[i + 2] += (z - A[i + 2]) * d + (R[i + 3] - 0.5) * 460 * m;
-      A[i + 3] += (b - A[i + 3]) * d;
+      s.data[s.ids[i]] = s.light ? s.light(s.xs[i], s.ys[i], t, c, s.us[i], s.vs[i], i) : c;
+    }
+  }
+
+  // Dabartinis kiekvienos lemputės ryškumas, kad naujas virsmas prasidėtų nuo jo
+  const reach = () => Math.max(W, H) * 0.75;
+  function bake() {
+    for (let i = 0; i < N; i++) {
+      const q = i * 4, x = wall[i * 2], y = wall[i * 2 + 1];
+      const late = Math.min(1, Math.hypot(x - now.at.x, y - now.at.y) / reach()) * 0.6 + R[q] * 0.4;
+      const d = smooth(clamp(mix * 1.6 - late * 0.6, 0, 1)), m = Math.sin(d * Math.PI) * fly;
+      A[q] += (x - A[q]) * d + (R[q + 1] - 0.5) * 240 * m;
+      A[q + 1] += (y - A[q + 1]) * d + (R[q + 2] - 0.5) * 240 * m;
+      A[q + 2] += -A[q + 2] * d + (R[q + 3] - 0.5) * 460 * m;
+      A[q + 3] += (now.data[i] - A[q + 3]) * d;
     }
     load('a', A);
   }
 
   // ---------- piešimas ----------
-  const pal = PALETTES.aurora.stops.map(rgb);
-  let fxName = 'aurora', eye = [0, 0], eyeTo = [0, 0], hand = [0, 0, 0], handTo = 0, waves = [], blast = null, pull = [0, 0, 0], fall = -1;
-  let power = 1, powerTo = 1, day = 0, amb = [0, 0], ambTo = 0, frame = 0, last = 0, T = 0, levels = null, onFrame = null, speed = 1;
+  const pal = PALETTES.mono.stops.map(rgb);
+  let fxName = 'mono', eye = [0, 0], eyeTo = [0, 0], hand = [0, 0, 0], handTo = 0, waves = [], blast = null, pull = [0, 0, 0], fall = -1;
+  let power = 1, powerTo = 1, day = 0, amb = [0, 0], ambTo = 0, frame = 0, last = 0, T = 0, onFrame = null, speed = 1, lit = 0, hush = 1;
 
   function paint(t) {
     if (!N) return;
-    const { turn, at } = pose(now, t), pick = PALETTES[now.fx || fxName];
-    pick.stops.forEach((h, i) => { const c = rgb(h); for (let k = 0; k < 3; k++) pal[i][k] += (c[k] - pal[i][k]) * (calm.matches ? 1 : soft(0.08)); });
-    if (now.live && now.n) {
-      if (now.frame) now.frame(t);
-      for (let k = 0; k < now.n; k++) now.data[order[k] * 4 + 3] = now.live(k, t);
-      load('b', now.data);
-    }
+    const mono = fxName === 'mono', pick = PALETTES[(!mono && now.fx) || fxName], stops = (day && pick.day) || pick.stops;
+    stops.forEach((h, i) => { const c = rgb(h); for (let k = 0; k < 3; k++) pal[i][k] += (c[k] - pal[i][k]) * (calm.matches ? 1 : soft(0.08)); });
+    if (now.ids && (calm.matches || performance.now() - lit > 15)) { lit = performance.now(); shine(now, t); load('b', now.data); }
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
     const u1 = (n, v) => gl.uniform1f(loc[n], v);
     gl.uniform2f(loc.uView, W, H); gl.uniform2f(loc.uEye, eye[0], eye[1]);
-    u1('uDpr', dpr); u1('uT', t); u1('uMix', mix); u1('uStep', step); u1('uPower', power); u1('uDay', day); u1('uFly', fly);
-    u1('uStyle', pick.style); u1('uLoud', loud[0]); u1('uFall', fall);
-    gl.uniform4fv(loc.uTurn, turn); gl.uniform4fv(loc.uAt, at);
+    u1('uDpr', dpr); u1('uT', t); u1('uMix', mix); u1('uStep', step); u1('uPower', power * hush); u1('uDay', day); u1('uFly', fly);
+    u1('uStyle', pick.style); u1('uFall', fall);
+    gl.uniform3f(loc.uFrom, now.at.x, now.at.y, reach());
     gl.uniform4f(loc.uHand, hand[0], hand[1], hand[2], W < 900 ? 90 : 150);
     gl.uniform4f(loc.uBlast, blast ? blast.x : 0, blast ? blast.y : 0, blast ? blast.age : 0, blast ? 1 : 0);
     gl.uniform4f(loc.uPull, ...pull, 0);
     const w = new Float32Array(WAVES * 4);
     waves.forEach((v, i) => w.set([v.x, v.y, v.age, v.k], i * 4));
     gl.uniform4fv(loc.uWave, w);
-    gl.uniform2f(loc.uAmb, amb[0], amb[1]);
+    gl.uniform2f(loc.uAmb, amb[0], amb[1] * hush);
     gl.uniform3fv(loc.uPal, pal.flat());
     gl.drawArrays(gl.POINTS, 0, N);
   }
@@ -482,43 +523,43 @@ void main() {
     hand[2] += (handTo - hand[2]) * soft(0.12);
     power += (powerTo - power) * soft(0.09);
     amb[1] += (ambTo - amb[1]) * soft(0.03);
+    hush += ((now.hush || 1) - hush) * soft(0.05);
     waves.forEach((v) => { v.age += dt; }); waves = waves.filter((v) => v.age < 1.9);
     if (blast && (blast.age += dt) > 6) blast = null;
     if (fall >= 0 && (fall += dt) > 5) fall = -1;
-    const s = levels && levels();
-    const want = s || [0.42 + 0.3 * Math.sin(T * 2.1) * Math.sin(T * 0.7), 0.45 + 0.25 * Math.sin(T * 1.6 + 1), 0.4 + 0.28 * Math.sin(T * 2.7 + 2)];
+    const want = [0.42 + 0.3 * Math.sin(T * 2.1) * Math.sin(T * 0.7), 0.45 + 0.25 * Math.sin(T * 1.6 + 1), 0.4 + 0.28 * Math.sin(T * 2.7 + 2)];
     for (let k = 0; k < 3; k++) loud[k] += (want[k] - loud[k]) * soft(0.25);
     if (onFrame) onFrame(soft);
     paint(T);
     run();
   }
   function run() { if (ok && !frame && !document.hidden && !calm.matches) frame = requestAnimationFrame(loop); }
-  const still = () => { if (ok && calm.matches) { mix = 1; paint(2); } };
+  const still = () => { if (ok && calm.matches) { mix = 1; hush = now.hush || 1; paint(2); } };
 
   // ---------- valdymas ----------
   const at = (x, y) => [x - W / 2, H / 2 - y];
   const api = {
     calm, PALETTES,
     get size() { return { cols, rows, W, H }; },
-    get loud() { return loud; },
     get fx() { return fxName; },
-    show(name, arg, seconds = 1.5, scatter = 1, force = false) {
+    get shape() { return now.name; },
+    show(name, arg, seconds = 1.5, force = false) {
       if (!ok || !N) { now.name = name; now.arg = arg; return; }
       if (!force && now.name === name && now.arg === arg) return;
-      bake(T); fly = scatter; dur = seconds; mix = 0;
+      bake(); fly = 0; dur = seconds; mix = 0; lit = 0;
       now = make(name, arg); load('b', now.data);
       still();
     },
     // Tiesioginis sienos valdymas: value(stulpelis, eilutė) grąžina ryškumą
     board(value) {
       if (!ok || now.name !== 'board') return;
-      for (let j = 0, i = 3; j < rows; j++) for (let k = 0; k < cols; k++, i += 4) now.data[i] = value(k, j);
+      for (let j = 0, i = 0; j < rows; j++) for (let k = 0; k < cols; k++, i++) now.data[i] = value(k, j);
       load('b', now.data); still();
     },
     setFx(name) {
       fxName = name;
-      const [c1, c2] = PALETTES[name].css, st = document.documentElement.style;
-      st.setProperty('--c1', c1); st.setProperty('--c2', c2);
+      const st = document.documentElement.style;          // mono spalvas nustato style.css
+      PALETTES[name].css.forEach((c, i) => { if (c) st.setProperty('--c' + (i + 1), c); else st.removeProperty('--c' + (i + 1)); });
       still();
     },
     wave(x, y, k = 1) { if (!calm.matches) { const [px, py] = at(x, y); waves.push({ x: px, y: py, age: 0, k }); if (waves.length > WAVES) waves.shift(); } },
@@ -531,8 +572,7 @@ void main() {
     day(on) { day = on ? 1 : 0; if (ok) paint(calm.matches ? 2 : T); },
     ambient(name) { const k = ['', 'snow', 'rain', 'stars'].indexOf(name || ''); if (k > 0) { amb = [k, calm.matches ? 1 : 0]; ambTo = 1; } else ambTo = 0; still(); },
     speed(v) { speed = v; },
-    side(v) { if (v !== side) { side = v; if (N) api.show(now.name, now.arg, 0.8, 0.3, true); } },
-    listen(fn) { levels = fn; },
+    side(v) { if (v !== side) { side = v; if (N) api.show(now.name, now.arg, 0.8, true); } },
     each(fn) { onFrame = fn; },
     redraw() { if (N) { now = make(now.name, now.arg); load('b', now.data); still(); } },
   };
@@ -546,7 +586,7 @@ void main() {
     document.addEventListener('visibilitychange', () => { last = performance.now(); run(); });
     calm.addEventListener('change', () => { still(); run(); });
     cv.addEventListener('webglcontextlost', (e) => { e.preventDefault(); ok = false; });
-    cv.addEventListener('webglcontextrestored', () => { setup(); ok = true; load('r', R); load('g', G); load('a', A); load('b', now.data); run(); });
+    cv.addEventListener('webglcontextrestored', () => { setup(); ok = true; load('r', R); load('g', G); load('w', wall); load('a', A); load('b', now.data); run(); });
     if (document.fonts && document.fonts.load) document.fonts.load('800 40px Unbounded', SITE.sign).then(() => api.redraw(), () => {});
     run();
   } catch (e) {

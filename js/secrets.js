@@ -5,7 +5,7 @@
   const IDS = ['bulb', 'say', 'cord', 'nova', 'blackout', 'shake', 'sleep', 'away', 'snake', 'twinkle', 'logic', 'disco', 'gravity', 'clock', 'night', 'lost'];
   const hint = (id) => Site.t('h' + id[0].toUpperCase() + id.slice(1));
   const found = new Set((store.get('secrets') || '').split(',').filter((id) => IDS.includes(id)));
-  const root = document.documentElement, body = document.body, calm = Lights.calm;
+  const calm = Lights.calm;
   const box = $('#secrets'), toast = $('#toast'), row = $('#row'), input = $('#word');
   const tally = () => `${found.size} / ${IDS.length}`;
   let toastTimer = 0;
@@ -26,7 +26,6 @@
     found.add(id); store.set('secrets', [...found].join(',')); draw();
     toast.hidden = true; void toast.offsetWidth; toast.hidden = false;
     clearTimeout(toastTimer); toastTimer = setTimeout(() => { toast.hidden = true; }, 6000);
-    if (Sound.on) [1, 3, 5, 8].forEach((n, i) => setTimeout(Sound.tone, i * 90, n));
     if (found.size === IDS.length) setTimeout(finale, 2600);
   }
   Site.onLanguage(draw);
@@ -39,7 +38,7 @@
   const fireworks = (n, gentle) => { for (let i = 0; i < n; i++) setTimeout(() => { const x = innerWidth * (0.15 + Math.random() * 0.7), y = innerHeight * (0.15 + Math.random() * 0.5); gentle || i % 3 ? Lights.wave(x, y, 1.6) : Lights.blast(x, y); }, i * 420); };
   function finale() {
     if (box.open) box.close();
-    setFx('gold'); Stage.play('star', undefined, { hold: 9 }); fireworks(16, true);
+    Colour.set({ on: true, fx: 'gold' }); Stage.play('star', undefined, { hold: 9 }); fireworks(16, true);
   }
 
   // ---------- 1. atsilaisvinusi lemputė ----------
@@ -59,13 +58,13 @@
     [list('logic logika'), () => puzzle()],
     [list('time clock laikas laikrodis'), () => clock()],
     [list('love heart meile sirdis'), () => Stage.play('heart', undefined, { hold: 6 })],
-    [list('star zvaigzde'), () => { Stage.play('star', undefined, { hold: 6 }); }],
+    [list('star zvaigzde'), () => Stage.play('star', undefined, { hold: 6 })],
     [list('snow sniegas'), () => weather('snow')],
     [list('rain matrix lietus'), () => weather('rain')],
-    [list('soundz'), () => { setSound(true); Stage.play('disc', undefined, { hold: 8 }); }],
+    [list('soundz'), () => Stage.play('disc', undefined, { hold: 8 })],
     [list('lumiqo'), () => { Stage.play('tree', undefined, { hold: 8 }); fireworks(4, true); }],
     [list('dark tamsa'), () => blackout()],
-    [list('light sviesa day diena'), () => flip(...mid())],
+    [list('light sviesa day diena'), () => Day.flip(...mid())],
     [list('boom firework fireworks fejerverkas'), () => fireworks(9)],
   ];
   function cast(text) {
@@ -99,18 +98,17 @@
   });
   input.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); if (input.value.trim()) box.querySelector('form').requestSubmit(); } });
 
-  // ---------- 9. ir 10. kodas bei skaičių klavišai ----------
+  // ---------- 9. ir 10. kodas bei skaičiai: žvaigždutės daina ----------
   const CODE = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
   let codeAt = 0, tune = '';
   function key(n) {
-    Sound.tone(n);
     Lights.wave(innerWidth * ((n - 0.5) / 8), innerHeight * 0.55, 1.2);
     tune = (tune + n).slice(-7);
     if (tune === '1155665') { tune = ''; setTimeout(() => { weather('stars'); Stage.play('star', undefined, { hold: 5 }); find('twinkle'); }, 500); }
   }
   addEventListener('keydown', (e) => {
     if (e.key === 'Escape') { if (game) endGame(); goHome(); lightsOn(); land(); typed = ''; if (Stage.busy) Stage.release(); return; }
-    if (e.ctrlKey || e.metaKey || e.altKey || e.isComposing || game || box.open || $('#puzzle').open || e.target.closest('input, select, textarea')) return;
+    if (e.ctrlKey || e.metaKey || e.altKey || e.isComposing || game || $('dialog[open]') || e.target.closest('input, select, textarea')) return;
     const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
     codeAt = k === CODE[codeAt] ? codeAt + 1 : k === CODE[0] ? (codeAt === 2 ? 2 : 1) : 0;
     if (codeAt === CODE.length) { codeAt = 0; snake(); return; }
@@ -122,17 +120,6 @@
   });
 
   // ---------- 3. virvutė: diena ir naktis ----------
-  const paintDay = (on) => { root.classList.toggle('day', on); Lights.day(on); $('meta[name=theme-color]').content = on ? '#eceef3' : '#08080c'; };
-  if (store.get('day') === '1') paintDay(true);
-  function flip(x, y) {
-    const on = !root.classList.contains('day');
-    store.set('day', on ? '1' : '');
-    if (!document.startViewTransition || calm.matches) { paintDay(on); return; }
-    document.startViewTransition(() => paintDay(on)).ready.then(() => {
-      const far = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-      root.animate({ clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${far}px at ${x}px ${y}px)`] }, { duration: 750, easing: 'cubic-bezier(.6,0,.2,1)', pseudoElement: '::view-transition-new(root)' });
-    }, () => {});
-  }
   {
     const cord = $('#cord'), path = cord.querySelector('path'), knob = cord.querySelector('circle');
     const n = 9, L = Math.min(104, innerHeight * 0.13), seg = L / (n - 1);
@@ -162,7 +149,7 @@
       if (drag || rest < 40) frame = requestAnimationFrame(tick);
     };
     const wake = () => { rest = 0; if (!frame) frame = requestAnimationFrame(tick); };
-    const pull = () => { const r = knob.getBoundingClientRect(); flip(r.left + r.width / 2, r.top + r.height / 2); find('cord'); };
+    const pull = () => { const r = knob.getBoundingClientRect(); Day.flip(r.left + r.width / 2, r.top + r.height / 2); find('cord'); };
     const grab = (e) => { const r = cord.getBoundingClientRect(); return { x: Math.max(-110, Math.min(110, e.clientX - r.left)), y: Math.min(280, e.clientY - r.top) }; };
     cord.addEventListener('pointerdown', (e) => { cord.setPointerCapture(e.pointerId); drag = grab(e); pulled = false; wake(); });
     cord.addEventListener('pointermove', (e) => { if (drag) { drag = grab(e); if (Math.hypot(drag.x, drag.y) > L + 34) pulled = true; } });
@@ -204,7 +191,7 @@
   function blackout() {
     if (root.classList.contains('dark')) return;
     torch({ clientX: mouse.x, clientY: mouse.y });
-    root.classList.add('dark'); Lights.power(0.9); setSound(false);
+    root.classList.add('dark'); Lights.power(0.9);
     addEventListener('pointermove', torch, { passive: true }); addEventListener('pointerdown', torch, { passive: true });
     darkTimer = setTimeout(lightsOn, 45000);
     find('blackout');
@@ -225,7 +212,7 @@
   {
     let dir = 0, turns = [], seen = 0, last = 0;
     addEventListener('pointermove', (e) => {
-      if (game || box.open || root.classList.contains('dark') || Math.abs(e.movementX) < 14) return;
+      if (game || $('dialog[open]') || root.classList.contains('dark') || Math.abs(e.movementX) < 14) return;
       const d = Math.sign(e.movementX), t = performance.now();
       if (d !== dir) { dir = d; turns = [...turns.filter((v) => t - v < 1100), t]; if (turns.length >= 7) { turns = []; drop(); } }
     }, { passive: true });
@@ -240,7 +227,7 @@
   {
     let idle = 0, asleep = false, left = 0;
     const nap = () => {
-      if (document.hidden || Stage.busy || Sound.on || game || box.open || $('#puzzle').open || root.classList.contains('dark')) { wake(); return; }
+      if (document.hidden || Stage.busy || game || $('dialog[open]') || root.classList.contains('dark')) { wake(); return; }
       asleep = true; Lights.power(0.55); Lights.speed(0.35); Stage.play('say', 'z z z', { hold: 0, dur: 3, mode: 'sleep' });
     };
     const wake = () => {
@@ -295,7 +282,7 @@
       if (game.body.some(([x, y]) => x === head[0] && y === head[1])) { over(); return; }
       game.body.unshift(head);
       if (eat) {
-        score.textContent = ++game.points; food(); if (Sound.on) Sound.tone(1 + (game.points % 8));
+        score.textContent = ++game.points; food();
         Lights.wave((ox + head[0] * 3) * innerWidth / cols, (oy + head[1] * 3) * innerHeight / rows, 0.8);
       }
       show(); game.timer = setTimeout(tick, Math.max(62, 128 - game.points * 3));
@@ -373,14 +360,14 @@
   // ---------- 12. diskoteka ----------
   let dance = null;
   function party() {
-    if (!dance) dance = { sound: Sound.on, fx: Lights.fx };
-    clearTimeout(dance.timer); setSound(true, true); setFx('rainbow', false); Lights.speed(1.7);
+    if (!dance) dance = { was: Colour.state };
+    clearTimeout(dance.timer); Colour.set({ on: true, fx: 'rainbow' }, false); Lights.speed(1.7);
     Stage.play('ball', undefined, { hold: 16 }); find('disco');
     dance.timer = setTimeout(goHome, 17000);
   }
   function goHome() {
     if (!dance) return;
-    clearTimeout(dance.timer); Lights.speed(1); setFx(dance.fx, false); setSound(dance.sound); dance = null;
+    clearTimeout(dance.timer); Lights.speed(1); Colour.set(dance.was, false); dance = null;
   }
 
   // ---------- 13. gravitacija ----------
@@ -391,7 +378,7 @@
     if (Stage.busy) Stage.release();
     Lights.fall(); find('gravity');
     const floor = innerHeight;
-    const things = $$('.brand, nav a, #sound, .lang, .lead h1, .lead p, .fx button, .hint, .name span, .big, .files > *, .text .note, .tilt, .shot figcaption, .phones img, .steps li.on > *, .install h2, .ways li, .row i, .small p')
+    const things = $$('.brand, nav a, #open, .lang, .lead h1, .lead p, .go, .fx button, .hero .switch, .hint, .head, .name span, .big, .text .files > *, .get > *, .text .note, .tilt, .shot figcaption, .phones img, .steps li.on > *, .sheet h3, .list h4, .list p, .count li, .install h2, .fold, .row i, .small p')
       .map((el) => ({ el, r: el.getBoundingClientRect() })).filter(({ r }) => r.width && r.bottom > 0 && r.top < floor)
       .map(({ el, r }) => ({ el, r, x: 0, y: 0, a: 0, vx: (Math.random() - 0.5) * 260, vy: -Math.random() * 260, va: (Math.random() - 0.5) * 110, wait: Math.random() * 0.5 }));
     things.forEach((o) => { o.el.style.transition = 'none'; o.el.classList.add('falling'); });
@@ -456,6 +443,6 @@
 
   // ---------- tiems, kurie atsidaro konsolę ----------
   window.light = (text = 'hello') => { if (!cast(String(text))) say(String(text)); return tally(); };
-  console.log('%c● ● ●  Pure Logic', 'font: 700 22px monospace; color: #4fe3c1');
+  console.log('%c● ● ●  Pure Logic', 'font: 700 22px monospace; color: #fff; background: #070707; padding: 4px 10px');
   console.log("You found the switchboard. Try  light('hello')  or  light('disco')");
 }
