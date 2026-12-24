@@ -17,18 +17,18 @@ const SITE = {
   downloadsReady: true,
 
   // Iš kur siunčiami failai
-  from: 'https://github.com/d0fkaaa/purelogic/releases/download/v1.0/',
+  from: 'https://github.com/d0fkaaa/purelogic/releases/download/v1.1/',
 
   // note: 'setup' = „Diegimo failas“, 'portable' = „Veikia be diegimo“, kitoks tekstas rodomas toks, koks yra
   // sha: failo SHA-256 kodas (PowerShell: Get-FileHash failas)
   downloads: {
-    soundz: { name: 'SoundZ', version: '1.0', files: [
-      { system: 'Android', note: 'APK', file: 'SoundZ-1.0.apk', mb: 25, sha: 'c536d1e9a0f6a3889afb1e4666bd668c7aad2c453decf524deaa10cd2f99ec02' },
-      { system: 'Windows', note: 'setup', file: 'SoundZ-Setup-1.0.0.exe', mb: 74, sha: 'a09dfa2070a102c83e2810be7116f819461a66384d7b1bb10f7adb7d1aff7e61' },
-      { system: 'Windows', note: 'portable', file: 'SoundZ-Portable-1.0.0.exe', mb: 74, sha: 'd2676fa2a6fad349d618e0ba5bb0197fc2c8a42bb0122e9e4ae49f28daff2c0e' },
+    soundz: { name: 'SoundZ', version: '1.1', files: [
+      { system: 'Android', note: 'APK', file: 'SoundZ-1.1.apk', mb: 24, sha: 'c46982a1b292a894e3042d1f7f5bcded85833e802d8419359d2c36afe586d6b5' },
+      { system: 'Windows', note: 'setup', file: 'SoundZ-Setup-1.1.exe', mb: 74, sha: '01e1e2b663ba4b10160b8a7073fddb3b4e763cd11fe8040b5f6d21ee59ed17a8' },
+      { system: 'Windows', note: 'portable', file: 'SoundZ-Portable-1.1.exe', mb: 74, sha: '2f3d30722701fc8fd4d08d65f771d70a95d5970a261f44fc94c952380578c994' },
     ] },
-    lumiqo: { name: 'Lumiqo', version: '1.0', files: [
-      { system: 'Android', note: 'APK', file: 'Lumiqo-1.0.apk', mb: 23, sha: '7e611cf2e21e603ad2cdf9e22ddcc5a61e286e2c8d3809de883b562dc81af781' },
+    lumiqo: { name: 'Lumiqo', version: '1.1', files: [
+      { system: 'Android', note: 'APK', file: 'Lumiqo-1.1.apk', mb: 22, sha: 'e3ae9074c78f221e3a09ed7f9c5d5170de1852d7b12d0bdfdadd4e409bb31b35' },
     ] },
   },
 };

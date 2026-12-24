@@ -97,7 +97,7 @@ try { if ((localStorage.getItem('lang') || 'en') !== 'en') document.documentElem
     <ul class="steps">
       <li data-lights="note"><h3 data-t="sF1t">Bring your playlists</h3><p data-t="sF1d">Import them from Spotify, YouTube, SoundCloud, Deezer or a file.</p></li>
       <li data-lights="search"><h3 data-t="sF5t">Two places to search</h3><p data-t="sF5d">SoundZ finds songs on SoundCloud. If a song is missing there, it tries YouTube.</p></li>
-      <li data-lights="theme"><h3 data-t="sF2t">Your own theme</h3><p data-t="sF2d">Change colours, fonts and effects, then share your theme as a code.</p></li>
+      <li data-lights="theme"><h3 data-t="sF2t">Collect themes</h3><p data-t="sF2d">Two are yours from the start. With an account you can claim holiday themes and earn others by listening.</p></li>
       <li data-lights="fade"><h3 data-t="sF3t">Songs flow together</h3><p data-t="sF3d">The next song fades in while the last one fades out.</p></li>
       <li data-lights="loop"><h3 data-t="sF6t">Music that does not stop</h3><p data-t="sF6d">When the queue ends, SoundZ keeps playing similar songs.</p></li>
       <li data-lights="moon"><h3 data-t="sF4t">Sleep timer</h3><p data-t="sF4d">Music stops by itself after the time you choose.</p></li>
@@ -110,8 +110,8 @@ try { if ((localStorage.getItem('lang') || 'en') !== 'en') document.documentElem
           <li><h4 data-t="sA2t">Equalizer</h4><p data-t="sA2d">Choose a ready sound or set the bass and treble yourself.</p></li>
           <li><h4 data-t="sA3t">Speed and silence</h4><p data-t="sA3d">Play faster or slower and skip long silent parts.</p></li>
           <li><h4 data-t="sA4t">Clean playlists</h4><p data-t="sA4d">Remove duplicates and remixes in one press.</p></li>
-          <li><h4 data-t="sA5t">Colours from the cover</h4><p data-t="sA5d">The player can take its colours from the cover of the song.</p></li>
-          <li><h4 data-t="sA6t">One theme for both</h4><p data-t="sA6d">A theme code from your phone also works on your computer.</p></li>
+          <li><h4 data-t="sA5t">SoundZ Wrapped</h4><p data-t="sA5d">See how many minutes you listened, and your top songs and artists.</p></li>
+          <li><h4 data-t="sA6t">SoundZ Plus</h4><p data-t="sA6d">Make your own themes with any colours, shapes and effects. It will cost €1.49 a month and is not on sale yet.</p></li>
         </ul>
         <p class="note" data-t="sOnly">The equalizer, skipping silence and playlist cleaning are only in the Android app.</p>
       </div>
@@ -128,7 +128,7 @@ try { if ((localStorage.getItem('lang') || 'en') !== 'en') document.documentElem
       <h3 data-t="facts">Good to know</h3>
       <ul class="list">
         <li><h4 data-t="kSystem">System</h4><p><span data-t="reqA">Needs Android 7.0 or newer.</span> <span data-t="reqW">Needs 64-bit Windows 10 or newer.</span></p></li>
-        <li><h4 data-t="kAccount">Account</h4><p data-t="fAccount">Not required. If you create one, it stays on your device.</p></li>
+        <li><h4 data-t="kAccount">Account</h4><p data-t="fAccount">Not required. One account works in both apps. What you save is kept on our server, so you will find it on another device too.</p></li>
         <li><h4 data-t="kNet">Internet</h4><p data-t="sNet">Required, because the music comes from SoundCloud and YouTube.</p></li>
         <li><h4 data-t="kPerm">Permissions</h4><p data-t="sPerm">Notifications, so you can control the music from the lock screen. The microphone is not needed.</p></li>
       </ul>
@@ -143,7 +143,7 @@ try { if ((localStorage.getItem('lang') || 'en') !== 'en') document.documentElem
         <h3 class="sr" data-t="download">Download</h3>
         <div class="files" data-app="lumiqo"></div>
         <p class="note" data-t="lLang">The app is in English and Lithuanian.</p>
-        <p class="note" data-t="lPriv">No ads, no tracking and no Lumiqo server.</p>
+        <p class="note" data-t="lPriv">No ads and no tracking.</p>
       </div>
     </div>
     <div class="phones" data-lights="calm">
@@ -185,14 +185,14 @@ try { if ((localStorage.getItem('lang') || 'en') !== 'en') document.documentElem
       <ol class="count">
         <li data-t="lS1">Plug in the lights and open Lumiqo.</li>
         <li data-t="lS2">Add a light. The app looks for it by Bluetooth and Wi-Fi.</li>
-        <li data-t="lS3">Tap any effect in the gallery and it starts playing.</li>
+        <li data-t="lS3">Tap an effect to see it on your lights, then press “Apply”.</li>
       </ol>
     </div>
     <div class="sheet" data-lights="read">
       <h3 data-t="facts">Good to know</h3>
       <ul class="list">
         <li><h4 data-t="kSystem">System</h4><p data-t="reqA">Needs Android 7.0 or newer.</p></li>
-        <li><h4 data-t="kAccount">Account</h4><p data-t="fAccount">Not required. If you create one, it stays on your device.</p></li>
+        <li><h4 data-t="kAccount">Account</h4><p data-t="fAccount">Not required. One account works in both apps. What you save is kept on our server, so you will find it on another device too.</p></li>
         <li><h4 data-t="kNet">Internet</h4><p data-t="lNet">Not required. The phone talks to the lights over home Wi-Fi or Bluetooth.</p></li>
         <li><h4 data-t="kPerm">Permissions</h4><p data-t="lPerm">Camera for scanning, microphone for music mode, Bluetooth for finding lights. If you refuse one, the rest still works.</p></li>
       </ul>
@@ -244,11 +244,11 @@ try { if ((localStorage.getItem('lang') || 'en') !== 'en') document.documentElem
       <div class="text">
         <h2 class="head" data-t="faq">Questions</h2>
         <div class="folds">
-          <details class="fold"><summary data-t="q1">Do the apps cost anything?</summary><p data-t="r1">Not at the moment. You can download both without paying. Later we want to charge a small price, so we can keep improving them.</p></details>
+          <details class="fold"><summary data-t="q1">Do the apps cost anything?</summary><p data-t="r1">Not at the moment. You can download both without paying. Later SoundZ Plus, which lets you make your own themes, will cost €1.49 a month.</p></details>
           <details class="fold"><summary data-t="q2">Why are they not on Google Play?</summary><p data-t="r2">For now this page is the only place to get them. That is also why Android asks you to allow the installation.</p></details>
           <details class="fold"><summary data-t="q3">Why do I see a warning?</summary><p data-t="r3">Android and Windows warn about apps from developers they do not know yet. Make sure the file came from purelogic.fun.</p></details>
           <details class="fold"><summary data-t="q4">Is there an iPhone version?</summary><p data-t="r4">Not at the moment. SoundZ runs on Android and Windows, Lumiqo on Android.</p></details>
-          <details class="fold"><summary data-t="q5">What do you know about me?</summary><p data-t="r5">Nothing. We put no ads and no tracking in the apps. This page only remembers your language, colours and found secrets in your own browser.</p></details>
+          <details class="fold"><summary data-t="q5">What do you know about me?</summary><p data-t="r5">Without an account, nothing. If you create one, our server keeps your email and what the apps save: playlists, themes, listening statistics and your lights. You can delete it all in the app. There are no ads and no tracking. This page only remembers your language, colours and found secrets in your own browser.</p></details>
           <details class="fold"><summary data-t="q6">How do I get a new version?</summary><p data-t="r6">Come back to this page. The apps do not update by themselves yet.</p></details>
           <details class="fold"><summary data-t="q7">What will you make next?</summary><p data-t="r7">We will show it here when it is ready. It will make some other everyday job simpler.</p></details>
           <details class="fold"><summary data-t="q8">Can I play with the lights on this page?</summary><p data-t="r8">Yes. Press them, type a word or pull the cord at the top. There are also 16 secrets hidden here.</p></details>
