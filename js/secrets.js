@@ -59,6 +59,7 @@
     [list('time clock laikas laikrodis'), () => clock()],
     [list('love heart meile sirdis'), () => Stage.play('heart', undefined, { hold: 6 })],
     [list('star zvaigzde'), () => Stage.play('star', undefined, { hold: 6 })],
+    [list('coffee kava kaffee cafe caffe kaffe kahve kahvi kohv'), () => Stage.play('cup', undefined, { hold: 7 })],
     [list('snow sniegas'), () => weather('snow')],
     [list('rain matrix lietus'), () => weather('rain')],
     [list('soundz'), () => Stage.play('disc', undefined, { hold: 8 })],

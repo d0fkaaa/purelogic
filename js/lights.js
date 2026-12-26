@@ -264,6 +264,7 @@ void main() {
   const loops = (t, n) => { const v = (((t / n) % 1) + 1) % 1; return v; };
 
   let brush = [], loud = [0.4, 0.4, 0.4];
+  const slow = { at: 0, last: 0, now: -1, dt(t) { if (t === this.now) return 0; const d = clamp(t - this.now, 0, 0.1); this.now = t; return d; } };
   const SHAPES = {
     calm: () => ({}),
     // {studio}
@@ -280,7 +281,7 @@ void main() {
     coin: () => ({ draw: (g, t) => {
       squeeze(g, Math.cos(t * 1.3)); g.lineWidth = 7;
       g.globalAlpha = 0.16; g.beginPath(); g.arc(50, 50, 42, 0, TAU); g.fill(); g.globalAlpha = 1;
-      g.beginPath(); g.arc(50, 50, 42, 0, TAU); g.stroke(); write(g, '€', 50, 50, 68);
+      g.beginPath(); g.arc(50, 50, 42, 0, TAU); g.stroke(); write(g, '€0', 37, 50, 63.5);
     }, light: glint }),
     grow: () => ({ light: (x, y, t, c, u, v) => {             // iš vienos lemputės išauga visas tinklas
       const far = Math.abs(u) + Math.abs(v), age = loops(t, 7) * 7 * 7 - far;
@@ -402,6 +403,47 @@ void main() {
       g.globalAlpha = 0.5; g.lineWidth = 3; for (let i = 0; i < 12; i++) { const an = (i / 12) * TAU; line(g, [50 + Math.sin(an) * 34, 50 - Math.cos(an) * 34], [50 + Math.sin(an) * 38, 50 - Math.cos(an) * 38]); }
       g.globalAlpha = 1; hand(h / 12, 20, 7); hand(m / 60, 32, 5); g.strokeStyle = '#fff'; hand(s / 60, 36, 2);
     } }),
+    slow: () => ({ light: (x, y, t) => {                      // ta pati daina lėtai ir greitai
+      if (Math.abs(x) > 0.52) return 0;
+      const v = loops(t, 9), k = v < 0.5 ? smooth(clamp((v - 0.02) / 0.09, 0, 1)) : 1 - smooth(clamp((v - 0.52) / 0.09, 0, 1));
+      const f = 9 + k * 24, run = (slow.at += (1.1 + k * 5.4) * slow.dt(t)), edge = Math.cos((x / 1.04) * Math.PI);
+      const h = (0.34 - k * 0.12) * edge * (0.55 + 0.45 * Math.sin(x * 5 + run * 0.3)), d = Math.abs(y - Math.sin(x * f - run) * h);
+      return Math.max(0, 1 - d / 0.055) * 1.15 + 0.12 * Math.max(0, 1 - d / 0.2);
+    } }),
+    squares: () => ({ draw: (g) => {                          // plytelės rodo tikrą laiką
+      const d = new Date(), n = String(d.getHours()).padStart(2, '0') + String(d.getMinutes()).padStart(2, '0');
+      for (let i = 0; i < 4; i++) {
+        const x = 3 + (i % 2) * 49, y = 3 + (i > 1) * 49;
+        g.globalAlpha = 0.16; g.fillRect(x, y, 45, 45); g.globalAlpha = 1; write(g, n[i], 37, x + 22.5, y + 35.5);
+      }
+    }, light: glint }),
+    film: () => ({ light: (x, y, t) => {                      // ekranas ir jo spalvos ant sienos
+      const f = (a, b) => 0.5 + 0.5 * Math.sin(a * 7 + t * 1.1) * Math.cos(b * 9 - t * 0.8 + Math.sin(a * 3 + t * 0.5) * 2);
+      const X = 0.3, Y = 0.175, a = clamp(x, -X, X), b = clamp(y - 0.04, -Y, Y), far = Math.hypot(x - a, y - 0.04 - b);
+      if (far === 0) return X - Math.abs(x) < 0.022 || Y - Math.abs(y - 0.04) < 0.022 ? 1.1 : 0.12 + 0.75 * f(x, y);
+      if (y < -0.13 && y > -0.23 && Math.abs(x) < 0.035 || Math.abs(y + 0.235) < 0.02 && Math.abs(x) < 0.13) return 0.8;
+      return far < 0.05 ? 0 : Math.max(0, 1 - (far - 0.05) / 0.2) * f(a, b) ** 2 * 1.1;
+    } }),
+    branch: () => ({ draw: (g, t) => {                        // šviesa prieina kryžkelę ir pasirenka kelią
+      const n = Math.floor(t / 3.2), v = (t / 3.2) % 1, left = n % 2 === 0, e = left ? 20 : 80;
+      g.globalAlpha = 0.2; g.lineWidth = 6; line(g, [50, 6], [50, 38], [20, 58], [20, 74]); line(g, [50, 38], [80, 58], [80, 74]);
+      const P = (u) => { const q = [[50, 6], [50, 38], [e, 58], [e, 74]], w = clamp(u, 0, 1) * 3, i = Math.min(2, Math.floor(w)), m = w - i; return [q[i][0] + (q[i + 1][0] - q[i][0]) * m, q[i][1] + (q[i + 1][1] - q[i][1]) * m]; };
+      g.globalAlpha = 1; g.lineWidth = 8; g.beginPath(); for (let i = 0; i <= 12; i++) g.lineTo(...P(v * 1.7 - 0.28 + (i / 12) * 0.28)); g.stroke();
+      const on = smooth(clamp((v * 1.7 - 0.95) / 0.12, 0, 1)) * (1 - smooth(clamp((v - 0.9) / 0.1, 0, 1)));
+      g.globalAlpha = 0.2 + 0.8 * (left ? on : 0); star5(g, 20, 88, 13); g.globalAlpha = 0.2 + 0.8 * (left ? 0 : on); g.beginPath(); g.arc(80, 87, 10, 0, TAU); g.fill();
+    } }),
+    rain: () => ({ draw: (g, t) => {                          // skėtis lietuje
+      g.lineWidth = 3; g.globalAlpha = 0.55;
+      for (let i = 0; i < 15; i++) { const x = 3 + i * 6.8, y = loops(t * 1.3 + i * 0.381, 1) * 112 - 8, roof = Math.abs(x - 50) < 39 ? 47 - 32 * Math.sqrt(1 - ((x - 50) / 40) ** 2) : 100; if (y + 9 < roof) line(g, [x, y], [x, y + 8]); }
+      g.globalAlpha = 1; g.beginPath(); g.arc(50, 54, 38, Math.PI, 0); for (let i = 0; i < 4; i++) g.arc(78.5 - i * 19, 54, 9.5, 0, Math.PI, true); g.fill();
+      g.lineWidth = 5; line(g, [50, 54], [50, 84]); g.beginPath(); g.arc(42, 84, 8, 0, Math.PI); g.stroke();
+    } }),
+    cup: () => ({ draw: (g, t) => {                           // garuojantis puodelis
+      g.beginPath(); g.moveTo(12, 38); g.lineTo(72, 38); g.lineTo(72, 62); g.quadraticCurveTo(72, 86, 48, 86); g.lineTo(36, 86); g.quadraticCurveTo(12, 86, 12, 62); g.closePath(); g.fill();
+      g.lineWidth = 7; g.beginPath(); g.arc(73, 56, 13.5, -Math.PI / 2, Math.PI / 2); g.stroke(); g.lineWidth = 6; line(g, [8, 96], [78, 96]);
+      g.lineWidth = 5;
+      for (let i = 0; i < 3; i++) { for (let q = 0; q < 9; q++) { const y = 29 - q * 3.4, w = (u) => 25 + i * 17 + Math.sin(u * 0.21 + t * 2.1 + i * 1.7) * 3.6; g.globalAlpha = Math.max(0, Math.sin(((q + 0.6) / 9.4) * Math.PI)) * (0.45 + 0.4 * Math.sin(t * 1.3 + i * 2)); line(g, [w(y), y], [w(y - 3.4), y - 3.4]); } }
+    }, light: glint }),
     // kiti skyriai
     arrow: () => ({ draw: (g, t) => {
       const y = Math.abs(Math.sin(t * 1.7)) * 11 - 6; g.lineWidth = 11;

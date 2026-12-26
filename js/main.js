@@ -44,7 +44,7 @@ const Site = (() => {
       const name = tag('b', short ? app.name : d.system), info = tag('small', SITE.downloadsReady ? `${short ? (d.system === 'Mac' ? `Mac ${d.note.replace('Apple ', '')}` : d.system) : note}, ${size}` : texts.soon);
       if (!SITE.downloadsReady) return tag('p', '', name, info);
       const a = tag('a', '', name, info);
-      a.href = SITE.from + encodeURIComponent(d.file); a.download = d.file;
+      a.href = (d.from || SITE.from) + encodeURIComponent(d.file); a.download = d.file;
       a.setAttribute('aria-label', `${texts.download}: ${app.name}, ${d.system}, ${note}, ${size}`);
       return a;
     });
@@ -150,6 +150,42 @@ const Day = (() => {
   return { flip };
 })();
 
+// ---------- „jei, tada, kitaip“: paspausk, kas vyksta namuose, ir pažiūrėk, ką padarys šviesos ----------
+{
+  const box = $('#rule'), chips = $$('#rule [data-do]'), then = $('#then');
+  let on = null;
+  const draw = () => {
+    chips.forEach((b) => b.setAttribute('aria-pressed', String(b === on)));
+    then.textContent = on ? Site.t(on.dataset.then) : '…';
+    $$('#rule [data-way]').forEach((el) => el.classList.toggle('on', (el.dataset.way === 'then') === !!on));
+  };
+  chips.forEach((b) => b.addEventListener('click', () => {
+    on = b === on ? null : b; draw();
+    box.dataset.lights = on ? b.dataset.do : 'tree'; Stage.set(box.dataset.lights);     // sąlyga negalioja – įprastas efektas
+    const r = b.getBoundingClientRect(); Lights.wave(r.left + r.width / 2, r.top + r.height / 2, 0.7);
+  }));
+  Site.onLanguage(draw);
+}
+
+// ---------- kava: puslapio adresas ir kaina laikomi kava/kava.json, juo naudojasi ir programėlės ----------
+{
+  const go = $('#kava'), out = $('#cups'), HOSTS = ['buymeacoffee.com', 'www.buymeacoffee.com', 'ko-fi.com'];
+  let n = 1, info = { url: '', price: 0, currency: '€' };
+  const good = () => { try { const u = new URL(info.url.replace('{n}', 1).replace('{sum}', 1)); return u.protocol === 'https:' && HOSTS.includes(u.hostname); } catch (e) { return false; } };
+  const draw = () => {
+    out.textContent = n; $('[data-cup="-1"]').disabled = n < 2;
+    const sum = info.price > 0 ? new Intl.NumberFormat(root.lang, { maximumFractionDigits: 2 }).format(info.price * n) : '';
+    if (good()) { go.href = info.url.replace('{n}', n).replace('{sum}', info.price > 0 ? (info.price * n).toFixed(2) : n); go.target = '_blank'; go.rel = 'noopener'; go.textContent = Site.t('cB') + (sum ? `, ${sum}\u00a0${info.currency}` : ''); }
+    else { go.removeAttribute('href'); go.textContent = Site.t('soon'); }
+  };
+  $$('[data-cup]').forEach((b) => b.addEventListener('click', () => {
+    n = Math.min(50, Math.max(1, n + Number(b.dataset.cup))); draw();
+    const r = b.getBoundingClientRect(); Lights.wave(r.left + r.width / 2, r.top + r.height / 2, 0.5);
+  }));
+  Site.onLanguage(draw);
+  fetch('kava/kava.json').then((r) => r.json()).then((o) => { info = { url: String(o.url || ''), price: Number(o.price) || 0, currency: String(o.currency || '€') }; draw(); }).catch(() => {});
+}
+
 // ---------- meniu ----------
 {
   const menu = $('#menu'), wide = () => innerWidth >= 900;
@@ -165,7 +201,7 @@ const Day = (() => {
 
 // ---------- slinkimas ----------
 {
-  const top = $('.top'), scrolled = [$('.tilt'), $('.phones')];
+  const top = $('.top'), scrolled = [...$$('.tilt'), $('.phones')];
   let before = 0, due = false;
   const update = () => {
     due = false;
@@ -196,8 +232,7 @@ addEventListener('pointerdown', (e) => {
 for (const type of ['pointerup', 'pointercancel']) addEventListener(type, (e) => { if (e.pointerType !== 'mouse') { mouse.on = false; Lights.hand(e.clientX, e.clientY, false); } }, { passive: true });
 root.addEventListener('pointerleave', () => { mouse.on = false; Lights.hand(mouse.x, mouse.y, false); });
 
-{
-  const tilt = $('.tilt');
+for (const tilt of $$('.tilt')) {
   tilt.addEventListener('pointermove', (e) => {
     if (e.pointerType !== 'mouse' || Lights.calm.matches) return;
     const r = tilt.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height, s = tilt.style;
