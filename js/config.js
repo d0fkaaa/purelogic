@@ -6,6 +6,7 @@
 //   2. čia pakeisk „from“ (leidimo adresą), „version“, „file“, „mb“ ir „sha“
 // ============================================================================
 const MAC = 'https://github.com/d0fkaaa/purelogic/releases/download/v1.1/';   // Mac failai lieka 1.1 leidime
+const V15 = 'https://github.com/d0fkaaa/purelogic/releases/download/v1.5/';   // „SoundZ“ 1.5; „Lumiqo“ lieka 1.4 leidime
 const SITE = {
   studio: 'Pure Logic',   // rodoma viršuje, tekste ir apačioje
   sign: 'Pure Logic',     // užrašas iš lempučių; siaurame ekrane žodžiai rašomi atskirose eilutėse
@@ -23,10 +24,10 @@ const SITE = {
   // note: 'setup' = „Diegimo failas“, 'portable' = „Veikia be diegimo“, kitoks tekstas rodomas toks, koks yra
   // sha: failo SHA-256 kodas (PowerShell: Get-FileHash failas)
   downloads: {
-    soundz: { name: 'SoundZ', version: '1.4', files: [
-      { system: 'Android', note: 'APK', file: 'SoundZ-1.4.apk', mb: 24, sha: '2afecaeb51a8def5b585af66b51f69275bb32267314c4b8cd36c8b07ff901842' },
-      { system: 'Windows', note: 'setup', file: 'SoundZ-Setup-1.4.exe', mb: 84, sha: '4e3b116b7a95fd3fa2ce3248e89d5f6b393ece8b3a90385c90ff316c0c6d78c5' },
-      { system: 'Windows', note: 'portable', file: 'SoundZ-Portable-1.4.exe', mb: 74, sha: 'ac3b66008ab8c98ce9c67016e57c9eb8dc0671f1f157230b56ffa5caab5ba545' },
+    soundz: { name: 'SoundZ', version: '1.5', files: [
+      { system: 'Android', note: 'APK', from: V15, file: 'SoundZ-1.5.apk', mb: 24, sha: '8ef559d39820d6e318b8192226a81b144b8d70c9a7d7d47c1f62e192da2c84a5' },
+      { system: 'Windows', note: 'setup', from: V15, file: 'SoundZ-Setup-1.5.exe', mb: 74, sha: 'bf57dba77b1b711a89f2629f80af1845da868815914748c6f6c53d0e1ac7ef42' },
+      { system: 'Windows', note: 'portable', from: V15, file: 'SoundZ-Portable-1.5.exe', mb: 74, sha: '3a0a21c9fc445456d254c15f10c9e08529b5d5c28a01bf124ae54f19e50e900c' },
       { system: 'Mac', note: 'Apple M1+, v1.1', from: MAC, file: 'SoundZ-Mac-Apple-1.1.dmg', mb: 101, sha: 'bece80f576314d29ddd07c07bb61e9a4ce63d903a473f753066fc48b0a2b20c0' },
       { system: 'Mac', note: 'Intel, v1.1', from: MAC, file: 'SoundZ-Mac-Intel-1.1.dmg', mb: 107, sha: '4f1ca435a99d52afcf76c0fc58c5d687736489b5893ed7f1b24b586b7fd21c44' },
     ] },
