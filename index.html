@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pure Logic</title>
-<meta name="description" content="Free apps that simplify everyday life. SoundZ plays your playlists without ads on Android, Windows and Mac. Lumiqo teaches your lights to show the weather and follow music.">
+<meta name="description" content="Free apps that simplify everyday life. SoundZ plays your playlists without ads on iPhone, Android, Windows and Mac. Lumiqo teaches your lights to show the weather and follow music.">
 <meta name="theme-color" content="#070707">
 <link rel="canonical" href="https://purelogic.fun/">
 <meta property="og:type" content="website">
@@ -247,41 +247,60 @@ try { if ((localStorage.getItem('lang') || 'en') !== 'en') document.documentElem
       <div class="text">
         <h2 class="head" data-t="download">Download</h2>
         <p class="big" data-t="dP">Choose the app for your device. No registration.</p>
+        <div class="devs" id="devs" role="group" data-label="dev"></div>
+        <p class="note" id="yours" data-t="yours">We picked the one you are using now.</p>
         <div class="get" data-app="soundz"></div>
         <div class="get" data-app="lumiqo"></div>
       </div>
     </div>
     <div class="install" id="install" data-lights="read">
       <h2 data-t="install">How to install</h2>
-      <div class="ways">
-        <div>
-          <h3>Android</h3>
-          <ol class="count">
-            <li data-t="a1">Download the APK file on your phone and open it.</li>
-            <li data-t="a2">If Android asks, allow your browser to install apps.</li>
-            <li data-t="a4">Google may show a warning, because the app is not from its store. Continue only if the file came from this page.</li>
-            <li data-t="a3">Press Install.</li>
-          </ol>
-          <p class="note" data-t="reqA">Needs Android 7.0 or newer.</p>
-        </div>
-        <div>
-          <h3>Windows</h3>
-          <ol class="count">
-            <li data-t="w1">Download the installer and open it.</li>
-            <li data-t="w2">Windows may warn you, because the app is not signed yet. If the file came from this page, press “More info”, then “Run anyway”.</li>
-            <li data-t="w3">Choose a folder and finish the installation.</li>
-          </ol>
-          <p class="note" data-t="reqW">Needs 64-bit Windows 10 or newer.</p>
-        </div>
-        <div>
-          <h3>Mac</h3>
-          <ol class="count">
-            <li data-t="m1">Check your chip in the Apple menu, “About This Mac”, and download the right file: Apple M1+ or Intel.</li>
-            <li data-t="m2">Open the file and drag SoundZ onto the folder next to it.</li>
-            <li data-t="m3">Open SoundZ. The first time, your Mac will block it, because Apple has not checked the app.</li>
-            <li data-t="m4">If the file came from this page, open “Privacy &amp; Security” in System Settings, scroll down and press “Open Anyway”.</li>
-          </ol>
-          <p class="note" data-t="reqM">Needs macOS 11 or newer.</p>
+      <div class="guide" id="guide">
+        <div class="stage" id="stage" aria-hidden="true"></div>
+        <div class="ways">
+          <div data-sys="iPhone">
+            <h3>iPhone, iPad</h3>
+            <ol class="count">
+              <li><button type="button" data-t="i1">Open the link in Safari.</button></li>
+              <li><button type="button" data-t="i2">Press the share icon at the bottom, a square with an arrow pointing up. If it is not there, press ••• first.</button></li>
+              <li><button type="button" data-t="i3">Scroll down and choose “Add to Home Screen”.</button></li>
+              <li><button type="button" data-t="i4">Type a name and press “Add”.</button></li>
+            </ol>
+            <p class="links2"><a class="go" id="openweb" href="soundzonline/" target="_blank" rel="noopener">SoundZ</a><button type="button" class="go ghost" id="copy" data-t="copy">Copy link</button></p>
+            <p class="note" data-t="iN">It opens full screen like any other app. There is nothing to download and it is not in the App Store.</p>
+            <p class="note" data-t="iL">On iPhone, Lumiqo controls your lights through Lumiqo on a Windows computer. Without a computer you can try it with virtual lights.</p>
+          </div>
+          <div data-sys="Android" hidden>
+            <h3>Android</h3>
+            <ol class="count">
+              <li><button type="button" data-t="a1">Download the APK file on your phone and open it.</button></li>
+              <li><button type="button" data-t="a2">If Android asks, allow your browser to install apps.</button></li>
+              <li><button type="button" data-t="a4">Google may show a warning, because the app is not from its store. Continue only if the file came from this page.</button></li>
+              <li><button type="button" data-t="a3">Press Install.</button></li>
+            </ol>
+            <p class="note" data-t="reqA">Needs Android 7.0 or newer.</p>
+          </div>
+          <div data-sys="Windows" hidden>
+            <h3>Windows</h3>
+            <ol class="count">
+              <li data-only="setup"><button type="button" data-t="w1">Download the installer and open it.</button></li>
+              <li data-only="portable"><button type="button" data-t="p1">Open the file. It runs right away, there is nothing to install.</button></li>
+              <li><button type="button" data-t="w2">Windows may warn you, because the app is not signed yet. If the file came from this page, press “More info”, then “Run anyway”.</button></li>
+              <li data-only="setup"><button type="button" data-t="w3">Choose a folder and finish the installation.</button></li>
+            </ol>
+            <p class="note" data-t="reqW">Needs 64-bit Windows 10 or newer.</p>
+          </div>
+          <div data-sys="Mac" hidden>
+            <h3>Mac</h3>
+            <ol class="count">
+              <li><button type="button" data-t="m1">Check your chip in the Apple menu, “About This Mac”, and download the right file: Apple M1+ or Intel.</button></li>
+              <li><button type="button" data-t="m2">Open the file and drag SoundZ onto the folder next to it.</button></li>
+              <li><button type="button" data-t="m3">Open SoundZ. The first time, your Mac will block it, because Apple has not checked the app.</button></li>
+              <li><button type="button" data-t="m4">If the file came from this page, open “Privacy &amp; Security” in System Settings, scroll down and press “Open Anyway”.</button></li>
+            </ol>
+            <p class="note" data-t="reqM">Needs macOS 11 or newer.</p>
+          </div>
+          <figure class="qr" id="qr" hidden><svg viewBox="-3 -3 39 39" aria-hidden="true"></svg><figcaption data-t="scan">Point your iPhone camera here and the link will open on the phone.</figcaption></figure>
         </div>
       </div>
       <details class="fold">
@@ -300,7 +319,7 @@ try { if ((localStorage.getItem('lang') || 'en') !== 'en') document.documentElem
           <details class="fold"><summary data-t="q1">Do the apps cost anything?</summary><p data-t="r1">No. Both are free and nothing in them is locked. If you want to support the project, you can buy a coffee.</p></details>
           <details class="fold"><summary data-t="q2">Why are they not on Google Play?</summary><p data-t="r2">For now this page is the only place to get them. That is also why Android asks you to allow the installation.</p></details>
           <details class="fold"><summary data-t="q3">Why do I see a warning?</summary><p data-t="r3">Android, Windows and Mac warn about apps from developers they do not know yet. Make sure the file came from purelogic.fun.</p></details>
-          <details class="fold"><summary data-t="q4">Is there an iPhone version?</summary><p data-t="r4">Not yet. SoundZ runs on Android, Windows and Mac, Lumiqo on Android and Windows.</p></details>
+          <details class="fold"><summary data-t="q4">Is there an iPhone version?</summary><p data-t="r4">Yes, in the browser. Open it in Safari, add it to the home screen and it works like an app. There is no App Store version yet.</p></details>
           <details class="fold"><summary data-t="q5">What do you know about me?</summary><p data-t="r5">Without an account, nothing. If you create one, our server keeps your email and what the apps save: playlists, themes, listening statistics and your lights. You can delete it all in the app. If you choose a city in Lumiqo, the app asks open-meteo.com for its weather. If you control the lights from your phone, the commands pass through our server encrypted and are not stored. There are no ads and no tracking. This page only remembers your language, colours and found secrets in your own browser.</p></details>
           <details class="fold"><summary data-t="q6">How do I get a new version?</summary><p data-t="r6">Come back to this page. The apps do not update by themselves yet.</p></details>
           <details class="fold"><summary data-t="q7">What will you make next?</summary><p data-t="r7">We will show it here when it is ready. It will make some other everyday job simpler.</p></details>
@@ -319,6 +338,12 @@ try { if ((localStorage.getItem('lang') || 'en') !== 'en') document.documentElem
     <p class="copy">© <button type="button" id="year">2026</button> <span data-studio>Pure Logic</span></p>
   </div>
 </footer>
+
+<!-- Ką daryti paspaudus atsisiuntimą -->
+<dialog id="next">
+  <header><h2 data-t="go">The download has started. Here is what to do next.</h2><form method="dialog"><button class="round" value="close" data-label="close"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 3L17 17M17 3L3 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></form></header>
+  <div class="slot"></div>
+</dialog>
 
 <!-- Meniu -->
 <dialog id="menu" data-label="menu">
@@ -391,6 +416,11 @@ try { if ((localStorage.getItem('lang') || 'en') !== 'en') document.documentElem
   <span data-t="hSnake">An old cheat code: ↑↑↓↓←→←→BA. Or type “snake”.</span>
   <span data-t="hTwinkle">Type 1155665. It is an old song about a star.</span>
   <span data-t="hLogic">One small light in the footer speaks Morse code.</span>
+  <span data-t="dev">Choose your device</span>
+  <span data-t="other">Other devices</span>
+  <span data-t="web">In the browser</span>
+  <span data-t="webI">Add to the home screen</span>
+  <span data-t="copied">Copied</span>
   <span data-t="hDisco">Type the name of a dance party from the seventies.</span>
   <span data-t="hGravity">Type what Newton found under an apple tree.</span>
   <span data-t="hClock">Press the year.</span>
@@ -402,6 +432,7 @@ try { if ((localStorage.getItem('lang') || 'en') !== 'en') document.documentElem
 <script src="js/languages.js"></script>
 <script src="js/lights.js"></script>
 <script src="js/main.js"></script>
+<script src="js/guide.js"></script>
 <script src="js/secrets.js"></script>
 </body>
 </html>

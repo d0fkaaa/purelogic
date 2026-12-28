@@ -9,6 +9,14 @@ const store = {
 };
 const root = document.documentElement;
 
+// ---------- įrenginys: iš kur žiūrima svetainė ----------
+const Device = (() => {
+  const ua = navigator.userAgent, SYSTEMS = ['iPhone', 'Android', 'Windows', 'Mac'], listeners = [];
+  const name = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? 'iPhone' : /Android/.test(ua) ? 'Android' : /Macintosh/.test(ua) ? 'Mac' : /Windows/.test(ua) ? 'Windows' : '';
+  let pick = name || 'Windows';
+  return { SYSTEMS, name, get pick() { return pick; }, set(s) { pick = s; listeners.forEach((fn) => fn(s)); }, onPick(fn) { listeners.push(fn); fn(pick); } };
+})();
+
 // ---------- kalbos ----------
 // Angliški tekstai yra pačiame index.html, kitos kalbos – js/lang
 const Site = (() => {
@@ -39,15 +47,24 @@ const Site = (() => {
   const tag = (name, text, ...inside) => { const el = document.createElement(name); if (text) el.textContent = text; el.append(...inside); return el; };
   function drawFiles(box) {
     const app = SITE.downloads[box.dataset.app], big = box.classList.contains('get'), short = box.classList.contains('short');
-    const items = app.files.filter((d) => !(short && d.note === 'portable')).map((d) => {
+    // skyriuje „Atsisiųsti“ – pasirinkto įrenginio failai, kitur – to, iš kurio žiūrima
+    const system = big ? Device.pick : Device.name || 'Windows';
+    const items = app.files.filter((d) => d.system === system && !(short && d.note === 'portable')).map((d) => {
       const note = d.note === 'setup' ? texts.setup : d.note === 'portable' ? texts.portable : d.note, size = `${d.mb}\u00a0MB`;
       const name = tag('b', short ? app.name : d.system), info = tag('small', SITE.downloadsReady ? `${short ? (d.system === 'Mac' ? `Mac ${d.note.replace('Apple ', '')}` : d.system) : note}, ${size}` : texts.soon);
       if (!SITE.downloadsReady) return tag('p', '', name, info);
       const a = tag('a', '', name, info);
       a.href = (d.from || SITE.from) + encodeURIComponent(d.file); a.download = d.file;
       a.setAttribute('aria-label', `${texts.download}: ${app.name}, ${d.system}, ${note}, ${size}`);
+      a.addEventListener('click', () => { const menu = $('#menu'); if (menu.open) menu.close(); Guide.open(app.name, d.system, d.note === 'portable'); });
       return a;
     });
+    // versija naršyklei: „iPhone“ ji dedama į pradžios ekraną, kitur tiesiog atsidaro
+    const phone = system === 'iPhone', web = tag('a', '', tag('b', short || (phone && !big) ? app.name : phone ? 'iPhone' : 'Online'), tag('small', phone ? texts.webI : texts.web));
+    web.href = app.web; web.classList.add('web');
+    if (phone) web.addEventListener('click', (e) => { e.preventDefault(); const menu = $('#menu'); if (menu.open) menu.close(); Guide.open(app.name, 'iPhone', false); });
+    if (big || phone || !items.length) items.push(web);
+    if (!big && !short) { const more = tag('a', '', tag('b', texts.other)); more.href = '#download'; more.classList.add('more'); items.push(more); }
     box.replaceChildren(...(big ? [tag('h3', app.name, tag('small', `${texts.version} ${app.version}`))] : []), ...items);
   }
   $('#codes').replaceChildren(...Object.values(SITE.downloads).flatMap((app) => app.files.flatMap((d) => [tag('dt', d.file), tag('dd', d.sha)])));
@@ -56,6 +73,14 @@ const Site = (() => {
   $$('[data-studio]').forEach((el) => { el.textContent = SITE.studio; });
   $('#year').textContent = Math.max(2026, new Date().getFullYear());
   select.addEventListener('change', () => { setLanguage(select.value); store.set('lang', select.value); });
+
+  // įrenginio pasirinkimas skyriuje „Atsisiųsti“
+  $('#devs').replaceChildren(...Device.SYSTEMS.map((s) => { const b = tag('button', s === 'iPhone' ? 'iPhone, iPad' : s); b.type = 'button'; b.dataset.dev = s; b.addEventListener('click', () => Device.set(s)); return b; }));
+  Device.onPick((s) => {
+    $$('#devs button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.dev === s)));
+    $('#yours').hidden = s !== Device.name;
+    if (!root.classList.contains('wait')) $$('.get[data-app]').forEach(drawFiles);
+  });
 
   setLanguage(store.get('lang') || 'en');                  // pirmą kartą visada angliškai
   return { t: (k) => texts[k], onLanguage: (fn) => { listeners.push(fn); fn(); } };
@@ -102,7 +127,7 @@ const over = new IntersectionObserver((entries) => {
 $$('.get, .folds').forEach((el) => over.observe(el));
 
 const rise = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); rise.unobserve(e.target); } }), { threshold: 0.12 });
-$$('.lead, .mood, .head, .big, .text .files, .text .note, .shot figcaption, .sheet > h3, .sheet .list li, .sheet .count li, .get, .install h2, .ways > div, .folds').forEach((el) => { el.classList.add('rise'); rise.observe(el); });
+$$('.lead, .mood, .head, .big, .devs, .text .files, .text .note, .shot figcaption, .sheet > h3, .sheet .list li, .sheet .count li, .get, .install h2, .guide, .folds').forEach((el) => { el.classList.add('rise'); rise.observe(el); });
 
 // ---------- spalvos: iš pradžių juodai balta, spalvas įjungia lankytojas ----------
 const Colour = (() => {
