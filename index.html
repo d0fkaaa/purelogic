@@ -198,10 +198,12 @@ try { if ((localStorage.getItem('lang') || 'en') !== 'en') document.documentElem
     <div class="sheet" data-lights="read">
       <h3 data-t="fits">Lights it works with</h3>
       <ul class="list">
-        <li><h4>Lumiqo</h4><p data-t="lW1d">The app finds them by Bluetooth and connects them to your Wi-Fi.</p></li>
+        <li><h4 data-t="lW6t">Smart lamps</h4><p>Philips Hue, WiZ, LIFX, Nanoleaf, Govee, Yeelight, TP-Link Kasa, Shelly, Tasmota</p></li>
         <li><h4>Twinkly</h4><p data-t="lW2d">They have to be on the same Wi-Fi as your phone or computer.</p></li>
         <li><h4 data-t="lW3t">LED strips with Wi-Fi</h4><p>Magic Home, Zengge</p></li>
         <li><h4 data-t="lW4t">LED strips with Bluetooth</h4><p>ELK-BLEDOM, duoCo, Lotus Lamp</p></li>
+        <li><h4 data-t="lW7t">Your own board</h4><p>Wemos, NodeMCU, ESP32, WLED. <span data-t="lW1d">Tell the app what is connected: a strip, icicles, a cube or a panel. The effects will fit its shape.</span> <a href="https://github.com/d0fkaaa/purelogic/releases/download/v1.8/Lumiqo-Board-1.7.zip" data-t="lW7a">Download the board program</a></p></li>
+        <li><h4 data-t="lW8t">The computer itself</h4><p>Razer, Keychron, Logitech, Corsair, ASUS, MSI, Gigabyte. <span data-t="lW8d">On Windows the colours reach the keyboard, the mouse and the case too. Some parts need the free OpenRGB program.</span></p></li>
         <li><h4 data-t="lW5t">No lights yet?</h4><p data-t="lW5d">Open the demo and try everything on pretend lights.</p></li>
       </ul>
     </div>
@@ -334,7 +336,7 @@ try { if ((localStorage.getItem('lang') || 'en') !== 'en') document.documentElem
 <footer data-lights="word">
   <button class="row" id="row" type="button"></button>
   <div class="small">
-    <p data-t="legal">SoundZ and Lumiqo are independent apps. They are not made by or connected with Spotify, YouTube, SoundCloud, Deezer or Twinkly.</p>
+    <p data-t="legal">SoundZ and Lumiqo are independent apps. They are not made by or connected with Spotify, YouTube, SoundCloud, Deezer, Twinkly or the other brands named on this page.</p>
     <p class="copy">© <button type="button" id="year">2026</button> <span data-studio>Pure Logic</span></p>
   </div>
 </footer>
