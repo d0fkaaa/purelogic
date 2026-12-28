@@ -6,7 +6,8 @@
 //   2. čia pakeisk „from“ (leidimo adresą), „version“, „file“, „mb“ ir „sha“
 // ============================================================================
 const MAC = 'https://github.com/d0fkaaa/purelogic/releases/download/v1.1/';   // Mac failai lieka 1.1 leidime
-const V15 = 'https://github.com/d0fkaaa/purelogic/releases/download/v1.5/';   // „SoundZ“ 1.5; „Lumiqo“ lieka 1.4 leidime
+const V15 = 'https://github.com/d0fkaaa/purelogic/releases/download/v1.5/';   // „SoundZ“ 1.5
+const V16 = 'https://github.com/d0fkaaa/purelogic/releases/download/v1.6/';   // „Lumiqo“ 1.6 „Windows“ kompiuteriams; „Android“ lieka 1.4 leidime
 const SITE = {
   studio: 'Pure Logic',   // rodoma viršuje, tekste ir apačioje
   sign: 'Pure Logic',     // užrašas iš lempučių; siaurame ekrane žodžiai rašomi atskirose eilutėse
@@ -31,10 +32,10 @@ const SITE = {
       { system: 'Mac', note: 'Apple M1+, v1.1', from: MAC, file: 'SoundZ-Mac-Apple-1.1.dmg', mb: 101, sha: 'bece80f576314d29ddd07c07bb61e9a4ce63d903a473f753066fc48b0a2b20c0' },
       { system: 'Mac', note: 'Intel, v1.1', from: MAC, file: 'SoundZ-Mac-Intel-1.1.dmg', mb: 107, sha: '4f1ca435a99d52afcf76c0fc58c5d687736489b5893ed7f1b24b586b7fd21c44' },
     ] },
-    lumiqo: { name: 'Lumiqo', version: '1.4', files: [
-      { system: 'Android', note: 'APK', file: 'Lumiqo-1.4.apk', mb: 23, sha: '20841e56fa3bb56b686915269f6dd05400b381fe1ed639c8c870175a047cb6db' },
-      { system: 'Windows', note: 'setup', file: 'Lumiqo-Setup-1.4.exe', mb: 71, sha: 'fbfc26650ddc880549216d574d780d76d5ed59bbf848ddfc0e156a77592c39f8' },
-      { system: 'Windows', note: 'portable', file: 'Lumiqo-Portable-1.4.exe', mb: 71, sha: 'f4e204b79c137a80a1a51d5a920b6c98802e0e53467c0b225da2901f655befb5' },
+    lumiqo: { name: 'Lumiqo', version: '1.6', files: [
+      { system: 'Android', note: 'APK, v1.4', file: 'Lumiqo-1.4.apk', mb: 23, sha: '20841e56fa3bb56b686915269f6dd05400b381fe1ed639c8c870175a047cb6db' },
+      { system: 'Windows', note: 'setup', from: V16, file: 'Lumiqo-Setup-1.6.exe', mb: 71, sha: '0a0bcdbee15adcdec6061aba1fd5c18900519f69737f2d570a81def2075966cf' },
+      { system: 'Windows', note: 'portable', from: V16, file: 'Lumiqo-Portable-1.6.exe', mb: 71, sha: '79f344e35e68521cd3efce6c4297792c798b4f9db6d12a877fa21dded0fa4b70' },
     ] },
   },
 };
