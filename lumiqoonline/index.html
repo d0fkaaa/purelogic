@@ -2,7 +2,7 @@
 <html lang="lt">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-TwwqXLxELpAaJ2qPTYXuCZ33skoDS4kU+QG3xV/KYbI=' 'sha256-WYvOjOcR8kFJ/HpII4CbaW3flewzFLtvDZ32NJ0eq7E=' 'sha256-ecLBcWbaCJVZv06G2l3CnTQnAI1T8ZfTsDL9OU5vCcI=' 'sha256-nLJT54Xw1s1sevIVSvkESs6uY49PgxcDtupmXJU3kmo=' 'sha256-YsOjQ1FqqUYqnhPf12MpSBv/EFK0kcKrVi38mC9d19c=' 'sha256-/B7y/1MqfnWxzs5wjUOk5zL44trrZdnvtDbU1TzJHXY=' 'sha256-e2RsfN0DT9M3/HZT4FshuJFKJvEqDqUuUrnf7FRlu4Q=' 'sha256-GNmN0mLIPVqgyyoD9G9RlR9gxFIIHiTmSyP25IaJxyk=' 'sha256-v/xWK4FBxZT5tjt040raNv/q11wzacuMt//2cQ9Nisk=' 'sha256-RuIG5niHOTR0AfjlVjdTOViFKWqVSDJshwKcCI3QOSc=' 'sha256-EmAhtcvsXze4d6wUsdIl+kfrt/McOY88nOCvQxD6GgA=' 'sha256-WWtYyMSVmeR2Ew+OrMErGaTc2Vc4K8zqSF7hTKd1J+A=' 'sha256-d7XPHRsfka2g/GIfNmxVg4Po1rXdUZyZ6bhwQb6rfd8=' 'sha256-op1UJaC+R3LjA6vq3nknZaUuf+xZ74Rs2l+jCNZzUS8=' 'sha256-2AsEpUhtWc1HJGAWgnnJbMcV2taGD9q9e4DYf1KMqfs=' 'sha256-ZRfJv2METZoht4kX1Fmqz/XPvrvwCfyGhXtkPRysd3g='; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:; connect-src https://purelogic.fun https://api.open-meteo.com https://geocoding-api.open-meteo.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-TwwqXLxELpAaJ2qPTYXuCZ33skoDS4kU+QG3xV/KYbI=' 'sha256-WYvOjOcR8kFJ/HpII4CbaW3flewzFLtvDZ32NJ0eq7E=' 'sha256-ecLBcWbaCJVZv06G2l3CnTQnAI1T8ZfTsDL9OU5vCcI=' 'sha256-nLJT54Xw1s1sevIVSvkESs6uY49PgxcDtupmXJU3kmo=' 'sha256-YsOjQ1FqqUYqnhPf12MpSBv/EFK0kcKrVi38mC9d19c=' 'sha256-O7oAu1o5V0qnTqt5/qRrKIRFK39DeMZpdoXkh/WKq4w=' 'sha256-e2RsfN0DT9M3/HZT4FshuJFKJvEqDqUuUrnf7FRlu4Q=' 'sha256-GNmN0mLIPVqgyyoD9G9RlR9gxFIIHiTmSyP25IaJxyk=' 'sha256-DXaSuRrSXitZ2uJ8+YyHeerVLHNh4PZmcdfE2mJutEo=' 'sha256-pC2BTH/YprTeIm/X8iZeuvt6IpuGVbidrh9l9T3mtBk=' 'sha256-EmAhtcvsXze4d6wUsdIl+kfrt/McOY88nOCvQxD6GgA=' 'sha256-WWtYyMSVmeR2Ew+OrMErGaTc2Vc4K8zqSF7hTKd1J+A=' 'sha256-kh5j2nqhNeOJyutMFlGnE8C6ig7E7WKnx3PD+SKpOZs=' 'sha256-kq2Bx0N96wNVnpcJbis6H4W2Nxs9aC5/NsxbRqCXRdk=' 'sha256-pEnyhAYmtg07Gx4t7tx8CCup2m31HZ3vaFSaZxT1X7c=' 'sha256-NALbVIejeb3B13SSjIUsfMgW9M8jTfelrbtPP87ywEs='; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:; connect-src https://purelogic.fun https://api.open-meteo.com https://geocoding-api.open-meteo.com wss://erhehfaodxvbhjpbbbap.supabase.co; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="description" content="Lumiqo naršyklėje: šviesų efektai, ekranai, piešimas ir rutinos ant virtualios eglutės, plytelių ir girliandos.">
 <meta name="referrer" content="strict-origin-when-cross-origin"><meta name="theme-color" content="#000000">
@@ -123,6 +123,9 @@ code { font: 13px Consolas, monospace; background: #000; padding: 8px 14px; bord
 @media (max-width: 979px) { .two { display: block; overflow-y: auto; padding: 0 16px; } .two > * { height: auto; overflow: visible; max-width: 640px; margin: 0 auto; } .two > .hero { padding-bottom: 18px; } .stage { flex: none; height: 300px; } .cols { grid-template-columns: 1fr; } .cols > .stick { position: static; } #nav button { width: 104px; } #top { grid-template-columns: 0 minmax(0, 1fr) 140px; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
+/* ---- valdymas iš telefono */
+.far .pair { display: flex; gap: 22px; align-items: center; } .far canvas { width: 208px; height: 208px; border-radius: 20px; flex: none; } .far .col2 { display: grid; gap: 12px; justify-items: start; flex: 1; } .far .col2 b { font-size: 17px; font-weight: 600; } .far code { font-size: 18px; letter-spacing: .04em; margin: 0; padding: 12px 18px; border-top: 0; word-break: keep-all; } .far p.a { display: flex; align-items: center; gap: 10px; color: var(--text); font-size: 14px; } .far > .row { padding-top: 4px; }
+
 </style><style>
 /* Naršyklė: telefono ekranas, liečiamas ekranas ir kitos naršyklės nei „Chrome“ */
 html { -webkit-text-size-adjust: 100%; background: #000; } body { height: 100vh; height: 100dvh; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; overscroll-behavior: none; } input { -webkit-user-select: text; }
@@ -159,6 +162,9 @@ button, .item, .dev, input[type=range] { touch-action: manipulation; } .stage > 
 @media (max-height: 480px) { body { grid-template-rows: 56px minmax(0, 1fr) auto; } #top { padding: 2px 0; } #nav button { display: flex; justify-content: center; padding: 4px 0; } #nav { padding-bottom: 4px; } .stage { height: 62dvh; } }
 @media (max-height: 480px) and (min-width: 700px) { .two { display: grid; overflow: hidden; } .two > * { height: 100%; overflow-y: auto; max-width: none; } body[data-tab="1"]:not([data-trial="try"], [data-trial="edit"]) .two { grid-template-columns: 1fr; } }
 @supports (padding: max(0px)) { body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); } }
+
+/* susiejimas su kompiuteriu */
+.steps { margin: 0; padding: 0 0 0 22px; display: grid; gap: 8px; font-size: 15px; } .steps li::marker { color: var(--dim); } input.code { height: 56px; text-align: center; font-size: clamp(16px, 5vw, 20px); letter-spacing: .06em; padding: 0 8px; } .box input.code { background: var(--pill); } .farnow { display: flex; align-items: center; gap: 12px; }
 
 </style>
 </head>
@@ -778,6 +784,7 @@ const TX = {
   addGame: ['Add a game', 'Pridėti žaidimą'], addGameHint: ['If Lumiqo does not recognise your game by itself.', 'Jei Lumiqo pats neatpažįsta tavo žaidimo.'], recent: ['Programs you used recently. Pick your game.', 'Neseniai naudotos programos. Pasirink savo žaidimą.'],
   regions: ['Numbers from the screen', 'Skaičiai iš ekrano'], regionsHint: ['Mark where the game shows kills, health or shield, and the Squares will show it too. Start the game first.', 'Pažymėk, kur žaidimas rodo nukautus, gyvybes ar skydą, ir tai matysi ant plytelių. Pirma paleisk žaidimą.'], addRegion: ['Mark a place', 'Pažymėti vietą'], regionDrag: ['Drag a box tightly around the number or the bar.', 'Pele apibrauk tik patį skaičių arba juostelę.'], number: ['Number', 'Skaičius'], barKind: ['Bar', 'Juostelė'], noGame: ['No game is running now.', 'Dabar joks žaidimas neveikia.'], shotFail: ['Could not see the screen.', 'Ekrano pamatyti nepavyko.'], save: ['Save', 'Išsaugoti'],
   gsi: ['Connect CS2 and Dota 2', 'Prijungti CS2 ir Dota 2'], gsiOk: ['Connected. Restart the game.', 'Prijungta. Paleisk žaidimą iš naujo.'], gsiNo: ['CS2 and Dota 2 were not found on this computer.', 'CS2 ir Dota 2 šiame kompiuteryje nerasti.'], other: ['Other programs', 'Kitos programos'], otherHint: ['Any program on this computer can show a message by opening this address:', 'Bet kuri šio kompiuterio programa gali parodyti žinutę, atidariusi šį adresą:'],
+  far: ['Control from a phone', 'Valdyti iš telefono'], farSub: ['In a browser, from anywhere', 'Per naršyklę, iš bet kur'], farWait: ['Waiting for a phone', 'Laukiama telefono'], farLink: ['Connecting…', 'Jungiamasi…'],
   name: ['Name', 'Pavadinimas'], turn: ['Rotate', 'Pasukti'], flip: ['Mirror left and right', 'Sukeisti kairę ir dešinę'], check: ['Show a test picture', 'Rodyti bandomąjį vaizdą'], checkHint: ['Letter A must be at the top left and B at the bottom right. Rotate until the letters stand upright.', 'Raidė A turi būti viršuje kairėje, B – apačioje dešinėje. Suk, kol raidės stovės tiesiai.'], offPc: ['Turn off with the computer', 'Išjungti kartu su kompiuteriu'], offPcHint: ['Also when it goes to sleep.', 'Ir tada, kai jis užmiega.'], ownTimer: ['These lights have their own timer, so Lumiqo leaves it alone.', 'Šviesos turi savo laikmatį, todėl Lumiqo jo nekeičia.'], forget: ['Remove these lights', 'Pašalinti šias šviesas'], addIp: ['Add by address', 'Pridėti pagal adresą'], ipNone: ['No lights answer at this address.', 'Šiuo adresu jokios šviesos neatsako.'], ipLocked: ['This controller is paired with a phone and cannot be added yet.', 'Šis valdiklis susietas su telefonu, todėl jo pridėti dar negalima.'],
   hello: ['Welcome', 'Labas'], helloFound: ['These lights were found. Choose which ones the computer should control.', 'Rastos šios šviesos. Pažymėk, kurias valdys kompiuteris.'], begin: ['Start', 'Pradėti'], blePhone: ['Bluetooth strips are controlled from the phone only.', '„Bluetooth“ juostos valdomos tik iš telefono.'], version: ['Version', 'Versija'], cats: { 'Kalėdos': 'Christmas', 'Spalvos': 'Colors', 'Gamta': 'Nature', 'Neon': 'Neon', 'Dinamika': 'Motion', 'Vakarėlis': 'Party', '3D': '3D', 'Juosta': 'Strip', 'RGB': 'RGB' }, neonLt: 'Neonas'
 };
@@ -996,7 +1003,7 @@ function slot(id, sig, make, force) { const e = $('#' + id); if (!e) return; con
 function heroUp(force) {
   const d = cur(); if (!d || !$('#ttl')) return; void heroSig; const on = isOn(d), r = d.rt && running(), [t, sub] = nowText(d);
   slot('ban', [d.id, d.held > 0, d.online], () => (d.held ? h('div', { class: 'banner' }, ic('PhoneAndroid'), h('span', { class: 'grow' }, T('heldLong')), h('button', { onclick: () => call('take', d.id) }, T('take'))) : d.online === false ? h('div', { class: 'banner' }, ic('Wifi'), h('span', { class: 'grow' }, T('offlineLong')), h('button', { onclick: scan }, T('retry'))) : null), force);
-  slot('st', [d.id, !!r, !!trial, on, d.cfg.own, d.live, d.held > 0], () => (trial || d.held ? null : r ? h('button', { class: 'state', onclick: () => call('stopRoutine', null), title: T('stopRoutine') }, T('routine'), ic('Close')) : d.cfg.own ? h('span', { class: 'state' }, T('selfRun')) : null), force);
+  slot('st', [d.id, !!r, !!trial, on, d.cfg.own, d.live, d.held > 0], () => (trial || d.held ? null : r ? h('button', { class: 'state', onclick: () => call('stopRoutine', null), title: T('stopRoutine') }, T('routine'), ic('Close')) : d.cfg.own ? h('span', { class: 'state' }, T('selfRun')) : WEB.far && on && d.live ? h('span', { class: 'state' }, T('liveRun')) : null), force);
   const lookNow = trial || (on && d.cfg.mode === 'fx' ? d.cfg.fx : null);
   slot('tr', [d.id, lookNow, !!trial, !!r, on && d.cfg.mode, favs().length, lookNow && isFav(lookNow)], () => (trial || r || !on ? null : [lookNow && round(isFav(lookNow) ? 'Favorite' : 'FavoriteBorder', T(isFav(lookNow) ? 'unfav' : 'fav'), () => toggleFav(lookNow), 'glass'), lookNow && round('Edit', T('edit'), () => tryFx(lookNow, true), 'glass'), d.cfg.mode === 'draw' && round('Edit', T('edit'), () => openOver('draw'), 'glass')]), force);
   slot('ttl', [d.id, t, sub, !!trial, editing, trial && !editing && isFav(trial), trial && editing && trial.fx], () => {
@@ -1060,7 +1067,7 @@ function sFx(d) {
   if (d.kind === 'magic') quick.push(...GEN.ALL.filter((e) => forDev(d, e)).slice(0, 10).map((e) => ({ fx: e.id, speed: 90 })));
   const pal = h('div', { class: 'pals' }, palettes((a) => { [f.c1, f.c2, f.c3] = a; chg({}); $$('.pal', pal).forEach((b) => b.classList.toggle('on', b._p.every((v, i) => v === a[i]))); }, now));
   return [h('div', { style: 'display:grid;gap:12px' }, sect(T('quick'), null, link(T('allFx'), () => { tab = 1; cat = 'all'; page(); })), h('div', { class: 'strip' }, quick.slice(0, 12).map((l) => tile(l, nm(fxOf(l.fx)), (trial ? trial.fx : act && f.fx) === l.fx, () => tryFx(l), false)))),
-    act && h('div', { style: 'display:grid;gap:12px' }, sect(T('palettes')), pal), act && h('div', { style: 'display:grid;gap:12px' }, sect(T('motion')), h('div', { class: 'card' }, slider(T('speed'), f.speed == null ? 90 : f.speed, 0, 255, (v) => Math.round(v / 2.55) + '%', throttle((v) => chg({ speed: v }), 90)), h('div', { class: 'chips' }, toggle(T('reverse'), 'SwapVert', f.rev, (v) => chg({ rev: v })), toggle(T('mirrorFx'), 'Flip', f.mirror, (v) => chg({ mirror: v }))))), false];
+    act && h('div', { style: 'display:grid;gap:12px' }, sect(T('palettes')), pal), act && h('div', { style: 'display:grid;gap:12px' }, sect(T('motion')), h('div', { class: 'card' }, slider(T('speed'), f.speed == null ? 90 : f.speed, 0, 255, (v) => Math.round(v / 2.55) + '%', throttle((v) => chg({ speed: v }), 90)), h('div', { class: 'chips' }, toggle(T('reverse'), 'SwapVert', f.rev, (v) => chg({ rev: v })), toggle(T('mirrorFx'), 'Flip', f.mirror, (v) => chg({ mirror: v }))))), WEB.far && act && d.kind === 'twinkly' && storeCard(d)];
 }
 /** Efektas įrašomas į pačią šviesą ir veikia be kompiuterio. */
 function storeCard(d) { const b = btn(T('store'), async () => { b.disabled = true; b.lastChild.textContent = T('storing'); const r = await call('storeTo', d.id).catch(() => 'failed'); toast(r === 'ok' ? T('stored') : r === 'full' ? T('storeFull') : T('storeFail')); b.disabled = false; b.lastChild.textContent = T('store'); }, 'low', 'Save'); return h('div', { class: 'card' }, h('div', { class: 'item' }, badge('Memory'), h('span', { class: 't' }, h('b', {}, T('withoutPc')), h('p', {}, T('storeHint'))), b)); }
@@ -1116,19 +1123,19 @@ function tools(d) {
 'use strict';
 const devSub = (d) => (d.held ? T('held') : d.online == null ? T('connecting') : !d.online ? T('offline') : T('online')), devIcon = (d) => (d.grid ? 'GridView' : d.kind === 'magic' ? 'Lightbulb' : 'Park');
 const many = (n, one, few, lot) => (LT ? (n % 10 === 1 && n % 100 !== 11 ? one : n % 10 >= 2 && n % 10 <= 9 && (n % 100 < 11 || n % 100 > 19) ? few : lot) : n === 1 ? one : lot), ledText = (n) => `${n} ${LT ? many(n, 'lemputė', 'lemputės', 'lempučių') : n === 1 ? 'LED' : 'LEDs'}`;
-const maker = (d) => (d.kind === 'twinkly' ? '' : d.kind === 'magic' ? 'Wi‑Fi LED' : d.kind === 'wled' ? 'WLED' : 'Lumiqo');
+const maker = (d) => (d.kind === 'twinkly' ? (WEB.far ? 'Twinkly' : '') : d.kind === 'magic' ? 'Wi‑Fi LED' : d.kind === 'wled' ? 'WLED' : 'Lumiqo');
 
 // ------------------------------------------------------------------ Išdėstymas
 function pLayout(d) {
   const o = { rot: 0, flip: false, ...d.cfg.orient }, set = () => call('set', d.id, { orient: { ...o } }).then(() => testing && call('tryOut', d.id, { mode: 'test' }));
   const col = new Int32Array(d.leds || 1), e = GEN.prepare({ fx: 121, speed: 70 }), st = stageCanvas(d, (c, w, hh, t) => { if (testing && frame && frame.id === d.id) return paintDev(c, d, frame.col, w, hh); GEN.frame(e, mapOf(d), t * e.rate, null, col); paintDev(c, d, col, w, hh); });
-  const info = d.info || {}, n = (d.grid && d.grid.tiles && d.grid.tiles.length) || 0, about = d.grid ? `${n ? `${n} ${LT ? many(n, 'plytelė', 'plytelės', 'plytelių') : 'tiles'}, ` : ''}${ledText(d.leds)}. ${L('Six tiles, two rows of three.', 'Šešios plytelės: dvi eilės po tris.')}` : `${ledText(d.leds)}. ${(d.pts || []).length > 1 ? T('mapKnown') : T('noMap')}`;
+  const info = d.info || {}, n = (d.grid && d.grid.tiles && d.grid.tiles.length) || 0, about = d.grid ? `${n ? `${n} ${LT ? many(n, 'plytelė', 'plytelės', 'plytelių') : 'tiles'}, ` : ''}${ledText(d.leds)}. ${(WEB.far ? T('gridKnown') : L('Six tiles, two rows of three.', 'Šešios plytelės: dvi eilės po tris.'))}` : `${ledText(d.leds)}. ${(d.pts || []).length > 1 ? T('mapKnown') : T('noMap')}`;
   const act = (icon, t, f, on) => { const b = h('button', { class: on ? 'on' : '', onclick: f, type: 'button', 'aria-pressed': on == null ? null : String(!!on) }, ic(icon), t); return b; };
   return h('div', { class: 'two' }, h('div', { class: 'hero' }, h('div', { class: 'stage frameit', style: 'border-radius:0;margin:8px 6px' }, st)), h('div', { class: 'col' }, head(d.name, about),
     d.grid && h('div', { class: 'card' }, h('b', {}, T('flipped')), h('div', { class: 'trio' }, act('CropRotate', T('turn'), () => { o.rot = (o.rot + 1) % 4; set(); }), act('Spellcheck', T('checkIt'), (ev) => { testing = !testing; ev.currentTarget.classList.toggle('on', testing); call('tryOut', d.id, testing ? { mode: 'test' } : null); }, testing), act('Flip', T('mirrorFx'), (ev) => { o.flip = !o.flip; ev.currentTarget.classList.toggle('on', o.flip); set(); }, o.flip)), h('p', {}, T('checkHint'))),
-    h('div', { class: 'group' }, item('Edit', T('name'), d.name, undefined, () => nameSheet(T('name'), d.name, (v) => call('rename', d.id, v))), false && item('PowerSettingsNew', T('offPc'), d.ownTimer ? T('ownTimer') : T('offPcHint'), sw(d.cfg.offPc !== false, (v) => call('set', d.id, { offPc: v }), T('offPc'))), false && item('Memory', T('withoutPc'), T('storeHint'), undefined, () => { toast(T('storing')); call('storeTo', d.id).catch(() => 'failed').then((r) => toast(r === 'ok' ? T('stored') : r === 'full' ? T('storeFull') : T('storeFail'))); })),
-    false && h('p', { class: 'dim num', style: 'padding:0 6px;font-size:13px' }, [info.name, info.code, info.fw && T('version') + ' ' + info.fw, d.ip].filter(Boolean).join(' · ')),
-    h('button', { class: 'link', style: 'justify-self:start;align-self:flex-start;color:var(--red)', onclick: () => ask(T('forget'), T('forgetAsk'), T('remove'), () => { call('forget', d.id); sel = null; over = null; tab = 3; page(); }) }, T('forget'))));
+    h('div', { class: 'group' }, item('Edit', T('name'), d.name, undefined, () => nameSheet(T('name'), d.name, (v) => call('rename', d.id, v))), WEB.far && item('PowerSettingsNew', T('offPc'), d.ownTimer ? T('ownTimer') : T('offPcHint'), sw(d.cfg.offPc !== false, (v) => call('set', d.id, { offPc: v }), T('offPc'))), WEB.far && d.kind === 'twinkly' && d.cfg.on && ['fx', 'solid', 'draw'].includes(d.cfg.mode) && item('Memory', T('withoutPc'), T('storeHint'), undefined, () => { toast(T('storing')); call('storeTo', d.id).catch(() => 'failed').then((r) => toast(r === 'ok' ? T('stored') : r === 'full' ? T('storeFull') : T('storeFail'))); })),
+    WEB.far && h('p', { class: 'dim num', style: 'padding:0 6px;font-size:13px' }, [info.name, info.code, info.fw && T('version') + ' ' + info.fw, d.ip].filter(Boolean).join(' · ')),
+    !WEB.far && h('button', { class: 'link', style: 'justify-self:start;align-self:flex-start;color:var(--red)', onclick: () => ask(T('forget'), T('forgetAsk'), T('remove'), () => { call('forget', d.id); sel = null; over = null; tab = 3; page(); }) }, T('forget'))));
 }
 let testing = false;
 const endTest = () => { if (!testing) return; testing = false; const d = cur(); if (d) call('tryOut', d.id, null); };
@@ -1138,7 +1145,7 @@ function nameSheet(t, v, f, max = 40) { const i = h('input', { type: 'text', val
 function pDevices() {
   const top = h('div', { class: 'sect', id: 'home' }), box = h('div', { id: 'devs', style: 'display:grid;gap:12px' }), ip = h('input', { type: 'text', placeholder: '192.168.1.50', 'aria-label': T('addIp'), style: 'width:170px' });
   return h('div', { class: 'page' }, h('div', { class: 'mid slim' }, top, box, V.devices.length > 1 && h('div', { class: 'card' }, h('div', { class: 'item' }, badge('Sync'), h('span', { class: 't' }, h('b', {}, T('together')), h('p', { id: 'syn' })), sw(V.sync, (v) => { V.sync = v; call('sync', v, sel); devUp(true); }, T('together')))),
-    h('div', { class: 'group' }, item('Search', T('scan'), T('scanSub'), h('span', { id: 'scst', class: 'dim' }), scan), item('Info', L('Real lights', 'Tikros šviesos'), L('Lumiqo on your phone or computer controls them. A browser cannot reach them.', 'Jas valdo Lumiqo programa telefone arba kompiuteryje. Naršyklė jų pasiekti negali.'), undefined, () => call('link', WEB.site)), false && h('form', { class: 'item', onsubmit: async (e) => { e.preventDefault(); const r = await call('addIp', ip.value.trim()); toast(r === 'ok' ? T('done') : r === 'locked' ? T('ipLocked') : T('ipNone')); } }, badge('Wifi'), h('span', { class: 't' }, h('b', {}, T('addIp')), h('p', {}, T('blePhone'))), ip, h('button', { class: 'round', style: 'background:var(--pill)', 'aria-label': T('addIp') }, ic('Add'))))));
+    h('div', { class: 'group' }, item('Search', T('scan'), T('scanSub'), h('span', { id: 'scst', class: 'dim' }), scan), webFar(), false && h('form', { class: 'item', onsubmit: async (e) => { e.preventDefault(); const r = await call('addIp', ip.value.trim()); toast(r === 'ok' ? T('done') : r === 'locked' ? T('ipLocked') : T('ipNone')); } }, badge('Wifi'), h('span', { class: 't' }, h('b', {}, T('addIp')), h('p', {}, T('blePhone'))), ip, h('button', { class: 'round', style: 'background:var(--pill)', 'aria-label': T('addIp') }, ic('Add'))))));
 }
 function devUp(force) {
   if (!$('#devs')) return; const on = V.devices.filter((d) => d.cfg.on || d.cfg.own), many2 = V.devices.length;
@@ -1164,7 +1171,7 @@ function oScreens(d) {
   if (!d.grid) return null; const on = isOn(d) && d.cfg.mode === 'info', cv = new PX.Canvas(gridOf(d)), shown = () => V.data.shown && V.screens.find((s) => s.uid === V.data.shown.uid) || V.screens.find((s) => s.on) || { id: 'clock', o: {} };
   const stage = stageCanvas(d, (c, w, hh, t) => { if (isOn(d) && d.cfg.mode === 'info' && frame && frame.id === d.id) return paintDev(c, d, frame.col, w, hh); const s = shown(); SCR.render(cv, s.id, t % 40, sample(), s.o || {}); drawGrid(c, gridOf(d), cv.px, w, hh); });
   const msg = h('input', { type: 'text', maxLength: 160, placeholder: T('messageHint'), 'aria-label': T('message') }), form = h('form', { class: 'find', onsubmit: (e) => { e.preventDefault(); const t = msg.value.trim(); if (!t) return; call('popup', { text: t, icon: 'msg', c1: 0xFFC400, sec: Math.min(30, 4 + t.length * 0.45) }); msg.value = ''; } }, msg, h('button', { class: 'round bare', type: 'submit', style: 'margin-right:-14px', 'aria-label': T('send') }, ic('Send')));
-  return h('div', { class: 'over' }, h('div', { class: 'mid' }, head(T('info'), d.name), h('div', { class: 'cols' }, h('div', { class: 'stick' }, h('div', { class: 'live aura', style: 'border-radius:30px' }, stage), h('div', { class: 'row' }, on ? btn(T('scrOff'), () => { setLook(d, { mode: 'fx', fx: d.cfg.fx }); page(); }, 'grow') : btn(T('scrOn'), () => { setLook(d, { mode: 'info' }); page(); }, 'main grow'), round('SkipNext', T('next'), () => { ensureInfo(d); call('next'); })), form, h('div', { class: 'card', id: 'tmr' }), h('div', { class: 'group' }, item('LocationOn', T('city'), V.data.city ? V.data.city.name : T('noCity'), undefined, citySheet))),
+  return h('div', { class: 'over' }, h('div', { class: 'mid' }, head(T('info'), d.name), h('div', { class: 'cols' }, h('div', { class: 'stick' }, h('div', { class: 'live aura', style: 'border-radius:30px' }, stage), h('div', { class: 'row' }, on ? btn(T('scrOff'), () => { setLook(d, { mode: 'fx', fx: d.cfg.fx }); page(); }, 'grow') : btn(T('scrOn'), () => { setLook(d, { mode: 'info' }); page(); }, 'main grow'), round('SkipNext', T('next'), () => { ensureInfo(d); call('next'); })), form, h('div', { class: 'card', id: 'tmr' }), h('div', { class: 'group' }, WEB.far && item('SportsEsports', T('games'), T('gamesTool'), undefined, () => openOver('games')), item('LocationOn', T('city'), V.data.city ? V.data.city.name : T('noCity'), undefined, citySheet), WEB.far && item('MusicNote', T('songPop'), null, sw(V.settings.songPop, (v) => put({ songPop: v }), T('songPop'))))),
     h('div', {}, sect(T('whatShow'), T('whatShowSub')), h('div', { class: 'group', id: 'scr' }), sect(T('addScreen')), h('div', { class: 'adds' }, SCR.LIST.map((q) => h('button', { class: 'add', title: needText(q), type: 'button', onclick: () => { const s = { uid: 's' + Date.now().toString(36), id: q.id, sec: q.sec, on: true, o: q.id === 'text' ? { text: L('HELLO!', 'LABAS!') } : q.id === 'draw' ? { frames: [heart(gridOf(d))], w: gridOf(d).W, h: gridOf(d).H } : {} }; V.screens.push(s); saveScreens(); scrUp(true); screenSheet(d, s); } }, scrArt(d, { id: q.id, o: q.id === 'draw' ? { frames: [heart(gridOf(d))] } : {} }), nm(q))))))));
 }
 function scrUp(force) {
@@ -1457,7 +1464,7 @@ function stepSheet(s, i, list) {
 // Nustatymai: kelios grupės, paieška ir „daugiau nustatymų“. Dažniausi – viršuje, retesni – išskleidžiami.
 'use strict';
 let setAt = null, setQ = '', setAll = false;
-const NEWS = () => [['Lumiqo now works in a browser, on a phone and on a computer.', 'Lumiqo veikia ir naršyklėje, telefone bei kompiuteryje.'], ['Three virtual lights: a tree, tiles and a string.', 'Trys virtualios šviesos: eglutė, plytelės ir girlianda.'], ['The settings file also fits the Windows app.', 'Nustatymų failas tinka ir „Windows“ programai.']];
+const NEWS = () => [['This page can control your real lights through a computer with Lumiqo.', 'Puslapis gali valdyti tikras šviesas per kompiuterį, kuriame veikia Lumiqo.'], ['Lumiqo now works in a browser, on a phone and on a computer.', 'Lumiqo veikia ir naršyklėje, telefone bei kompiuteryje.'], ['Three virtual lights: a tree, tiles and a string.', 'Trys virtualios šviesos: eglutė, plytelės ir girlianda.'], ['The settings file also fits the Windows app.', 'Nustatymų failas tinka ir „Windows“ programai.']];
 
 // ------------------------------------------------------------------ eilučių rūšys: [pavadinimas, paaiškinimas, valdiklis, paieškos žodžiai]
 const swR = (t, s, key, words) => ({ key, t, s, w: words, make: () => line(t, s, sw(V.settings[key] === true, (v) => put({ [key]: v }).then(() => setUp()), t)) });
@@ -1472,15 +1479,15 @@ function setPages() {
   const s = V.settings, grid = V.devices.some((d) => d.grid), rest = [['none', L('Nothing', 'Nieko')], ['dim', L('Dim', 'Pritemdyti')], ['off', L('Turn off', 'Išjungti')]];
   return [
     ['light', 'Lightbulb', L('Lights', 'Šviesos'), L('Turning on, brightness, night, rest', 'Įjungimas, ryškumas, naktis, poilsis'), [
-      [L('Turning on', 'Įjungimas'), [pickR(L('When you open Lumiqo', 'Kai atidarai Lumiqo'), null, 'onStart', [['last', L('As they were', 'Kaip buvo')], ['on', L('Turn on', 'Įjungti')], ['off', L('Stay off', 'Palikti išjungtas')]], 'start pradzia')]],
+      [L('Turning on', 'Įjungimas'), [pickR((WEB.far ? L('When the computer starts', 'Kai įsijungia kompiuteris') : L('When you open Lumiqo', 'Kai atidarai Lumiqo')), (WEB.far ? L('What the lights do when Lumiqo starts.', 'Ką šviesos daro, kai pasileidžia Lumiqo.') : null), 'onStart', [['last', L('As they were', 'Kaip buvo')], ['on', L('Turn on', 'Įjungti')], ['off', L('Stay off', 'Palikti išjungtas')]], 'start pradzia')]],
       [L('Brightness', 'Ryškumas'), [slideR(L('Brightest allowed', 'Didžiausias ryškumas'), L('The lights will never be brighter than this.', 'Ryškiau šviesos niekada nešvies.'), 'maxBr', 10, 100, (v) => v + '%', 'max riba akys'), anyR(L('Dim at night', 'Pritemdyti naktį'), 'naktis miegas night sleep', nightCard)]],
       [L('When I am away', 'Kai manęs nėra'), [pickR(L('I step away from the computer', 'Pasitraukiu nuo kompiuterio'), L('Not while a film, music or a game is on.', 'Netaikoma, kol groja muzika, eina filmas ar žaidimas.'), 'awayDo', rest, 'idle taupyti'), ...(s.awayDo !== 'none' ? [slideR(L('After how long', 'Po kiek laiko'), null, 'awayMin', 1, 60, (v) => v + ' min', '')] : []), pickR(L('I lock the computer', 'Užrakinu kompiuterį'), null, 'lockDo', rest, 'lock uzraktas')]]
     ], [pickR(L('How effects change', 'Kaip keičiasi efektai'), L('How softly one picture turns into another.', 'Kaip švelniai vienas vaizdas virsta kitu.'), 'fade', [[150, L('At once', 'Iškart')], [450, L('Softly', 'Švelniai')], [1200, L('Slowly', 'Lėtai')], [2500, L('Very slowly', 'Labai lėtai')]], 'perejimas transition'), ...(V.devices.length > 1 ? [anyR(T('together'), 'sync kartu', () => line(T('together'), V.sync ? T('togetherOn') : T('togetherOff'), sw(V.sync, (v) => { V.sync = v; call('sync', v, sel); }, T('together'))))] : [])]],
     grid && ['tiles', 'GridView', L('Squares screens', 'Plytelių ekranai'), L('Songs, games, city and units', 'Dainos, žaidimai, miestas ir vienetai'), [
-      [L('Screens', 'Ekranai'), [goR('GridView', L('Choose screens', 'Pasirinkti ekranus'), L('Clock, weather and others', 'Laikrodis, orai ir kiti'), () => openOver('screens'), 'clock weather'), goR('SportsEsports', T('games'), T('gamesTool'), () => openOver('games'), 'game'), swR(T('songPop'), L('The title and cover appear for a few seconds.', 'Kelioms sekundėms pasirodo pavadinimas ir viršelis.'), 'songPop', 'muzika song'), swR(T('gameTake'), null, 'gameTake', 'zaidimas game')]],
+      [L('Screens', 'Ekranai'), [goR('GridView', L('Choose screens', 'Pasirinkti ekranus'), (WEB.far ? L('Clock, weather, computer and others', 'Laikrodis, orai, kompiuteris ir kiti') : L('Clock, weather and others', 'Laikrodis, orai ir kiti')), () => openOver('screens'), 'clock weather'), goR('SportsEsports', T('games'), T('gamesTool'), () => openOver('games'), 'game'), swR(T('songPop'), L('The title and cover appear for a few seconds.', 'Kelioms sekundėms pasirodo pavadinimas ir viršelis.'), 'songPop', 'muzika song'), swR(T('gameTake'), null, 'gameTake', 'zaidimas game')]],
       [L('Weather', 'Orai'), [goR('LocationOn', T('city'), V.data.city ? V.data.city.name + (V.data.city.guess ? '. ' + T('cityGuess') : '') : T('noCity'), citySheet, 'miestas orai weather city'), pickR(L('Wind in', 'Vėjas rodomas'), null, 'wind', [['ms', 'm/s'], ['kmh', 'km/h']], 'units vienetai')]]
-    ], [pickR(L('How fast screens change', 'Kaip greitai keičiasi ekranai'), null, 'pace', [[1.6, L('Slower', 'Lėčiau')], [1, L('Normal', 'Įprastai')], [0.6, L('Faster', 'Greičiau')]], 'greitis speed'), swR(L('Screens slide in', 'Ekranai įslenka iš šono'), null, 'slide', 'animacija'), swR(L('Tell me when the timer ends', 'Pranešti, kai baigiasi laikmatis'), null, 'timerNote', 'timer notification')]],
-    ['av', 'GraphicEq', L('Music and picture', 'Muzika ir vaizdas'), L('How strongly the lights react', 'Kaip stipriai šviesos reaguoja'), [
+    ], [pickR(L('How fast screens change', 'Kaip greitai keičiasi ekranai'), null, 'pace', [[1.6, L('Slower', 'Lėčiau')], [1, L('Normal', 'Įprastai')], [0.6, L('Faster', 'Greičiau')]], 'greitis speed'), swR(L('Screens slide in', 'Ekranai įslenka iš šono'), null, 'slide', 'animacija'), swR(L('Tell me when the timer ends', 'Pranešti, kai baigiasi laikmatis'), (WEB.far ? L('A Windows notification.', '„Windows“ pranešimas.') : null), 'timerNote', 'timer notification')]],
+    ['av', 'GraphicEq', (WEB.far ? L('Music and PC screen', 'Muzika ir ekranas') : L('Music and picture', 'Muzika ir vaizdas')), L('How strongly the lights react', 'Kaip stipriai šviesos reaguoja'), [
       [T('music'), [slideR(L('Sensitivity to music', 'Jautrumas muzikai'), L('Raise it if you listen quietly.', 'Padidink, jei klausai tyliai.'), 'gain', 0.4, 2.5, pctOf, 'garsas audio beat', 0.1)]],
       [T('mirror'), [slideR(L('Color strength', 'Spalvų sodrumas'), null, 'mirSat', 0.6, 2.2, pctOf, 'saturation film', 0.1), slideR(L('Softer movement', 'Švelnesnis judesys'), L('Fewer flashes during films and games.', 'Mažiau blyksnių per filmus ir žaidimus.'), 'mirSoft', 0, 0.9, (v) => (v ? pctOf(v) : L('Off', 'Išjungta')), 'mirgejimas flicker', 0.1)]]
     ], []],
@@ -1738,7 +1745,7 @@ class Routines {
 module.exports = { Routines, nextAt, sunMinute, which, branches, norm, two };
 
 });
-const { Engine } = load(function (module_exports, require, module, process) {
+const { Engine, Dev } = load(function (module_exports, require, module, process) {
 // Variklis: ką kiekviena šviesa rodo dabar. Skaičiuoja kadrus, siunčia juos į šviesas ir tvarko „Squares“ ekranų eilę.
 'use strict';
 const { Twinkly, discover, movieUid } = require('./twinkly.js'), { Lumiqo, Magic, findMagic, findLumiqo } = require('./devices.js');
@@ -1812,8 +1819,8 @@ class Engine {
 
   // ---------------------------------------------------------------- įjungimas
   bright(d) { return Math.round(Math.min(this.look(d).bright, this.store.get('maxBr') || 100) * (this.night() == null ? 1 : this.night() / 100) * this.rest()); }
-  /** Kai prie kompiuterio nieko nėra arba jis užrakintas: 1 – kaip įprasta, 0.2 – pritemdyta, 0 – tamsu. Filmo, muzikos ar žaidimo metu netemdoma. */
-  rest() { const S = this.store, D = this.D, k = (v) => (v === 'dim' ? 0.2 : v === 'off' ? 0 : 1); if (D.locked && k(S.get('lockDo')) < 1) return k(S.get('lockDo')); return (D.idle || 0) >= (S.get('awayMin') || 10) * 60 && !(D.media && D.media.on && D.media.play) && !D.game ? k(S.get('awayDo')) : 1; }
+  /** Kai prie kompiuterio nieko nėra arba jis užrakintas: 1 – kaip įprasta, 0.2 – pritemdyta, 0 – tamsu. Filmo, muzikos ar žaidimo metu netemdoma, taip pat ką tik valdžius iš telefono (farAt). */
+  rest() { const S = this.store, D = this.D, k = (v) => (v === 'dim' ? 0.2 : v === 'off' ? 0 : 1); const min = (S.get('awayMin') || 10) * 60, far = (Date.now() - (D.farAt || 0)) / 1000; if (D.locked && far >= min && k(S.get('lockDo')) < 1) return k(S.get('lockDo')); return Math.min(D.idle || 0, far) >= min && !(D.media && D.media.on && D.media.play) && !D.game ? k(S.get('awayDo')) : 1; }
   /** Ar šviesa dabar turi šviesti: įjungta, peržiūrima arba ją užėmusi rutina. */
   lit(d) { return !!(d.cfg.on || d.trial || this.rt.has(d)); }
   fresh(d) { const b = this.bright(d); if (d.kind === 'twinkly' && d.live && !d.hold && b !== d.lastBr) { d.lastBr = b; d.link.brightness(b); } }
@@ -1986,9 +1993,82 @@ class Engine {
   }
   view() { return { sync: this.sync, routines: this.rt.view(), devices: [...this.devs.values()].map((d) => ({ id: d.id, kind: d.kind, ip: d.ip, name: d.name, leds: d.leds, squares: d.squares, online: d.online, held: d.hold ? d.hold : 0, live: !!d.live, rt: this.rt.has(d), cfg: d.cfg, trial: !!d.trial, info: d.info || null, grid: d.grid ? { W: d.grid.W, H: d.grid.H, led: [...d.grid.led], tiles: d.grid.tiles } : null, pts: d.grid ? null : (d.pts || []).slice(0, 1200), ownTimer: !!d.ownTimer })), screens: this.screens, night: this.night() }; }
 }
-module.exports = { Engine, DEF_SCREENS };
+module.exports = { Engine, Dev, DEF_SCREENS };
 
-});
+}), LINK = load(function (module_exports, require, module, process) {
+// Ryšys tarp kompiuterio programos ir „Lumiqo“ puslapio naršyklėje. Tas pats failas veikia abiejose pusėse.
+// Žinutės perduodamos per „Supabase Realtime“: jos užšifruotos kodu, kurį žino tik abi pusės, ir niekur nesaugomos.
+'use strict';
+const HOST = 'erhehfaodxvbhjpbbbap.supabase.co', KEY = 'sb_publishable_EvuCj3DCEjWa9NWOoFWLfw_haDMRrJw', PAGE = 'https://purelogic.fun/lumiqoonline/';
+const ABC = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ', PART = 120000, enc = new TextEncoder(), dec = new TextDecoder();      // be 0, 1, I ir O – kad nesimaišytų
+
+/** Naujas kodas: 16 ženklų, 80 atsitiktinių bitų. */
+const newCode = () => [...crypto.getRandomValues(new Uint8Array(16))].map((b) => ABC[b & 31]).join('');
+/** Žmogaus įrašytas kodas be tarpų ir brūkšnių; '' – netinkamas. */
+const cleanCode = (s) => { const c = String(s || '').toUpperCase().replace(/[^0-9A-Z]/g, ''); return c.length === 16 && [...c].every((x) => ABC.includes(x)) ? c : ''; };
+const showCode = (c) => String(c).replace(/(.{4})(?=.)/g, '$1-');
+
+const b64 = (u) => { let s = ''; for (let i = 0; i < u.length; i += 8192) s += String.fromCharCode(...u.subarray(i, i + 8192)); return btoa(s); };
+const un64 = (s) => { const t = atob(s), u = new Uint8Array(t.length); for (let i = 0; i < t.length; i++) u[i] = t.charCodeAt(i); return u; };
+const through = async (u, s) => new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(s)).arrayBuffer());
+
+/** side – „pc“ arba „web“; got(žinutė) – atėjo žinutė iš kitos pusės; state('on' | 'wait') – ryšio būsena. */
+class Wire {
+  constructor({ WS, side, code, got, state }) {
+    Object.assign(this, { WS, side, code, got, state, tries: 0, ref: 1, parts: new Map(), outQ: Promise.resolve(), inQ: Promise.resolve(), heard: 0, now: '' });
+    this.ready = this.keys().then(() => { if (!this.done) this.open(); });
+  }
+  async keys() {
+    const raw = await crypto.subtle.importKey('raw', enc.encode(this.code), 'HKDF', false, ['deriveBits', 'deriveKey']), by = (info) => ({ name: 'HKDF', hash: 'SHA-256', salt: enc.encode('lumiqo-link-1'), info: enc.encode(info) });
+    const t = new Uint8Array(await crypto.subtle.deriveBits(by('topic'), raw, 128)); this.topic = 'realtime:lq-' + [...t].map((b) => b.toString(16).padStart(2, '0')).join('');
+    this.key = await crypto.subtle.deriveKey(by('key'), raw, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+  }
+  tell(s) { if (this.now !== s) { this.now = s; if (this.state) this.state(s); } }
+
+  // ---------------------------------------------------------------- kanalas
+  open() {
+    if (this.done || this.ws) return; clearTimeout(this.again); this.tell('wait'); let w; try { w = new this.WS(`wss://${HOST}/realtime/v1/websocket?vsn=1.0.0&apikey=${KEY}`); } catch (e) { this.retry(); return; }
+    this.ws = w; this.openAt = Date.now(); this.joined = false; const slow = setTimeout(() => { if (!this.joined) this.lost(w); }, 12000);
+    w.onopen = () => this.raw('phx_join', { config: { broadcast: { ack: false, self: false }, presence: { key: '' }, private: false } }, this.join = String(++this.ref));
+    w.onmessage = (e) => {
+      if (this.ws !== w) return; this.heard = Date.now(); let m; try { m = JSON.parse(e.data); } catch (x) { return; }
+      if (m.event === 'phx_reply' && m.ref === this.join && !this.joined) { clearTimeout(slow); if (!m.payload || m.payload.status !== 'ok') { this.lost(w); return; } this.joined = true; this.tries = 0; this.tell('on'); }
+      else if (m.topic === this.topic && (m.event === 'phx_close' || m.event === 'phx_error')) this.lost(w);
+      else if (m.topic === this.topic && m.event === 'broadcast' && m.payload && m.payload.payload) this.take(m.payload.payload);
+    };
+    w.onclose = w.onerror = () => { clearTimeout(slow); this.lost(w); };
+    clearInterval(this.beat); this.beat = setInterval(() => { if (Date.now() - this.heard > 60000) { this.lost(w); return; } if (w.readyState === 1) w.send(JSON.stringify({ topic: 'phoenix', event: 'heartbeat', payload: {}, ref: String(++this.ref) })); }, 25000); this.heard = Date.now();
+  }
+  raw(event, payload, ref) { const w = this.ws; if (w && w.readyState === 1) w.send(JSON.stringify({ topic: this.topic, event, payload, ref: ref || String(++this.ref), join_ref: this.join })); }
+  lost(w) { if (this.ws !== w) return; this.ws = null; this.joined = false; clearInterval(this.beat); w.onclose = w.onerror = w.onmessage = w.onopen = null; try { w.close(); } catch (e) { /* jau uždaryta */ } this.tell('wait'); this.retry(); }
+  retry() { if (this.done) return; clearTimeout(this.again); this.again = setTimeout(() => this.open(), Math.min(30000, 1000 * 2 ** this.tries++) + Math.random() * 500); }
+  /** Telefonas ką tik atrakintas: senas ryšys gali būti miręs, nors naršyklė to dar nežino. */
+  kick() { if (this.done || !this.key) return; if (this.ws && (this.joined ? Date.now() - this.heard < 30000 : Date.now() - this.openAt < 8000)) return; this.tries = 0; if (this.ws) this.lost(this.ws); clearTimeout(this.again); this.open(); }
+  close() { this.done = true; clearTimeout(this.again); clearInterval(this.beat); const w = this.ws; this.ws = null; if (w) { w.onclose = w.onerror = w.onmessage = null; try { w.close(); } catch (e) { /* jau uždaryta */ } } }
+
+  // ---------------------------------------------------------------- žinutės: suspaudžiamos, užšifruojamos ir, jei didelės, padalijamos
+  send(o) {
+    this.outQ = this.outQ.then(async () => {
+      if (!this.joined) return; let d = enc.encode(JSON.stringify(o)), z = 0; if (!this.plain && d.length > 700 && typeof CompressionStream === 'function') { d = await through(d, new CompressionStream('deflate')); z = 1; }
+      const p = new Uint8Array(d.length + 1); p[0] = z; p.set(d, 1); const iv = crypto.getRandomValues(new Uint8Array(12)), c = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv, additionalData: enc.encode(this.side) }, this.key, p)), all = new Uint8Array(12 + c.length); all.set(iv); all.set(c, 12);
+      const s = b64(all), n = Math.ceil(s.length / PART), i = n > 1 ? Math.random().toString(36).slice(2, 10) : ''; for (let k = 0; k < n; k++) this.raw('broadcast', { type: 'broadcast', event: 'm', payload: { f: this.side, ...(n > 1 ? { i, k, n } : {}), m: s.slice(k * PART, (k + 1) * PART) } });
+    }).catch(() => {}); return this.outQ;
+  }
+  take(p) {
+    if (p.f === this.side || typeof p.m !== 'string') return; let s = p.m;
+    if (p.n > 1) { if (!(p.n <= 40) || !(p.k < p.n)) return; for (const [k, v] of this.parts) if (Date.now() - v.at > 20000) this.parts.delete(k); const q = this.parts.get(p.i) || { at: Date.now(), l: [] }; q.l[p.k] = s; if (this.parts.size > 8) return; this.parts.set(p.i, q); if (Object.keys(q.l).length < p.n) return; this.parts.delete(p.i); s = q.l.join(''); }
+    this.inQ = this.inQ.then(async () => {
+      const u = un64(s), d = new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: u.subarray(0, 12), additionalData: enc.encode(this.side === 'pc' ? 'web' : 'pc') }, this.key, u.subarray(12))), b = d.subarray(1);
+      const o = JSON.parse(dec.decode(d[0] ? await through(b, new DecompressionStream('deflate')) : b)); if (!this.done) this.got(o);
+    }).catch(() => {});      // svetima ar sugadinta žinutė
+  }
+}
+module.exports = { Wire, newCode, cleanCode, showCode, b64, un64, PAGE };
+
+}), CODE_AT = 'lumiqo-pc';
+/** Kodas iš nuorodos (#k=…) arba anksčiau įvestas: tada puslapis valdo tikras šviesas per kompiuterio programą. */
+const CODE = (() => { const m = /[#&]k=([^&]+)/.exec(location.hash), c = m ? LINK.cleanCode(m[1]) : ''; let old = ''; try { if (c) localStorage.setItem(CODE_AT, c); old = LINK.cleanCode(localStorage.getItem(CODE_AT)); } catch (e) { old = ''; } if (m) history.replaceState(null, '', location.pathname + location.search); return c || old; })();
+addEventListener('hashchange', () => { if (/[#&]k=/.test(location.hash)) location.reload(); }); window.lqFar = !!CODE;
 
 const PHONE = /Android|iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const D = { now: new Date(), lt: true, pc: null, media: null, weather: null, game: null, timer: null, audio: null, screen: null, idle: 0 };
@@ -1996,18 +2076,20 @@ const subs = {}, copy = (v) => (v === undefined ? v : structuredClone(v)), send 
 const tell = (en, lt) => dispatchEvent(new CustomEvent('lq-note', { detail: D.lt ? lt : en }));
 
 // ---------------------------------------------------------------- nustatymai: vienas įrašas naršyklės atmintyje
+const HOME = new Set(['lang', 'home', 'calm', 'zoom', 'welcomed', 'kavaSeen', 'kava', 'last', 'src']);      // šio įrenginio, o ne kompiuterio nustatymai
 const store = (() => {
   const KEY = 'lumiqo'; let v = {}, t = 0; try { v = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { v = {}; }
   const write = () => { clearTimeout(t); t = 0; try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) { /* atmintis užrakinta ar pilna */ } };
   addEventListener('pagehide', () => { if (t) write(); }); document.addEventListener('visibilitychange', () => { if (document.hidden && t) write(); });
-  return { get: (k) => v[k], set: (k, x) => { v[k] = x; if (!t) t = setTimeout(write, 500); } };
+  const keep = (k, x) => { v[k] = x; if (!t) t = setTimeout(write, 500); }, pc = {};
+  return CODE ? { get: (k) => (HOME.has(k) ? v[k] : pc[k]), set: (k, x) => { if (HOME.has(k)) keep(k, x); else pc[k] = x; } } : { get: (k) => v[k], set: keep };      // susiejus kompiuterio duomenys šiame įrenginyje neįrašomi
 })();
 const MORE = { onStart: 'last', maxBr: 100, awayDo: 'none', awayMin: 10, lockDo: 'none', slide: true, pace: 1, fade: 450, gain: 1, mirSat: 1, mirSoft: 0, timerNote: true, open: false, closeQuit: false, keys: false, zoom: 1, calm: false, home: 0, kavaSeen: false, src: 'mic', last: '' };
 const PLAIN = ['recent', 'night', 'songPop', 'gameTake', 'wind', 'favs', 'regions', 'games', 'lang', 'welcomed'], KEEP = ['screens', 'routines', 'favs', 'recent', 'night', 'songPop', 'gameTake', 'wind', 'city', 'games', 'regions', 'lang', ...Object.keys(MORE)];
 const lang = () => { const l = store.get('lang') || 'auto'; let site = ''; try { site = localStorage.getItem('lang') || ''; } catch (e) { site = ''; } D.lt = l === 'auto' ? site === 'lt' || (navigator.languages || [navigator.language]).some((x) => String(x).toLowerCase().startsWith('lt')) : l === 'lt'; LIGHTS.setLang(D.lt); };
-const settings = () => ({ lang: store.get('lang') || 'auto', night: store.get('night') || { on: false, from: 1380, to: 420, level: 25 }, songPop: false, gameTake: false, wind: store.get('wind') || 'ms', auto: false, favs: store.get('favs') || [], recent: store.get('recent') || [], regions: [], games: [], welcomed: !!store.get('welcomed'), version: '1.5.0', port: 0, win: false, phone: PHONE, kava: store.get('kava') || null, ...Object.fromEntries(Object.entries(MORE).map(([k, d]) => [k, store.get(k) == null ? d : store.get(k)])) });
+const settings = () => ({ lang: store.get('lang') || 'auto', night: store.get('night') || { on: false, from: 1380, to: 420, level: 25 }, songPop: !!CODE && store.get('songPop') !== false, gameTake: !!CODE && store.get('gameTake') !== false, wind: store.get('wind') || 'ms', auto: false, favs: store.get('favs') || [], recent: store.get('recent') || [], regions: [], games: [], welcomed: !!CODE || !!store.get('welcomed'), version: '1.6.0', port: 0, win: false, phone: PHONE, kava: store.get('kava') || null, ...Object.fromEntries(Object.entries(MORE).map(([k, d]) => [k, store.get(k) == null ? d : store.get(k)])) });
 lang();
-if (!store.get('devices')) {      // pirmas kartas: trys šviesos jau įjungtos, kad iškart būtų ką matyti
+if (!CODE && !store.get('devices')) {      // pirmas kartas: trys šviesos jau įjungtos, kad iškart būtų ką matyti
   const dev = (ip, cfg) => ({ id: 'twinkly:' + ip, kind: 'twinkly', ip, name: LIGHTS.nameOf(ip), leds: LIGHTS.KIT[ip].leds, squares: LIGHTS.KIT[ip].squares, cfg: { on: true, own: false, offPc: false, bright: 100, ...cfg } });
   store.set('devices', [dev('tree', { music: { vis: 0, c1: 0x12D65A, c2: 0xFF1E2D }, mode: 'fx', fx: { fx: 107, speed: 90 } }), dev('squares', { mode: 'info' }), dev('garland', { music: { vis: 5, c1: 0x12D65A, c2: 0xFF1E2D }, mode: 'fx', fx: { fx: 121, speed: 90 } })]);
   store.set('screens', [{ uid: 's1', id: 'clock', sec: 12, on: true, o: {} }, { uid: 's2', id: 'weather', sec: 16, on: true, o: {} }, { uid: 's7', id: 'xmas', sec: 8, on: true, o: {} }, { uid: 's6', id: 'countdown', sec: 10, on: true, o: {} }, { uid: 's8', id: 'fireworks', sec: 8, on: true, o: {} }]);
@@ -2029,11 +2111,11 @@ async function getWeather(city, windUnit) {
 }
 
 async function weather(force) {
-  const c = store.get('city'); if (!c) { D.weatherState = D.lt ? 'PASIRINK MIESTĄ' : 'CHOOSE A CITY'; return; }
+  if (CODE) return; const c = store.get('city'); if (!c) { D.weatherState = D.lt ? 'PASIRINK MIESTĄ' : 'CHOOSE A CITY'; return; }
   if (!force && D.weather && Date.now() - D.weather.at < 870000) return; const w = await getWeather(c, store.get('wind')); if (w) { D.weather = { ...w, city: c.name }; send('data', slim()); }
 }
 let sleepAt = 0;
-const slim = () => copy({ now: Date.now(), lt: D.lt, pc: null, media: null, weather: D.weather, weatherState: D.weatherState, game: null, timer: D.timer, city: store.get('city') || null, sleepAt, played: {}, shown: engine.shown ? { uid: engine.shown.uid, id: engine.shown.id } : null, hear: ear.on ? ear.kind : '' });
+const slim = () => copy({ now: Date.now(), lt: D.lt, pc: D.pc, media: D.media, weather: D.weather, weatherState: D.weatherState, game: D.game, timer: D.timer, city: store.get('city') || null, sleepAt, played: (CODE && store.get('played')) || {}, far: farView(), shown: engine.shown ? { uid: engine.shown.uid, id: engine.shown.id } : null, hear: ear.on ? ear.kind : '' });
 
 // ---------------------------------------------------------------- muzika: mikrofonas arba bendrinamas kompiuterio garsas; kol jų nėra – pavyzdinis ritmas
 const ear = { on: false, kind: 'demo', stream: null, ctx: null, an: null, busy: false, off: 0 }, up = (v) => Math.min(1, v * (store.get('gain') || 1));
@@ -2054,7 +2136,7 @@ function hearNow() {
 const allowed = (name) => (navigator.permissions ? navigator.permissions.query({ name }).then((p) => p.state === 'granted').catch(() => false) : Promise.resolve(false));
 function deaf() { if (ear.stream) ear.stream.getTracks().forEach((t) => { t.onended = null; t.stop(); }); if (ear.ctx) ear.ctx.close().catch(() => {}); Object.assign(ear, { stream: null, ctx: null, an: null, cut: null, kind: 'demo' }); }
 async function hear(ask) {
-  if (!ear.on) { ear.on = true; ear.timer = setInterval(hearNow, 25); hearNow(); } if (ear.an || ear.busy || !navigator.mediaDevices) return; const pc = store.get('src') === 'pc' && !PHONE;
+  if (!ear.on) { ear.on = true; ear.timer = setInterval(hearNow, 25); hearNow(); } if (CODE || ear.an || ear.busy || !navigator.mediaDevices) return; const pc = store.get('src') === 'pc' && !PHONE;
   if (!ask && (pc || ear.tried || !(await allowed('microphone')))) return; if (ear.busy || ear.an) return; ear.busy = true; ear.tried = true;
   try {
     const raw = { echoCancellation: false, noiseSuppression: false, autoGainControl: false }, s = pc ? await navigator.mediaDevices.getDisplayMedia({ video: true, audio: raw }) : await navigator.mediaDevices.getUserMedia({ audio: raw }), a = s.getAudioTracks()[0];
@@ -2085,22 +2167,24 @@ async function look() {
     for (let i = 0; i < px.length; i++) { let r = px[i] >> 16 & 255, g = px[i] >> 8 & 255, b = px[i] & 255; if (s !== 1) { const y = r * 0.3 + g * 0.59 + b * 0.11; r = y + (r - y) * s; g = y + (g - y) * s; b = y + (b - y) * s; } if (k && was && was.length === px.length) { const q = was[i]; r += ((q >> 16 & 255) - r) * k; g += ((q >> 8 & 255) - g) * k; b += ((q & 255) - b) * k; } px[i] = (c(r) << 16) | (c(g) << 8) | c(b); } return px;
   }
 
+/** Kompiuterio ekrano vaizdas čia nesiunčiamas, todėl peržiūroje – tik ramus perėjimas. */
+function calmSky() { const w = 32, h = 18, px = new Int32Array(w * h), t = Date.now() / 9000; for (let i = 0; i < px.length; i++) px[i] = GEN.dim(GEN.hsv((210 + 50 * Math.sin(t + (i % w) / w * 2 + Math.floor(i / w) / h)) % 360, 0.55, 1), 0.35); return { px, w, h }; }
 /** Ko dabar reikia šviesoms. ask – žmogus ką tik paspaudė, todėl galima prašyti leidimo. */
 function eyes(ask) {
   const l = [...engine.devs.values()], was = l.map((d) => d.live); l.forEach((d) => { d.live = true; }); const n = engine.needs(); l.forEach((d, i) => { d.live = was[i]; }); const now = Date.now();
-  if (n.audio) { ear.off = now + 4000; hear(ask === 'music'); } else if (ear.on && now > ear.off) quiet(); if (n.screen) { if (ask === 'mirror') look(); } else if (eye.stream) blind();
+  if (n.audio) { ear.off = now + 4000; hear(ask === 'music'); } else if (ear.on && now > ear.off) quiet(); if (CODE) { D.screen = n.screen ? calmSky() : null; return; } if (n.screen) { if (ask === 'mirror') look(); } else if (eye.stream) blind();
 }
 
 // ---------------------------------------------------------------- variklis
 let sent = 0; const changed = () => { if (!sent) sent = setTimeout(() => { sent = 0; send('state', copy(engine.view())); }, 60); }, lit = new Map();
-/** Ekranas čia ir yra šviesa, todėl ryškumas matomas pačiame vaizde. */
-function frame(d, col) { const k = Math.max(0.05, engine.bright(d) / 100); if (engine.bright(d) <= 0) { send('frame', d.id, new Int32Array(col.length)); return; } if (k > 0.99) { send('frame', d.id, col); return; } let o = lit.get(d.id); if (!o || o.length !== col.length) lit.set(d.id, (o = new Int32Array(col.length))); for (let i = 0; i < col.length; i++) o[i] = GEN.dim(col[i], k); send('frame', d.id, o); }
-for (const d of store.get('devices')) if (d.cfg && d.cfg.mode === 'mirror') d.cfg.mode = 'fx';      // bendrinimo be paspaudimo naršyklė neatnaujina
+/** Virtualiai šviesai ekranas ir yra šviesa, todėl ryškumas matomas pačiame vaizde; tikros vaizdas rodomas aiškiai, kaip programoje. */
+function frame(d, col) { const k = Math.max(0.05, engine.bright(d) / 100); if (engine.bright(d) <= 0) { send('frame', d.id, new Int32Array(col.length)); return; } if (CODE || k > 0.99) { send('frame', d.id, col); return; } let o = lit.get(d.id); if (!o || o.length !== col.length) lit.set(d.id, (o = new Int32Array(col.length))); for (let i = 0; i < col.length; i++) o[i] = GEN.dim(col[i], k); send('frame', d.id, o); }
+for (const d of store.get('devices') || []) if (d.cfg && d.cfg.mode === 'mirror') d.cfg.mode = 'fx';      // bendrinimo be paspaudimo naršyklė neatnaujina
 const engine = new Engine({ store, data: D, changed, frame, offList: () => {} });
 
 function second() {
   if (D.timer && D.timer.paused == null && D.timer.end < Date.now() && !D.timer.done) { D.timer.done = true; if (store.get('timerNote') !== false) tell('Timer finished', 'Laikmatis baigėsi'); } if (D.timer && D.timer.done && Date.now() - D.timer.end > 15000) D.timer = null;
-  if (sleepAt && Date.now() >= sleepAt) { sleepAt = 0; for (const d of engine.devs.values()) engine.power(d.id, false, true); } eyes(); send('data', slim());
+  if (CODE) farSong(); else if (sleepAt && Date.now() >= sleepAt) { sleepAt = 0; for (const d of engine.devs.values()) engine.power(d.id, false, true); } eyes(); send('data', slim());
 }
 const asks = (p) => (p && ['music', 'mirror'].includes(p.mode) ? p.mode : '');
 const API = {
@@ -2112,7 +2196,7 @@ const API = {
   screens: (l) => { engine.screens = l; engine.touch(); }, show: (uid) => engine.show(uid), next: () => engine.next(), popup: (p) => engine.popup({ ...p, all: true }),
   timer: (o) => { const T = D.timer, now = Date.now(); if (!o) D.timer = null; else if (o.sec) D.timer = { sec: o.sec, end: now + o.sec * 1000 }; else if (T && o.pause) { if (T.paused == null) T.paused = (T.end - now) / 1000; else { T.end = now + T.paused * 1000; T.paused = null; } } send('data', slim()); },
   sleepIn: (m) => { sleepAt = m > 0 ? Date.now() + Math.min(1440, +m) * 60000 : 0; send('data', slim()); },
-  settings: (o) => { for (const k of [...PLAIN, ...Object.keys(MORE)]) if (k in o) store.set(k, o[k]); if ('lang' in o) { lang(); for (const d of engine.devs.values()) if (LIGHTS.KIT[d.ip].names.includes(d.name)) d.name = LIGHTS.nameOf(d.ip); engine.touch(); } if ('wind' in o) weather(true); send('data', slim()); return settings(); },
+  settings: (o) => { for (const k of [...PLAIN, ...Object.keys(MORE)]) if (k in o) store.set(k, o[k]); if ('lang' in o) { lang(); for (const d of engine.devs.values()) if (LIGHTS.KIT[d.ip] && LIGHTS.KIT[d.ip].names.includes(d.name)) d.name = LIGHTS.nameOf(d.ip); engine.touch(); } if ('wind' in o) weather(true); send('data', slim()); return settings(); },
   /** Tas pats failas tinka ir „Windows“ programai. */
   saveAll: () => {
     const j = JSON.stringify({ lumiqo: 1, ...Object.fromEntries(KEEP.map((k) => [k, k === 'screens' ? engine.screens : k === 'routines' ? engine.rt.list : store.get(k) == null && k in MORE ? MORE[k] : store.get(k)]).filter((x) => x[1] != null && x[0] !== 'src' && x[0] !== 'last')) }, null, 1), a = document.createElement('a');
@@ -2129,51 +2213,115 @@ const API = {
   link: (u) => { let h = ''; try { const x = new URL(String(u)); h = x.protocol === 'https:' ? x.host : ''; } catch (e) { h = ''; } if (h === 'purelogic.fun') window.open(String(u), '_blank', 'noopener'); },
   kava: async () => { const k = await getJson('https://purelogic.fun/kava/kava.json'); if (k && typeof k === 'object') { const packs = (Array.isArray(k.packs) ? k.packs : []).filter((n) => Number.isInteger(n) && n > 0 && n <= 50).slice(0, 5); store.set('kava', { pay: !!k.pay, packs: packs.length ? packs : [1, 3, 5, 10], price: +k.price || 0, currency: String(k.currency || '€').slice(0, 4) }); } return store.get('kava') || { pay: false, packs: [1, 3, 5, 10], price: 0, currency: '€' }; },
   cities: (q) => findCity(String(q).slice(0, 60), D.lt ? 'lt' : 'en'), city: async (c) => { store.set('city', { name: c.name, region: c.region, lat: +c.lat, lon: +c.lon }); await weather(true); },
+  /** Susieti su kompiuteriu ar grįžti prie virtualių šviesų – puslapis pasileidžia iš naujo. */
+  pair: (c) => { const k = LINK.cleanCode(c); if (!k) return false; try { localStorage.setItem(CODE_AT, k); } catch (e) { return false; } setTimeout(() => location.reload(), 60); return true; }, unpair: () => { try { localStorage.removeItem(CODE_AT); } catch (e) { /* atmintis užrakinta */ } if (far.wire) far.wire.send({ t: 'bye', c: far.me }); setTimeout(() => location.reload(), 250); },
   addIp: () => 'none', shot: () => null, recent: () => [], gsi: () => [], values: () => ({})
 };
+// ---------------------------------------------------------------- susieta su kompiuteriu: vaizdas skaičiuojamas čia, o komandas vykdo programa kompiuteryje
+const rnd8 = () => LINK.newCode().slice(0, 12), far = { up: false, why: 'link', s: '', n: 0, seq: 0, ack: 0, done: 0, hiSeq: 0, me: rnd8(), q0: '', q: [], p: {}, asks: new Map(), off: -1e15, heard: 0, sentAt: 0, pingAt: 0 };
+const farView = () => ({ code: !!CODE, up: far.up, why: far.why, old: !!far.old });
+class FarLight { constructor() { this.alive = true; this.lost = 0; } async load() { return null; } async layout() { return null; } async timer() { return null; } async getMode() { return 'rt'; } async mode() { return true; } async brightness() { return true; } async state() { return true; } async power() { return true; } async live() { return true; } async paint() { return true; } async offAfter() { return true; } frame() { return true; } }
+
+function farTell(first) { dispatchEvent(new CustomEvent('lq-far', { detail: { first } })); send('data', slim()); }
+function farDown(why) {
+  clearTimeout(far.wait); far.wait = 0; const was = far.up || far.why !== why; far.up = false; far.why = why; far.q = []; for (const [, f] of far.asks) f(null); far.asks.clear(); for (const d of engine.devs.values()) { d.online = false; d.live = false; } if (was) { changed(); farTell(); }
+}
+function hi() { if (!far.wire || !far.wire.joined) return; far.q0 = rnd8(); far.hiSeq = far.seq; far.pingAt = Date.now(); far.wire.send({ t: 'hi', c: far.me, q: far.q0, v: 1, z: typeof DecompressionStream === 'function' ? 1 : 0 }); clearTimeout(far.hiT); far.hiT = setTimeout(() => { if (!far.up && far.why !== 'end') farDown('off'); }, 6000); }
+/** Ar dar yra nepatvirtintų komandų: kol jų yra, kompiuterio būsena senesnė už tai, ką žmogus ką tik padarė. */
+const farBusy = () => far.q.length > 0 || far.seq > Math.max(far.ack, far.done);
+/** Laukiama, kol programa patvirtins; nutilus – laikoma nepasiekiama. */
+function expect() { if (!far.wait) far.wait = setTimeout(() => { far.wait = 0; farDown('off'); hi(); }, 7000); }
+
+function farGot(m) {
+  if (!m || typeof m !== 'object') return; far.heard = Date.now(); if (m.t === 'here') { setTimeout(hi, 100 + Math.random() * 300); return; } if (m.t === 'gone') { farDown(m.end ? 'end' : 'off'); return; }
+  if (m.t === 're') { const f = m.c === far.me && far.asks.get(m.i); if (f) { far.asks.delete(m.i); f(m.r); } return; } if (m.t !== 'up') return;
+  if (m.s !== far.s) { if (!m.full || !(m.q || []).includes(far.q0)) return; Object.assign(far, { s: m.s, n: 0, seq: 0, ack: 0, done: 0, hiSeq: 0, q: [], off: -1e15 }); } if (!(m.n > far.n)) return;      // sena žinutė
+  if (m.n !== far.n + 1 && !m.full) hi(); far.n = m.n; far.old = m.v < 1; const first = !far.up || (far.again && !!m.full); if (first) far.again = false; if (m.full) far.p = m.p; else Object.assign(far.p, m.p); far.set = far.set || 'set' in m.p; far.off = Math.max(far.off, m.now - Date.now()); far.scr = [m.scr[0], Date.now() - m.scr[1]];
+  far.ack = (m.a && m.a[far.me]) || 0; if (m.full && (m.q || []).includes(far.q0)) far.done = far.hiSeq; clearTimeout(far.wait); far.wait = 0; clearTimeout(far.hiT); if (farBusy()) expect(); far.up = true; far.why = ''; if (first || !farBusy()) farApply(first);
+}
+/** Kompiuterio būsena perkeliama į čia veikiantį variklį. */
+function farApply(first) {
+  const p = far.p, local = (t) => t - far.off, l = new Map(), again = !far.known; far.known = true;
+  for (const id of p.ids || []) {
+    const x = p['d:' + id]; if (!x) continue; let d = engine.devs.get(id); if (!d || d.kind !== x.kind) { d = new Dev(x.kind, '', { id, name: x.name, leds: x.leds, squares: x.squares }); d.link = new FarLight(); d._r = undefined; }
+    const c = copy(x.cfg); c.draw = copy(p['w:' + id]) || { frames: [], fps: 4 }; Object.assign(d, { name: x.name, leds: x.leds, squares: x.squares, online: x.online, hold: x.held, live: x.live, ownTimer: x.ownTimer, info: x.info, trial: copy(x.trial), cfg: c }); const r = p['r:' + id], k = JSON.stringify([c.orient, c.cols, d.leds]);
+    if (d._r !== r || d._k !== k) { d._r = r; d._k = k; d.raw = r ? { source: r.s, coordinates: Array.from({ length: r.c.length / 3 }, (_, i) => ({ x: r.c[i * 3] / 1e4, y: r.c[i * 3 + 1] / 1e4, z: r.c[i * 3 + 2] / 1e4 })) } : null; engine.shape(d); } l.set(id, d);
+  }
+  engine.devs = l; engine.sync = !!p.sync; engine.screens = copy(p.screens) || []; engine.rt.list = copy(p.routines) || []; if (far.scr[0]) { engine.cur = far.scr[0]; engine.scrAt = far.scr[1]; }
+  engine.rt.runs = (p.run || []).map((x) => ({ r: { id: x.id, name: x.name }, b: x.b, i: x.i, test: x.test, hour: x.hour, at: local(x.at), steps: { [x.i]: x.step }, devs: new Set(x.devs) }));
+  store.set('city', p.city); store.set('played', p.played); D.weather = p.wx; D.game = p.game; D.pc = p.pc; D.timer = p.timer ? { ...p.timer, end: local(p.timer.end) } : null; sleepAt = p.sleep ? local(p.sleep) : 0; farSong(); for (const k in p.set) store.set(k, p.set[k]); if (far.set) { far.set = false; send('set', settings()); }
+  engine.changed(); if (first) farTell(again); else send('data', slim());
+}
+/** Dainos vieta: kompiuteris jos kas sekundę nesiunčia. */
+function farSong() { const s = far.p.media; D.media = s ? { ...s, pos: Math.min(s.dur || 1e9, s.pos + (s.play ? Math.max(0, Date.now() + far.off - s.at) / 1000 : 0)) } : null; }
+
+// ---------------------------------------------------------------- komandos: greiti pakeitimai sujungiami, kad žinučių būtų nedaug
+const keysOf = (o) => (o && typeof o === 'object' ? Object.keys(o).join() : ''), sameCmd = (x, k, a) => x && x[0] === k && !x[2] && (['screens', 'routines'].includes(k) || (['set', 'tryOut'].includes(k) && x[1][0] === a[0] && keysOf(x[1][1]) === keysOf(a[1])) || (k === 'settings' && keysOf(x[1][0]) === keysOf(a[0])));
+function farSend(k, a, re) {
+  if (!far.up) { tell('The computer is not reachable.', 'Kompiuteris nepasiekiamas.'); changed(); return false; } const l = far.q[far.q.length - 1]; if (!re && sameCmd(l, k, a)) l[1] = a; else far.q.push(re ? [k, a, re] : [k, a]);
+  if (!far.due) far.due = setTimeout(() => { far.due = 0; if (!far.up || !far.q.length) return; far.sentAt = Date.now(); far.wire.send({ t: 'do', c: far.me, s: far.s, n: ++far.seq, l: far.q.splice(0, 40) }); expect(); }, Math.max(20, far.sentAt + 150 - Date.now())); return true;
+}
+const farAsk = (k, a, ms) => new Promise((res) => { const i = rnd8(); if (!farSend(k, a, i)) { res(null); return; } const t = setTimeout(() => { far.asks.delete(i); res(null); }, ms || 9000); far.asks.set(i, (r) => { clearTimeout(t); res(r); }); });
+const ping = () => { far.pingAt = Date.now(); far.wire.send({ t: 'ping', c: far.me }); expect(); };
+/** Žmogus grįžo į puslapį: telefonas ryšį galėjo būti užmigdęs. */
+function farBack() { if (!far.wire || document.hidden) return; far.wire.kick(); if (far.wire.joined) { if (far.up && Date.now() - Math.max(far.sentAt, far.pingAt) < 80000) ping(); else { far.again = true; hi(); } } }
+function farStart(api) {
+  for (const k of ['power', 'set', 'tryOut', 'sync', 'screens', 'show', 'next', 'popup', 'timer', 'sleepIn', 'routines', 'rename']) { const f = api[k]; api[k] = (...a) => (farSend(k, a) ? f(...a) : undefined); }
+  for (const k of ['take', 'truth', 'stopRoutine', 'city']) api[k] = (...a) => farAsk(k, a); for (const k of ['playRoutine', 'runRoutine']) api[k] = async (...a) => (await farAsk(k, a)) || 'offline'; api.storeTo = async (...a) => (await farAsk('storeTo', a, 120000)) || 'failed'; api.scan = async () => { if (far.up) return farAsk('scan', [], 45000); farBack(); await new Promise((r) => setTimeout(r, 2500)); return null; };
+  const own = api.settings; api.settings = (o) => { const pc = Object.fromEntries(Object.entries(o).filter(([k]) => !HOME.has(k))); if (Object.keys(pc).length && !farSend('settings', [pc])) return settings(); return own(o); };
+  engine.rt.tick = () => {}; far.wire = new LINK.Wire({ WS: WebSocket, side: 'web', code: CODE, got: farGot, state: (s) => { if (s === 'on') { clearTimeout(far.netT); hi(); } else { clearTimeout(far.netT); far.netT = setTimeout(() => farDown('net'), 5000); } } });
+  document.addEventListener('visibilitychange', farBack); addEventListener('pageshow', (e) => { if (e.persisted) farBack(); }); addEventListener('online', farBack); addEventListener('pagehide', () => far.wire.send({ t: 'bye', c: far.me }));
+  setInterval(() => { if (document.hidden || !far.wire.joined) return; if (!far.up) hi(); else if (Date.now() - Math.min(far.heard, Math.max(far.sentAt, far.pingAt)) > 28000) ping(); }, 10000);      // programa puslapį pamiršta po 100 s tylos
+}
+
 // duomenys kopijuojami į abi puses, kaip tarp „Windows“ programos langų: langas negali pakeisti variklio vidaus
-window.lq = { call: async (k, ...a) => { if (!Object.hasOwn(API, k)) throw new Error('no'); return copy(await API[k](...copy(a))); }, on: (ch, f) => { if (['state', 'frame', 'data'].includes(ch)) subs[ch] = f; } };
-engine.start(); weather(); setInterval(() => weather(), 60000); setInterval(second, 1000);
+window.lq = { call: async (k, ...a) => { if (!Object.hasOwn(API, k)) throw new Error('no'); return copy(await API[k](...copy(a))); }, on: (ch, f) => { if (['state', 'frame', 'data', 'set'].includes(ch)) subs[ch] = f; } };
+if (CODE) { farStart(API); engine.loop(); } else { engine.start(); weather(); setInterval(() => weather(), 60000); } setInterval(second, 1000);
 
 })();
 </script>
 <script>
 // Tik naršyklei: kas nuo kompiuterio programos skiriasi. Įkeliama prieš app.js, todėl langas iškart piešiamas teisingai.
 'use strict';
-const WEB = { phone: /Android|iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), apple: /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), site: 'https://purelogic.fun/#lumiqo' };
+const WEB = { far: !!window.lqFar, phone: /Android|iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), apple: /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), site: 'https://purelogic.fun/#lumiqo' };
 Object.assign(ICONS, { Mic: 'M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.91-3c-.49 0-.9.36-.98.85C16.52 14.2 14.47 16 12 16s-4.52-1.8-4.93-4.15c-.08-.49-.49-.85-.98-.85-.61 0-1.09.54-1 1.14.49 3 2.89 5.35 5.91 5.78V20c0 .55.45 1 1 1s1-.45 1-1v-2.08c3.02-.43 5.42-2.78 5.91-5.78.1-.6-.39-1.14-1-1.14z', CameraAlt: 'M20 4h-3.17l-1.24-1.35A1.99 1.99 0 0 0 14.12 2H9.88c-.56 0-1.1.24-1.48.65L7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-8 13c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z' });
-WEB.icon = WEB.phone ? 'CameraAlt' : 'DesktopWindows';
+WEB.icon = WEB.phone && !WEB.far ? 'CameraAlt' : 'DesktopWindows';
 document.documentElement.classList.add('web'); document.documentElement.classList.toggle('touch', WEB.phone);
 const drop = (list, f) => { for (let i = list.length - 1; i >= 0; i--) if (f(list[i])) list.splice(i, 1); };
 
-// ------------------------------------------------------------------ tekstai: čia nėra nei kompiuterio programos, nei tikrų šviesų
-Object.assign(TX, {
+// ------------------------------------------------------------------ tekstai: virtualios šviesos arba (WEB.far) tikros, valdomos per kompiuterį
+Object.assign(TX, { messageHint: ['Write a message', 'Parašyk žinutę'], routinesWeb: WEB.far ? ['The computer runs them, so you can close this page.', 'Jas vykdo kompiuteris, todėl šį puslapį gali uždaryti.'] : ['They run while this page is open.', 'Rutinos veikia, kol atidarytas šis puslapis.'] });
+if (WEB.far) Object.assign(TX, {
+  scanSub: ['Lights on the same Wi‑Fi as the computer', 'Šviesos tame pačiame „Wi‑Fi“ kaip kompiuteris'], noneHint: ['Turn your lights on and make sure they are on the same Wi‑Fi as the computer.', 'Įjunk šviesas ir patikrink, ar jos tame pačiame „Wi‑Fi“ kaip kompiuteris.'], liveRun: ['From the computer', 'Iš kompiuterio'],
+  musicHint: ['The computer listens to its own sound. The picture here follows a sample beat.', 'Šviesos šoka pagal tai, ką groja kompiuteris. Vaizdas čia – tik pavyzdinis ritmas.'], mirrorHint: ['The lights repeat the main screen of the computer. The picture itself is not sent here.', 'Šviesos kartoja pagrindinį kompiuterio ekraną. Pats vaizdas čia nesiunčiamas.'], mirrorTool: ['The lights repeat the computer screen', 'Šviesos kartoja kompiuterio ekraną'], mirrorIs: ['The computer screen is on the lights', 'Ant šviesų rodomas kompiuterio ekranas']
+}); else Object.assign(TX, {
   online: ['Virtual light', 'Virtuali šviesa'], tryLive: TX.tryHere, infoSub: ['Clock, weather, messages, timer', 'Laikrodis, orai, žinutės, laikmatis'], infoTool: ['Clock, weather and your messages on the tiles', 'Laikrodis, orai ir tavo žinutės ant plytelių'],
   scan: ['Bring back all lights', 'Grąžinti visas šviesas'], scanSub: ['The tree, the tiles and the string', 'Eglutė, plytelės ir girlianda'], scanning: ['One moment…', 'Palauk…'], none: ['There are no lights', 'Šviesų nėra'], noneHint: ['The lights here are virtual, so you can bring them back at any time.', 'Šviesos čia virtualios, todėl jas grąžinti gali bet kada.'], forgetAsk: ['You can bring them back at any time.', 'Grąžinti jas galėsi bet kada.'],
   musicHint: ['Choose what to listen to. Nothing is recorded or sent anywhere.', 'Pasirink, ko klausyti. Niekas neįrašoma ir niekur nesiunčiama.'],
-  mirror: WEB.phone ? ['Camera', 'Kamera'] : ['Screen picture', 'Ekrano vaizdas'], mirrorHint: WEB.phone ? ['The lights repeat what the camera sees.', 'Šviesos kartoja tai, ką mato kamera.'] : ['The lights repeat the window or screen you pick.', 'Šviesos kartoja langą ar ekraną, kurį pasirinksi.'], mirrorTool: WEB.phone ? ['The lights repeat what the camera sees', 'Šviesos kartoja tai, ką mato kamera'] : ['The lights repeat a window or the screen', 'Šviesos kartoja langą arba ekraną'], mirrorIs: WEB.phone ? ['The lights show the camera', 'Šviesos rodo kameros vaizdą'] : ['Your screen is being shown', 'Rodomas tavo ekranas'],
-  messageHint: ['Write a message', 'Parašyk žinutę'], routinesWeb: ['They run while this page is open.', 'Rutinos veikia, kol atidarytas šis puslapis.']
+  mirror: WEB.phone ? ['Camera', 'Kamera'] : ['Screen picture', 'Ekrano vaizdas'], mirrorHint: WEB.phone ? ['The lights repeat what the camera sees.', 'Šviesos kartoja tai, ką mato kamera.'] : ['The lights repeat the window or screen you pick.', 'Šviesos kartoja langą ar ekraną, kurį pasirinksi.'], mirrorTool: WEB.phone ? ['The lights repeat what the camera sees', 'Šviesos kartoja tai, ką mato kamera'] : ['The lights repeat a window or the screen', 'Šviesos kartoja langą arba ekraną'], mirrorIs: WEB.phone ? ['The lights show the camera', 'Šviesos rodo kameros vaizdą'] : ['Your screen is being shown', 'Rodomas tavo ekranas']
 });
 
-// ------------------------------------------------------------------ ekranai ir rutinos: lieka tai, ką naršyklė žino pati
+// ------------------------------------------------------------------ ekranai ir rutinos: be kompiuterio lieka tai, ką naršyklė žino pati
+if (!WEB.far) {
 drop(SCR.LIST, (s) => ['pc', 'media', 'game', 'mirror'].includes(s.id));
 drop(EVENTS, (e) => !['hand', 'start'].includes(e[0])); Object.assign(EVENTS.find((e) => e[0] === 'start'), { 2: 'this page opens', 3: 'atsidaro šis puslapis' });
 drop(CONDS, (c) => ['game', 'music', 'away', 'hot', 'cpu'].includes(c[0])); drop(IDEAS, (i) => ['eve', 'play', 'away', 'hot'].includes(i[0]));
 { const n = IDEAS.find((i) => i[0] === 'night'); n[2] = ['Everything turns off at 23:30', '23:30 viskas išsijungia']; n[6] = { ...n[6], if: [] }; }
 const toolsApp = tools; tools = (d) => toolsApp(d).filter((t) => t.icon !== 'SportsEsports');
+}
 
 // ------------------------------------------------------------------ nustatymai
-const NOT_HERE = new Set(['awayDo', 'awayMin', 'lockDo', 'songPop', 'gameTake', 'closeQuit', 'keys', 'zoom', 'open', 'auto']), pagesApp = setPages;
-const SUBS = { light: ['Turning on, brightness, night', 'Įjungimas, ryškumas, naktis'], tiles: ['Screens, city and units', 'Ekranai, miestas ir vienetai'], av: ['How strongly the lights react', 'Kaip stipriai šviesos reaguoja'], app: ['Language and the first section', 'Kalba ir pirmoji skiltis'], data: ['Move everything to another device', 'Viską perkelk į kitą įrenginį'] };
-setPages = () => pagesApp().map((p) => {
-  const keep = (r) => !NOT_HERE.has(r.key) && r.icon !== 'SportsEsports', groups = p[4].map(([t, l]) => [t, l.filter(keep)]).filter((g) => g[1].length);
-  if (p[0] === 'about') groups.splice(1, 0, [L('Real lights', 'Tikros šviesos'), [goR('Lightbulb', L('Download Lumiqo', 'Atsisiųsti Lumiqo'), L('The app for your phone or computer controls real lights', 'Tikras šviesas valdo programa telefone arba kompiuteryje'), () => call('link', WEB.site), 'android windows twinkly')]]);
+const NOT_HERE = new Set(['closeQuit', 'keys', 'zoom', 'open', 'auto', ...(WEB.far ? [] : ['awayDo', 'awayMin', 'lockDo', 'songPop', 'gameTake'])]), pagesApp = setPages;
+const SUBS = WEB.far ? { app: ['Language and the first section', 'Kalba ir pirmoji skiltis'] } : { light: ['Turning on, brightness, night', 'Įjungimas, ryškumas, naktis'], tiles: ['Screens, city and units', 'Ekranai, miestas ir vienetai'], av: ['How strongly the lights react', 'Kaip stipriai šviesos reaguoja'], app: ['Language and the first section', 'Kalba ir pirmoji skiltis'], data: ['Move everything to another device', 'Viską perkelk į kitą įrenginį'] };
+setPages = () => pagesApp().filter((p) => !WEB.far || p[0] !== 'data').map((p) => {      // kopijos ir atstatymas – pačioje programoje
+  const keep = (r) => !NOT_HERE.has(r.key) && (WEB.far || r.icon !== 'SportsEsports'), groups = p[4].map(([t, l]) => [t, l.filter(keep)]).filter((g) => g[1].length);
+  if (p[0] === 'about') groups.splice(1, 0, [L('Real lights', 'Tikros šviesos'), [goR('Computer', WEB.far ? L('Linked to the computer', 'Susieta su kompiuteriu') : L('Link to a computer', 'Susieti su kompiuteriu'), farLine(), pairSheet, 'kodas qr twinkly susieti'), goR('Lightbulb', L('Download Lumiqo', 'Atsisiųsti Lumiqo'), L('For your phone or computer', 'Telefonui arba kompiuteriui'), () => call('link', WEB.site), 'android windows twinkly')]]);
   return [p[0], p[1], p[2], SUBS[p[0]] ? L(...SUBS[p[0]]) : p[3], groups, (p[5] || []).filter(keep)];
 });
 
 // ------------------------------------------------------------------ muzikos šaltinis
-const hearText = () => ({ mic: L('Listening to the microphone', 'Klauso mikrofono'), pc: L('Listening to this computer', 'Klauso kompiuterio garso'), demo: L('A sample beat is shown until you choose what to listen to', 'Kol nepasirinksi, ko klausyti, rodomas pavyzdinis ritmas') }[V.data.hear] || T('musicHint'));
-const hearRow = () => h('div', { class: 'chips', id: 'hears', style: 'justify-content:center' }, [['mic', 'Mic', L('Microphone', 'Mikrofonas')], ...(WEB.phone || !navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia ? [] : [['pc', 'Computer', L('Computer sound', 'Kompiuterio garsas')]])].map(([k, icon, t]) => { const b = chip(t, V.data.hear === k, async () => { V.settings = await call('listen', k); }, ICONS[icon] ? icon : 'GraphicEq'); b.dataset.k = k; return b; }));
+const hearText = () => (WEB.far ? T('musicHint') : { __proto__: null, mic: L('Listening to the microphone', 'Klauso mikrofono'), pc: L('Listening to this computer', 'Klauso kompiuterio garso'), demo: L('A sample beat is shown until you choose what to listen to', 'Kol nepasirinksi, ko klausyti, rodomas pavyzdinis ritmas') }[V.data.hear] || T('musicHint'));
+const hearRow = () => !WEB.far && h('div', { class: 'chips', id: 'hears', style: 'justify-content:center' }, [['mic', 'Mic', L('Microphone', 'Mikrofonas')], ...(WEB.phone || !navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia ? [] : [['pc', 'Computer', L('Computer sound', 'Kompiuterio garsas')]])].map(([k, icon, t]) => { const b = chip(t, V.data.hear === k, async () => { V.settings = await call('listen', k); }, ICONS[icon] ? icon : 'GraphicEq'); b.dataset.k = k; return b; }));
 function webData() { const e = $('#hear'); if (e) { e.textContent = hearText(); $$('#hears .chip').forEach((b) => b.classList.toggle('on', b.dataset.k === V.data.hear)); } }
 
 // ------------------------------------------------------------------ pradžia
@@ -2181,9 +2329,31 @@ const firstDev = () => V.devices.find((x) => x.id === V.settings.last) || V.devi
 const flatOf = (d) => { mapOf(d); if (d._flat == null) { const z = d._p.map((p) => p.z); d._flat = Math.max(...z) - Math.min(...z) < 0.05; } return d._flat; };
 helloSheet = () => {
   sheet(L('Lumiqo in the browser', 'Lumiqo naršyklėje'), [h('p', { class: 'dim' }, L('All of Lumiqo is here: effects, screens, drawing and routines. The lights are virtual, so you can try everything without owning any.', 'Čia visas Lumiqo: efektai, ekranai, piešimas ir rutinos. Šviesos virtualios, todėl viską gali išbandyti ir jų neturėdamas.')),
-    h('div', { class: 'group' }, V.devices.map((d) => item(devIcon(d), d.name, d.grid ? L('Six tiles: clock, weather, messages', 'Šešios plytelės: laikrodis, orai, žinutės') : ledText(d.leds), null))), h('div', { class: 'group' }, item('Language', T('lang'), null, langChips(helloSheet)), item('Info', L('Real lights', 'Tikros šviesos'), L('The app for your phone or computer controls them', 'Jas valdo programa telefone arba kompiuteryje'), undefined, () => call('link', WEB.site))),
+    h('div', { class: 'group' }, V.devices.map((d) => item(devIcon(d), d.name, d.grid ? L('Six tiles: clock, weather, messages', 'Šešios plytelės: laikrodis, orai, žinutės') : ledText(d.leds), null))), h('div', { class: 'group' }, item('Language', T('lang'), null, langChips(helloSheet)), item('Computer', L('Real lights', 'Tikros šviesos'), L('Do you have Lumiqo on a computer? Control your own lights from here.', 'Turi Lumiqo kompiuteryje? Valdyk savo šviesas iš čia.'), undefined, async () => { await put({ welcomed: true }); if (!sel && V.devices[0]) pick(firstDev().id); page(); pairSheet(); })),
     btn(T('begin'), async () => { await put({ welcomed: true }); closeSheet(); if (!sel && V.devices[0]) pick(firstDev().id); page(); }, 'main wide')], null); $('.box .top .round').hidden = true;
 };
+// ------------------------------------------------------------------ susiejimas su kompiuteriu
+const farState = () => V.data.far || {}, FAR_WHY = { link: ['Connecting to the computer…', 'Jungiamasi prie kompiuterio…'], off: ['The computer is not reachable. It has to be on, with Lumiqo running.', 'Kompiuteris nepasiekiamas. Jis turi būti įjungtas, o Lumiqo veikti.'], net: ['There is no internet connection.', 'Nėra interneto ryšio.'], end: ['This link was switched off on the computer, or a new code was made. Link again.', 'Kompiuteryje šis ryšys išjungtas arba sukurtas naujas kodas. Susiek iš naujo.'] };
+const farLine = () => (!WEB.far ? L('Control your own lights from here', 'Valdyk savo šviesas iš čia') : farState().up ? L('Real lights are being controlled', 'Valdomos tikros šviesos') : L(...(FAR_WHY[farState().why] || FAR_WHY.link)));
+const webFar = () => item('Computer', WEB.far ? L('Linked to the computer', 'Susieta su kompiuteriu') : L('Real lights', 'Tikros šviesos'), farLine(), undefined, pairSheet);
+/** Puslapis, kol kompiuteris dar neatsiliepė. */
+const farNone = () => { const w = farState().why || 'link'; return h('div', { class: 'none' }, badge('Computer', 'big2'), h('h1', {}, w === 'link' ? L('One moment…', 'Palauk…') : w === 'end' ? L('The link has ended', 'Ryšys baigėsi') : w === 'net' ? L('No internet', 'Nėra interneto') : L('The computer is silent', 'Kompiuteris neatsiliepia')), h('p', {}, L(...FAR_WHY[w])), w !== 'link' && w !== 'end' && btn(L('Try again', 'Bandyti vėl'), scan, 'main'), (w === 'end' || w === 'off') && btn(L('Enter a new code', 'Įvesti naują kodą'), pairSheet, w === 'end' ? 'main' : 'low'), w !== 'link' && btn(L('Use virtual lights', 'Naudoti virtualias šviesas'), () => call('unpair'), 'low')); };
+const scanApp = scan; scan = () => (WEB.far && farState().why === 'end' ? pairSheet() : scanApp());
+const farTop = () => (farState().up ? T('scan') : farState().why === 'link' ? L('Connecting…', 'Jungiamasi…') : L('Not reachable', 'Nepasiekiamas'));
+function codeForm() {
+  const i = h('input', { type: 'text', class: 'num code', maxLength: 24, placeholder: 'ABCD-EFGH-JKLM-NPQR', autocapitalize: 'characters', autocomplete: 'off', spellcheck: false, 'aria-label': L('Code', 'Kodas') }), go = btn(L('Link', 'Susieti'), null, 'main wide'); go.type = 'submit';
+  i.oninput = () => { const at = i.selectionStart === i.value.length, m = /[#&]k=([^&]+)/.exec(i.value), v = (m ? m[1] : i.value).toUpperCase().replace(/[^0-9A-Z]/g, '').slice(0, 16); if (at || m) i.value = v.replace(/(.{4})(?=.)/g, '$1-'); };
+  return h('form', { style: 'display:grid;gap:12px', onsubmit: async (e) => { e.preventDefault(); if (await call('pair', i.value)) { go.disabled = true; toast(L('Connecting…', 'Jungiamasi…')); } else toast(L('The code has 16 letters and numbers. Check it.', 'Kodą sudaro 16 raidžių ir skaičių. Patikrink jį.')); } }, i, go);
+}
+function pairSheet() {
+  if (!WEB.far) { sheet(L('Real lights', 'Tikros šviesos'), [h('p', { class: 'dim' }, L('This page can control your own lights through a computer on which Lumiqo is running.', 'Šis puslapis gali valdyti tavo tikras šviesas per kompiuterį, kuriame veikia Lumiqo.')), h('ol', { class: 'steps' }, [['On the computer, open Lumiqo 1.6 or newer.', 'Kompiuteryje atidaryk Lumiqo 1.6 arba naujesnę.'], ['Go to Settings, “Control from a phone”, and turn it on.', 'Nustatymuose spausk „Valdyti iš telefono“ ir įjunk.'], ['Scan the QR code with your phone camera, or type the code here.', 'Nuskaityk QR kodą telefono kamera arba įrašyk kodą čia.']].map((x) => h('li', {}, L(...x)))), codeForm(), h('div', { class: 'group' }, item('Lightbulb', L('Download Lumiqo', 'Atsisiųsti Lumiqo'), L('For Windows, free', '„Windows“ kompiuteriui, nemokamai'), undefined, () => call('link', WEB.site)))]); return; }
+  sheet(L('Linked to the computer', 'Susieta su kompiuteriu'), [h('p', { class: 'a farnow' }, h('span', { class: 'led' + (farState().up ? '' : ' no') }), farLine()), !farState().up ? codeForm() : h('p', { class: 'dim' }, L('Everything you change here happens on the real lights at once. Commands travel encrypted and are not stored on the server.', 'Viskas, ką čia pakeiti, iškart įvyksta ant tikrų šviesų. Komandos keliauja užšifruotos ir serveryje nesaugomos.')), btn(L('Unlink and use virtual lights', 'Atsieti ir naudoti virtualias šviesas'), () => call('unpair'), 'wide')]);
+}
+addEventListener('lq-far', async (e) => {
+  const f = V.data.far = { ...farState(), ...(await call('start')).data.far }, w = FAR_WHY[f.why] || FAR_WHY.off; Object.assign(TX, f.up ? { offline: TX_OFF[0], offlineLong: TX_OFF[1] } : { offline: ['Computer not reachable', 'Kompiuteris nepasiekiamas'], offlineLong: w });
+  if (e.detail.first) { const s = !$('#sheet').hidden; boot(await call('start')); if (!s) toast(L('Real lights are linked', 'Tikros šviesos susietos')); } else if (!V.devices.length || (tab === 3 && !over)) page(); else refresh(true); if (f.up && trial) sendTry(); if ($('#setbox')) setUp(); topUp(true); if ($('.farnow')) pairSheet();
+});
+const TX_OFF = [TX.offline, TX.offlineLong];
 const kavaApp = kavaFirst; kavaFirst = () => { call('kava').then((k) => { if (k && k.pay) kavaApp(); }).catch(() => {}); };
 addEventListener('lq-note', (e) => toast(e.detail)); addEventListener('pointercancel', () => { dragging = false; }, true);
 
@@ -2209,7 +2379,7 @@ if (!WEB.apple) {
 const TABS = [['Tune', 'tabControl'], ['AutoAwesome', 'tabGallery'], ['Repeat', 'routines'], ['Lightbulb', 'devices']];
 function pick(id) { if (trial) endTry(); endTest(); sel = id; frame = null; call('watch', id); topUp(true); }
 function topUp(force) {
-  const d = cur(); slot('top', [d && [d.id, d.name, d.online, d.held > 0], tab, LT], () => h('div', {}, round('Settings', T('settings'), () => { over = null; setAt = null; setQ = ''; openOver('settings'); }), h('button', { id: 'pick', onclick: pickSheet, type: 'button' }, h('span', { class: 'led' + (!d || d.online === false ? ' no' : d.held ? ' warn' : '') }), h('span', { class: 'grow' }, h('b', { class: 'cut' }, d ? d.name : T('none')), h('small', { class: 'cut' }, d ? devSub(d) : T('scan'))), ic('UnfoldMore')), d ? round('AutoFixHigh', T('create'), toolSheet) : round('Add', T('scan'), scan)), force);
+  const d = cur(); slot('top', [d && [d.id, d.name, d.online, d.held > 0], tab, LT], () => h('div', {}, round('Settings', T('settings'), () => { over = null; setAt = null; setQ = ''; openOver('settings'); }), h('button', { id: 'pick', onclick: pickSheet, type: 'button' }, h('span', { class: 'led' + (!d || d.online === false ? ' no' : d.held ? ' warn' : '') }), h('span', { class: 'grow' }, h('b', { class: 'cut' }, d ? d.name : WEB.far && !farState().up ? L('Computer', 'Kompiuteris') : T('none')), h('small', { class: 'cut' }, d ? devSub(d) : WEB.far ? farTop() : T('scan'))), ic('UnfoldMore')), d ? round('AutoFixHigh', T('create'), toolSheet) : round('Add', T('scan'), scan)), force);
 }
 function navUp() {
   $('#nav').replaceChildren(...TABS.map(([icon, k], i) => h('button', { class: i === tab ? 'on' : '', 'aria-current': i === tab ? 'page' : null, type: 'button', onclick: (e) => { const r = e.currentTarget.getBoundingClientRect(); GIJA.pluck((r.left + r.width / 2) / innerWidth); if (trial) endTry(); endTest(); if (over && over.end) over.end(); over = null; tab = i; page(); } }, ic(icon), T(k))));
@@ -2217,7 +2387,7 @@ function navUp() {
 /** Perpiešia visą puslapį; smulkūs pasikeitimai eina per refresh(). */
 function page() {
   const m = $('#main'), d = cur(); topUp(); navUp(); if (!over || over.name !== 'layout') endTest(); $big = null;
-  if (!d && tab < 2 && !over) { m.replaceChildren(h('div', { class: 'none' }, badge('Lightbulb', 'big2'), h('h1', {}, T('none')), h('p', {}, T('noneHint')), btn(T('scan'), scan, 'main', 'Search'))); return; }
+  if (WEB.far && !d && !over && !farState().up) { m.replaceChildren(farNone()); return; } if (!d && tab < 2 && !over) { m.replaceChildren(h('div', { class: 'none' }, badge('Lightbulb', 'big2'), h('h1', {}, T('none')), h('p', {}, T('noneHint')), btn(T('scan'), scan, 'main', 'Search'))); return; }
   const o = over && { settings: oSettings, screens: () => d && oScreens(d), games: oGames, layout: () => d && pLayout(d), edit: oEdit, draw: () => d && DR.view(d) }[over.name](); if (over && !o) over = null;
   m.replaceChildren(o || [pControl, pGallery, pRoutines, pDevices][tab](d)); refresh(true); if (over && over.name === 'edit') { edAll(); tryLabel(); } if (over && over.name === 'settings') setUp();
 }
@@ -2236,7 +2406,7 @@ function got(v) {
 }
 function data(x) { V.data = x; scrUp(); timersUp(); heroUp(); webData(); }
 function boot(v) { V.settings = v.settings; V.data = v.data; LT = v.data.lt; document.documentElement.lang = LT ? 'lt' : 'en'; V.devices = v.devices; V.screens = v.screens; V.sync = v.sync; V.routines = v.routines || V.routines; if (!cur()) { const q = firstDev(); sel = q ? q.id : null; } if (sel) call('watch', sel); topUp(true); page(); }
-window.lq.on('state', got); window.lq.on('data', data); window.lq.on('frame', (id, col) => { frame = { id, col }; });
+window.lq.on('state', got); window.lq.on('data', data); window.lq.on('set', (s) => { V.settings = s; if ($('#setbox') && !dragging) setUp(); refresh(); }); window.lq.on('frame', (id, col) => { frame = { id, col }; });
 requestAnimationFrame(loop); call('start').then((v) => { boot(v); if (V.settings.home && !over) { tab = V.settings.home; page(); } if (!V.settings.welcomed) helloSheet(); else kavaFirst(); });
 
 </script>
