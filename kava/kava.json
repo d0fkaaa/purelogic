@@ -1,5 +1,8 @@
 {
-  "url": "",
-  "price": 0,
-  "currency": "€"
+  "url": "https://ko-fi.com/purelogic",
+  "price": 2,
+  "currency": "€",
+  "code": "EUR",
+  "packs": [1, 3, 5, 10],
+  "pay": "https://ko-fi.com/purelogic"
 }

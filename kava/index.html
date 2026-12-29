@@ -5,8 +5,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pure Logic</title>
 <meta name="robots" content="noindex">
-<meta http-equiv="refresh" content="0; url=/#coffee">
+<meta name="referrer" content="origin">
+<meta name="theme-color" content="#070707">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
 <style>body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #070707; font: 500 20px system-ui, sans-serif; } a { color: #f2f2f2; }</style>
+<script>
+// Programėlės ir svetainė atidaro kava/?n=3&app=soundz, o čia sudaroma mokėjimo nuoroda (kava.json, laukas „pay“). Pirkėjo duomenų neperduodame.
+// Ko-fi: https://ko-fi.com/vardas – prie adreso pridedama suma, bet tik sveikas skaičius (su „6.00“ Ko-fi rodo 404).
+// Senesnės programų versijos Ko-fi puslapį atidaro pačios pagal lauką „url“, ten {sum} nerašyti: jos sumą rašo su dviem skaitmenimis po taško.
+// RevenueCat: https://pay.rev.cat/raktas – vietoj paskyros sugalvojamas atsitiktinis numeris, paketų vardai cups_1, cups_3, cups_5, cups_10.
+(async () => {
+  const q = new URLSearchParams(location.search), n = Number(q.get('n')), app = ['soundz', 'lumiqo'].includes(q.get('app')) ? q.get('app') : 'site';
+  const home = () => location.replace('../#coffee');
+  try {
+    const k = await (await fetch('kava.json', { cache: 'no-cache' })).json(), local = ['localhost', '127.0.0.1'].includes(location.hostname);
+    const u = new URL(String(k.pay || '')), kofi = u.host === 'ko-fi.com' && /^\/\w+\/?$/.test(u.pathname);
+    const good = u.protocol === 'https:' && (kofi || (u.host === 'pay.rev.cat' && (local || !u.pathname.includes('sandbox'))));      // bandomoji nuoroda viešai neveikia
+    if (!good || !(k.price > 0) || !Array.isArray(k.packs) || !k.packs.includes(n)) return home();
+    if (kofi) { const sum = k.price * n; return location.replace(u.origin + u.pathname.replace(/\/$/, '') + (Number.isInteger(sum) ? '/' + sum : '')); }
+    const id = 'cup-' + [...crypto.getRandomValues(new Uint8Array(12))].map((b) => b.toString(16).padStart(2, '0')).join('');
+    const p = new URLSearchParams({ package_id: 'cups_' + n, currency: String(k.code || 'EUR'), hide_back_button: 'true', skip_purchase_success: 'true', 'metadata[app]': app });
+    location.replace(u.origin + u.pathname.replace(/\/+$/, '') + '/' + id + '?' + p);
+  } catch (e) { home(); }
+})();
+</script>
 </head>
-<body><a href="/#coffee">Buy a coffee</a></body>
+<body><a href="../#coffee">Buy a coffee</a></body>
 </html>

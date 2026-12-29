@@ -379,7 +379,7 @@
     if (Stage.busy) Stage.release();
     Lights.fall(); find('gravity');
     const floor = innerHeight;
-    const things = $$('.brand, nav a, #open, .lang, .lead h1, .lead p, .go, .fx button, .hero .switch, .hint, .head, .name span, .big, .text .files > *, .get > *, .text .note, .tilt, .shot figcaption, .phones img, .steps li.on > *, .sheet h3, .list h4, .list p, .count li, .install h2, .fold, .row i, .small p')
+    const things = $$('.brand, nav a, #open, .lang, .lead h1, .lead p, .go, .lead .take, .fx button, .hero .switch, .hint, .head, .name span, .big, .text .files > *, .get > *, .else h3, .devs button, .text .note, .tilt, .shot figcaption, .phones img, .steps li.on > *, .sheet h3, .list h4, .list p, .count li, .install h2, .fold, .row i, .small p')
       .map((el) => ({ el, r: el.getBoundingClientRect() })).filter(({ r }) => r.width && r.bottom > 0 && r.top < floor)
       .map(({ el, r }) => ({ el, r, x: 0, y: 0, a: 0, vx: (Math.random() - 0.5) * 260, vy: -Math.random() * 260, va: (Math.random() - 0.5) * 110, wait: Math.random() * 0.5 }));
     things.forEach((o) => { o.el.style.transition = 'none'; o.el.classList.add('falling'); });

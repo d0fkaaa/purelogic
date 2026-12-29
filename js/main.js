@@ -36,38 +36,53 @@ const Site = (() => {
     root.lang = code; root.dir = code === 'ar' ? 'rtl' : 'ltr';
     $$('[data-t]').forEach((el) => { el.textContent = texts[el.dataset.t].replace('{studio}', SITE.studio); });
     $$('[data-label]').forEach((el) => el.setAttribute('aria-label', texts[el.dataset.label]));
-    $$('[data-app]').forEach(drawFiles);
+    $$('[data-app]').forEach(drawFiles); drawAll();
     Lights.side(root.dir === 'rtl' ? -1 : 1);
     root.classList.remove('wait');
     if (Lights.shape === 'word') Lights.redraw();           // teksto aukštis pasikeitė
     listeners.forEach((fn) => fn());
   }
 
-  // Atsisiuntimo mygtukai programėlių skyriuose, meniu ir skyriuje „Atsisiųsti“
+  // Kiekvienai programėlei – vienas mygtukas su failu tam įrenginiui, kuriuo žiūrima (skyriuje „Atsisiųsti“ galima pasirinkti kitą).
+  // Visi kiti failai guli sąraše skyriaus apačioje.
   const tag = (name, text, ...inside) => { const el = document.createElement(name); if (text) el.textContent = text; el.append(...inside); return el; };
+  const address = (d) => (d.from || SITE.from) + encodeURIComponent(d.file), weight = (d) => `${d.mb}\u00a0MB`;
+  const arrow = (d) => { const i = tag('i'); i.className = d; i.setAttribute('aria-hidden', 'true'); return i; };
+  const next = (app, d) => () => { const menu = $('#menu'); if (menu.open) menu.close(); Guide.open(app.name, d.system, d.note === 'portable'); };
   function drawFiles(box) {
     const app = SITE.downloads[box.dataset.app], big = box.classList.contains('get'), short = box.classList.contains('short');
-    // skyriuje „Atsisiųsti“ – pasirinkto įrenginio failai, kitur – to, iš kurio žiūrima
-    const system = big ? Device.pick : Device.name || 'Windows';
-    const items = app.files.filter((d) => d.system === system && !(short && d.note === 'portable')).map((d) => {
-      const note = d.note === 'setup' ? texts.setup : d.note === 'portable' ? texts.portable : d.note, size = `${d.mb}\u00a0MB`;
-      const name = tag('b', short ? app.name : d.system), info = tag('small', SITE.downloadsReady ? `${short ? (d.system === 'Mac' ? `Mac ${d.note.replace('Apple ', '')}` : d.system) : note}, ${size}` : texts.soon);
-      if (!SITE.downloadsReady) return tag('p', '', name, info);
-      const a = tag('a', '', name, info);
-      a.href = (d.from || SITE.from) + encodeURIComponent(d.file); a.download = d.file;
-      a.setAttribute('aria-label', `${texts.download}: ${app.name}, ${d.system}, ${note}, ${size}`);
-      a.addEventListener('click', () => { const menu = $('#menu'); if (menu.open) menu.close(); Guide.open(app.name, d.system, d.note === 'portable'); });
-      return a;
-    });
-    // versija naršyklei: „iPhone“ ji dedama į pradžios ekraną, kitur tiesiog atsidaro
-    const phone = system === 'iPhone', web = tag('a', '', tag('b', short || (phone && !big) ? app.name : phone ? 'iPhone' : 'Online'), tag('small', phone ? texts.webI : texts.web));
-    web.href = app.web; web.classList.add('web');
-    if (phone) web.addEventListener('click', (e) => { e.preventDefault(); const menu = $('#menu'); if (menu.open) menu.close(); Guide.open(app.name, 'iPhone', false); });
-    if (big || phone || !items.length) items.push(web);
-    if (!big && !short) { const more = tag('a', '', tag('b', texts.other)); more.href = '#download'; more.classList.add('more'); items.push(more); }
-    box.replaceChildren(...(big ? [tag('h3', app.name, tag('small', `${texts.version} ${app.version}`))] : []), ...items);
+    const system = big ? Device.pick : Device.name || 'Windows', files = SITE.downloadsReady ? app.files.filter((d) => d.system === system && d.note !== 'portable') : [];
+    const quiet = (text, href, fn) => { const a = tag('a', text); a.href = href; if (fn) a.addEventListener('click', fn); return a; };
+    const main = tag('a'), others = [];
+    let label, about = system;
+    if (files.length) {
+      const d = files[0];
+      label = texts.download; about = `${d.system}${d.system === 'Mac' ? ' (M1+)' : ''}, ${weight(d)}`;
+      main.href = address(d); main.download = d.file; main.addEventListener('click', next(app, d));
+      others.push(...files.slice(1).map((e) => { const a = quiet(`${e.system} (Intel), ${weight(e)}`, address(e), next(app, e)); a.download = e.file; return a; }));
+      others.push(quiet(texts.web, app.web));
+    } else {
+      main.href = app.web;                                  // failo šiam įrenginiui nėra – veikia versija naršyklei
+      label = system === 'iPhone' ? texts.webI : texts.web;
+      if (system === 'iPhone') { about = 'iPhone, iPad'; main.addEventListener('click', (e) => { e.preventDefault(); next(app, { system })(); }); others.push(quiet(texts.web, app.web)); }
+    }
+    main.className = 'take'; main.setAttribute('aria-label', `${label}: ${app.name}, ${about}`);
+    main.addEventListener('click', () => { const r = main.getBoundingClientRect(); Lights.wave(r.left + r.width / 2, r.top + r.height / 2, 1.2); });
+    const sign = arrow(files.length ? 'down' : system === 'iPhone' ? 'plus' : 'out'), line = tag('p', '', ...others); line.className = 'also';
+    if (short) { main.append(tag('b', app.name), sign); box.replaceChildren(main); return; }
+    main.append(tag('b', label), sign);
+    if (big) { box.replaceChildren(tag('div', '', tag('h3', app.name), tag('small', about)), main, line); return; }
+    line.prepend(tag('span', about)); if (others.length) line.append(quiet(texts.other, '#download'));
+    box.replaceChildren(main, line);
   }
-  $('#codes').replaceChildren(...Object.values(SITE.downloads).flatMap((app) => app.files.flatMap((d) => [tag('dt', d.file), tag('dd', d.sha)])));
+  // visi failai vienoje vietoje, su kodais patikrai
+  function drawAll() {
+    $('#codes').replaceChildren(...Object.values(SITE.downloads).map((app) => tag('div', '', tag('h4', `${app.name} ${app.version}`), ...app.files.map((d) => {
+      const note = d.note === 'setup' ? texts.setup : d.note === 'portable' ? texts.portable : d.note, a = tag('a', d.system);
+      a.href = address(d); a.download = d.file; a.addEventListener('click', next(app, d));
+      return tag('p', '', a, tag('small', `${note}, ${weight(d)}`), tag('code', d.sha));
+    }))));
+  }
 
   document.title = SITE.studio;
   $$('[data-studio]').forEach((el) => { el.textContent = SITE.studio; });
@@ -75,10 +90,12 @@ const Site = (() => {
   select.addEventListener('change', () => { setLanguage(select.value); store.set('lang', select.value); });
 
   // įrenginio pasirinkimas skyriuje „Atsisiųsti“
+  $('#phoneqr svg').innerHTML = `<path d="${SITE.qr}"/>`;
   $('#devs').replaceChildren(...Device.SYSTEMS.map((s) => { const b = tag('button', s === 'iPhone' ? 'iPhone, iPad' : s); b.type = 'button'; b.dataset.dev = s; b.addEventListener('click', () => Device.set(s)); return b; }));
   Device.onPick((s) => {
     $$('#devs button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.dev === s)));
-    $('#yours').hidden = s !== Device.name;
+    // telefonui skirtą failą iš kompiuterio patogiau atsidaryti pačiame telefone
+    $('#phoneqr').hidden = !['iPhone', 'Android'].includes(s) || ['iPhone', 'Android'].includes(Device.name);
     if (!root.classList.contains('wait')) $$('.get[data-app]').forEach(drawFiles);
   });
 
@@ -127,7 +144,7 @@ const over = new IntersectionObserver((entries) => {
 $$('.get, .folds').forEach((el) => over.observe(el));
 
 const rise = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); rise.unobserve(e.target); } }), { threshold: 0.12 });
-$$('.lead, .mood, .head, .big, .devs, .text .files, .text .note, .shot figcaption, .sheet > h3, .sheet .list li, .sheet .count li, .get, .install h2, .guide, .folds').forEach((el) => { el.classList.add('rise'); rise.observe(el); });
+$$('.lead, .mood, .head, .big, .else, .text .files, .text .note, .shot figcaption, .sheet > h3, .sheet .list li, .sheet .count li, .get, .install h2, .guide, .folds').forEach((el) => { el.classList.add('rise'); rise.observe(el); });
 
 // ---------- spalvos: iš pradžių juodai balta, spalvas įjungia lankytojas ----------
 const Colour = (() => {
@@ -192,23 +209,25 @@ const Day = (() => {
   Site.onLanguage(draw);
 }
 
-// ---------- kava: puslapio adresas ir kaina laikomi kava/kava.json, juo naudojasi ir programėlės ----------
+// ---------- kava: kaina ir mokėjimo nuoroda laikomos kava/kava.json, juo naudojasi ir programėlės; moka per kava/index.html ----------
 {
-  const go = $('#kava'), out = $('#cups'), HOSTS = ['buymeacoffee.com', 'www.buymeacoffee.com', 'ko-fi.com'];
-  let n = 1, info = { url: '', price: 0, currency: '€' };
-  const good = () => { try { const u = new URL(info.url.replace('{n}', 1).replace('{sum}', 1)); return u.protocol === 'https:' && HOSTS.includes(u.hostname); } catch (e) { return false; } };
+  const go = $('#kava'), out = $('#cups');
+  let at = 0, info = { pay: '', price: 0, currency: '€', packs: [1, 3, 5, 10] };
   const draw = () => {
-    out.textContent = n; $('[data-cup="-1"]').disabled = n < 2;
-    const sum = info.price > 0 ? new Intl.NumberFormat(root.lang, { maximumFractionDigits: 2 }).format(info.price * n) : '';
-    if (good()) { go.href = info.url.replace('{n}', n).replace('{sum}', info.price > 0 ? (info.price * n).toFixed(2) : n); go.target = '_blank'; go.rel = 'noopener'; go.textContent = Site.t('cB') + (sum ? `, ${sum}\u00a0${info.currency}` : ''); }
+    const n = info.packs[at], ready = info.pay && info.price > 0;
+    out.textContent = n; $('[data-cup="-1"]').disabled = at < 1; $('[data-cup="1"]').disabled = at >= info.packs.length - 1;
+    if (ready) { go.href = `kava/?n=${n}`; go.target = '_blank'; go.rel = 'noopener'; go.textContent = `${Site.t('cB')}, ${new Intl.NumberFormat(root.lang, { maximumFractionDigits: 2 }).format(info.price * n)}\u00a0${info.currency}`; }
     else { go.removeAttribute('href'); go.textContent = Site.t('soon'); }
   };
   $$('[data-cup]').forEach((b) => b.addEventListener('click', () => {
-    n = Math.min(50, Math.max(1, n + Number(b.dataset.cup))); draw();
+    at = Math.min(info.packs.length - 1, Math.max(0, at + Number(b.dataset.cup))); draw();
     const r = b.getBoundingClientRect(); Lights.wave(r.left + r.width / 2, r.top + r.height / 2, 0.5);
   }));
   Site.onLanguage(draw);
-  fetch('kava/kava.json').then((r) => r.json()).then((o) => { info = { url: String(o.url || ''), price: Number(o.price) || 0, currency: String(o.currency || '€') }; draw(); }).catch(() => {});
+  fetch('kava/kava.json').then((r) => r.json()).then((o) => {
+    const packs = (Array.isArray(o.packs) ? o.packs : []).filter((n) => Number.isInteger(n) && n > 0 && n <= 50);
+    info = { pay: String(o.pay || ''), price: Number(o.price) || 0, currency: String(o.currency || '€'), packs: packs.length ? packs : info.packs }; at = 0; draw();
+  }).catch(() => {});
 }
 
 // ---------- meniu ----------

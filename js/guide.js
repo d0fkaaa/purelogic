@@ -65,7 +65,7 @@ const Guide = (() => {
     $$('#guide [data-sys]').forEach((el) => { el.hidden = el.dataset.sys !== sys; });
     $$('#guide [data-only]').forEach((el) => { el.hidden = (el.dataset.only === 'portable') !== portable; });
     const link = SITE.downloads[app.toLowerCase()].web, a = $('#openweb');
-    a.textContent = app; a.href = link;
+    a.textContent = dialog.open ? Site.t('web') : app; a.href = link;
     const qr = $('#qr'); qr.hidden = Device.name === 'iPhone' || Device.name === 'Android' || !dialog.open && sys !== 'iPhone';
     qr.firstElementChild.innerHTML = `<path d="${SITE.downloads[app.toLowerCase()].qr}"/>`;
     show(0);
