@@ -163,6 +163,7 @@ LANGUAGE('de', {
   q9: "Wie schalte ich Android Auto ein?",
   r9: "SoundZ braucht einmal deine Erlaubnis, weil es nicht aus Google Play kommt. Öffne auf dem Handy die Einstellungen von Android Auto, tippe zehnmal auf die Version, öffne dann im Menü ⋮ die Entwicklereinstellungen und schalte „Unbekannte Quellen“ ein. Dieselben Schritte stehen in den SoundZ-Einstellungen unter „Automobilis“.",
   legal: "SoundZ und Lumiqo sind unabhängige Apps. Sie stammen nicht von Spotify, YouTube, SoundCloud, Deezer, Twinkly oder den anderen auf dieser Seite genannten Marken und stehen nicht mit ihnen in Verbindung.",
+  mail: "Etwas funktioniert nicht? Schreib an",
   about: "Über uns",
   secrets: "Geheimnisse",
   daylight: "Heller Hintergrund",

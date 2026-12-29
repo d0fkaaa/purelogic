@@ -163,6 +163,7 @@ LANGUAGE('fi', {
   q9: "Miten otan Android Auton käyttöön?",
   r9: "SoundZ tarvitsee luvan kerran, koska se ei ole Google Playsta. Avaa puhelimessa Android Auton asetukset, napauta versiota kymmenen kertaa, avaa sitten valikosta ⋮ kehittäjän asetukset ja ota käyttöön ”Tuntemattomat lähteet”. Samat ohjeet ovat SoundZin asetuksissa kohdassa ”Automobilis”.",
   legal: "SoundZ ja Lumiqo ovat itsenäisiä sovelluksia. Spotify, YouTube, SoundCloud, Deezer, Twinkly tai muut tällä sivulla mainitut merkit eivät ole tehneet niitä eivätkä liity niihin.",
+  mail: "Eikö jokin toimi? Kirjoita osoitteeseen",
   about: "Tietoa meistä",
   secrets: "Salaisuudet",
   daylight: "Vaalea tausta",

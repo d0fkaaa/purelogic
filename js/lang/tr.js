@@ -163,6 +163,7 @@ LANGUAGE('tr', {
   q9: "Android Auto’yu nasıl açarım?",
   r9: "SoundZ, Google Play’den gelmediği için bir kez iznini ister. Telefonda Android Auto ayarlarını aç, sürüme on kez dokun, sonra ⋮ menüsünden geliştirici ayarlarını aç ve “Bilinmeyen kaynaklar”ı etkinleştir. Aynı adımlar SoundZ ayarlarında “Automobilis” bölümünde de var.",
   legal: "SoundZ ve Lumiqo bağımsız uygulamalardır. Spotify, YouTube, SoundCloud, Deezer, Twinkly veya bu sayfada adı geçen diğer markalar tarafından yapılmamıştır ve onlarla bağlantılı değildir.",
+  mail: "Bir şey çalışmıyor mu? Şuraya yaz:",
   about: "Hakkımızda",
   secrets: "Sırlar",
   daylight: "Açık arka plan",

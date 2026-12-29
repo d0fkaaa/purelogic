@@ -163,6 +163,7 @@ LANGUAGE('lv', {
   q9: "Kā ieslēgt Android Auto?",
   r9: "SoundZ vienu reizi vajag tavu atļauju, jo tā nav no Google Play. Tālrunī atver Android Auto iestatījumus, desmit reizes nospied versiju, tad izvēlnē ⋮ atver izstrādātāja iestatījumus un ieslēdz „Nezināmi avoti”. Tie paši soļi ir SoundZ iestatījumos, sadaļā „Automobilis”.",
   legal: "SoundZ un Lumiqo ir neatkarīgas lietotnes. Tās nav veidojuši Spotify, YouTube, SoundCloud, Deezer, Twinkly vai citi šajā lapā minētie zīmoli, un tās nav ar tiem saistītas.",
+  mail: "Kaut kas nedarbojas? Raksti uz",
   about: "Par mums",
   secrets: "Noslēpumi",
   daylight: "Gaišs fons",

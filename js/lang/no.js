@@ -163,6 +163,7 @@ LANGUAGE('no', {
   q9: "Hvordan slår jeg på Android Auto?",
   r9: "SoundZ trenger tillatelsen din én gang, fordi den ikke er fra Google Play. Åpne innstillingene for Android Auto på telefonen, trykk ti ganger på versjonen, åpne så utviklerinnstillingene i ⋮-menyen og slå på «Ukjente kilder». De samme trinnene ligger i SoundZ-innstillingene under «Automobilis».",
   legal: "SoundZ og Lumiqo er uavhengige apper. De er ikke laget av eller knyttet til Spotify, YouTube, SoundCloud, Deezer, Twinkly eller de andre merkene som er nevnt på denne siden.",
+  mail: "Er det noe som ikke virker? Skriv til",
   about: "Om oss",
   secrets: "Hemmeligheter",
   daylight: "Lys bakgrunn",

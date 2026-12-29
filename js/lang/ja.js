@@ -163,6 +163,7 @@ LANGUAGE('ja', {
   q9: "Android Autoはどう有効にしますか？",
   r9: "SoundZはGoogle Playのアプリではないため、一度だけ許可が必要です。スマホでAndroid Autoの設定を開き、バージョンを10回押します。次に⋮メニューからデベロッパー向け設定を開き、「提供元不明のアプリ」をオンにします。同じ手順はSoundZの設定の「Automobilis」にもあります。",
   legal: "SoundZとLumiqoは独立したアプリです。Spotify、YouTube、SoundCloud、Deezer、Twinkly、このページに名前のあるほかのブランドが作ったものではなく、これらの会社とは関係ありません。",
+  mail: "うまく動かないときはこちらへ:",
   about: "私たちについて",
   secrets: "ひみつ",
   daylight: "明るい背景",

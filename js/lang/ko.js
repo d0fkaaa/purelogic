@@ -163,6 +163,7 @@ LANGUAGE('ko', {
   q9: "Android Auto는 어떻게 켜나요?",
   r9: "SoundZ는 Google Play 앱이 아니어서 한 번만 허용해 주면 됩니다. 휴대폰에서 Android Auto 설정을 열고 버전을 열 번 누른 다음, ⋮ 메뉴에서 개발자 설정을 열어 ‘알 수 없는 소스’를 켜세요. 같은 방법이 SoundZ 설정의 ‘Automobilis’에도 있습니다.",
   legal: "SoundZ와 Lumiqo는 독립적인 앱입니다. Spotify, YouTube, SoundCloud, Deezer, Twinkly, 그리고 이 페이지에 나오는 다른 브랜드가 만들지 않았으며 이들과 관련이 없습니다.",
+  mail: "문제가 있나요? 여기로 메일을 보내 주세요:",
   about: "소개",
   secrets: "비밀",
   daylight: "밝은 배경",

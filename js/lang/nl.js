@@ -163,6 +163,7 @@ LANGUAGE('nl', {
   q9: "Hoe zet ik Android Auto aan?",
   r9: "SoundZ heeft één keer je toestemming nodig, omdat het niet uit Google Play komt. Open op je telefoon de instellingen van Android Auto, tik tien keer op de versie, open daarna in het menu ⋮ de ontwikkelaarsinstellingen en zet ‘Onbekende bronnen’ aan. Dezelfde stappen staan in de instellingen van SoundZ onder ‘Automobilis’.",
   legal: "SoundZ en Lumiqo zijn onafhankelijke apps. Ze zijn niet gemaakt door en niet verbonden met Spotify, YouTube, SoundCloud, Deezer, Twinkly of de andere merken op deze pagina.",
+  mail: "Werkt er iets niet? Mail naar",
   about: "Over ons",
   secrets: "Geheimen",
   daylight: "Lichte achtergrond",

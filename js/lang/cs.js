@@ -163,6 +163,7 @@ LANGUAGE('cs', {
   q9: "Jak zapnu Android Auto?",
   r9: "SoundZ potřebuje jednou tvoje povolení, protože není z Google Play. Otevři v telefonu nastavení Android Auto, desetkrát klepni na verzi, pak v nabídce ⋮ otevři nastavení pro vývojáře a zapni „Neznámé zdroje“. Stejný postup je v nastavení SoundZ v části „Automobilis“.",
   legal: "SoundZ a Lumiqo jsou nezávislé aplikace. Nevytvořily je společnosti Spotify, YouTube, SoundCloud, Deezer, Twinkly ani další značky uvedené na této stránce a nejsou s nimi spojené.",
+  mail: "Něco nefunguje? Napiš na",
   about: "O nás",
   secrets: "Tajemství",
   daylight: "Světlé pozadí",

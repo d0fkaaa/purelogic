@@ -163,6 +163,7 @@ LANGUAGE('et', {
   q9: "Kuidas Android Auto sisse lülitada?",
   r9: "SoundZ vajab üks kord su luba, sest see ei ole Google Playst. Ava telefonis Android Auto seaded, vajuta kümme korda versioonile, ava siis menüüst ⋮ arendaja seaded ja lülita sisse „Tundmatud allikad“. Samad sammud on SoundZi seadetes jaotises „Automobilis“.",
   legal: "SoundZ ja Lumiqo on sõltumatud rakendused. Neid ei ole teinud Spotify, YouTube, SoundCloud, Deezer, Twinkly ega teised sellel lehel nimetatud kaubamärgid ning need pole nendega seotud.",
+  mail: "Miski ei tööta? Kirjuta",
   about: "Meist",
   secrets: "Saladused",
   daylight: "Hele taust",

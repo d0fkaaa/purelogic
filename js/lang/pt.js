@@ -163,6 +163,7 @@ LANGUAGE('pt', {
   q9: "Como ligo o Android Auto?",
   r9: "A SoundZ precisa da tua autorização uma vez, porque não vem do Google Play. Abre as definições do Android Auto no telemóvel, toca dez vezes na versão, abre depois as definições de programador no menu ⋮ e ativa “Fontes desconhecidas”. Os mesmos passos estão nas definições da SoundZ, em “Automobilis”.",
   legal: "SoundZ e Lumiqo são apps independentes. Não foram criadas por Spotify, YouTube, SoundCloud, Deezer, Twinkly ou pelas outras marcas mencionadas nesta página, nem têm ligação a eles.",
+  mail: "Alguma coisa não funciona? Escreve para",
   about: "Sobre nós",
   secrets: "Segredos",
   daylight: "Fundo claro",

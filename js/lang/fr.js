@@ -163,6 +163,7 @@ LANGUAGE('fr', {
   q9: "Comment activer Android Auto ?",
   r9: "SoundZ a besoin de votre accord une seule fois, car elle ne vient pas de Google Play. Ouvrez les paramètres d’Android Auto sur le téléphone, appuyez dix fois sur la version, puis ouvrez les paramètres pour les développeurs dans le menu ⋮ et activez « Sources inconnues ». Les mêmes étapes se trouvent dans les réglages de SoundZ, sous « Automobilis ».",
   legal: "SoundZ et Lumiqo sont des applis indépendantes. Elles ne sont ni créées par Spotify, YouTube, SoundCloud, Deezer, Twinkly ou les autres marques citées sur cette page, ni liées à ces entreprises.",
+  mail: "Quelque chose ne marche pas ? Écris à",
   about: "À propos",
   secrets: "Secrets",
   daylight: "Fond clair",

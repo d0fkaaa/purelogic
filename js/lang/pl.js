@@ -163,6 +163,7 @@ LANGUAGE('pl', {
   q9: "Jak włączyć Android Auto?",
   r9: "SoundZ potrzebuje raz twojej zgody, bo nie pochodzi z Google Play. Otwórz w telefonie ustawienia Android Auto, naciśnij wersję dziesięć razy, potem w menu ⋮ otwórz ustawienia programisty i włącz „Nieznane źródła”. Te same kroki są w ustawieniach SoundZ, w części „Automobilis”.",
   legal: "SoundZ i Lumiqo to niezależne aplikacje. Nie stworzyły ich firmy Spotify, YouTube, SoundCloud, Deezer, Twinkly ani inne marki wymienione na tej stronie i nie są one z nimi powiązane.",
+  mail: "Coś nie działa? Napisz na",
   about: "O nas",
   secrets: "Sekrety",
   daylight: "Jasne tło",

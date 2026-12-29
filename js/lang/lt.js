@@ -163,6 +163,7 @@ LANGUAGE('lt', {
   q9: "Kaip įjungti „Android Auto“?",
   r9: "SoundZ vieną kartą reikia tavo leidimo, nes ji ne iš „Google Play“. Telefone atidaryk „Android Auto“ nustatymus ir dešimt kartų paspausk versiją, tada meniu ⋮ atidaryk kūrėjo nustatymus ir pažymėk „Nežinomi šaltiniai“. Tie patys žingsniai yra SoundZ nustatymuose, skyriuje „Automobilis“.",
   legal: "SoundZ ir Lumiqo yra nepriklausomos programėlės. Jų nesukūrė Spotify, YouTube, SoundCloud, Deezer, Twinkly ar kiti šiame puslapyje minimi prekių ženklai ir jos su šiomis įmonėmis nesusijusios.",
+  mail: "Kas nors neveikia? Parašyk",
   about: "Apie mus",
   secrets: "Paslaptys",
   daylight: "Šviesus fonas",

@@ -163,6 +163,7 @@ LANGUAGE('zh', {
   q9: "怎样开启 Android Auto？",
   r9: "SoundZ 不是来自 Google Play，所以需要你允许一次。在手机上打开 Android Auto 设置，点按版本号十次，然后在 ⋮ 菜单中打开开发者设置，启用“未知来源”。SoundZ 设置的“Automobilis”里也有同样的步骤。",
   legal: "SoundZ 和 Lumiqo 是独立应用，并非由 Spotify、YouTube、SoundCloud、Deezer、Twinkly 或本页提到的其他品牌 开发，也与它们无关。",
+  mail: "遇到问题？请发邮件至",
   about: "关于我们",
   secrets: "秘密",
   daylight: "浅色背景",
