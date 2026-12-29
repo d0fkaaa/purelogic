@@ -118,6 +118,7 @@ LANGUAGE('tr', {
   a2: "Android sorarsa tarayıcının uygulama yüklemesine izin ver.",
   a4: "Uygulama Google’ın mağazasından gelmediği için Google bir uyarı gösterebilir. Yalnızca dosya bu sayfadan geldiyse devam et.",
   a3: "“Yükle”ye bas.",
+  oldA: "Eski bir sürümün mü var? Yenisi onun yanına kurulur. Aynı hesaba giriş yap, sonra eskisini sil.",
   w1: "Kurulum dosyasını indir ve aç.",
   w2: "Uygulama henüz imzalı olmadığı için Windows uyarı gösterebilir. Dosya bu sayfadan geldiyse “Ek bilgi”ye, ardından “Yine de çalıştır”a bas.",
   w3: "Bir klasör seç ve kurulumu tamamla.",

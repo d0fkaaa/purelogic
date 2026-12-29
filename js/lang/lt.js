@@ -118,6 +118,7 @@ LANGUAGE('lt', {
   a2: "Jei Android paklaus, leisk naršyklei diegti programėles.",
   a4: "Google gali parodyti įspėjimą, nes programėlė ne iš jos parduotuvės. Tęsk tik tada, jei failą atsisiuntei iš šio puslapio.",
   a3: "Paspausk „Įdiegti“.",
+  oldA: "Turi senesnę versiją? Naujoji įsidiegs šalia jos. Prisijunk prie tos pačios paskyros ir senąją ištrink.",
   w1: "Atsisiųsk diegimo failą ir jį atidaryk.",
   w2: "Windows gali parodyti įspėjimą, nes programėlė dar nepasirašyta. Jei failą atsisiuntei iš šio puslapio, spausk „Daugiau informacijos“, tada „Vis tiek vykdyti“.",
   w3: "Pasirink aplanką ir užbaik diegimą.",

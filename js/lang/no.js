@@ -118,6 +118,7 @@ LANGUAGE('no', {
   a2: "Hvis Android spør, la nettleseren installere apper.",
   a4: "Google kan vise en advarsel, fordi appen ikke kommer fra butikken deres. Fortsett bare hvis filen kommer fra denne siden.",
   a3: "Trykk på «Installer».",
+  oldA: "Har du en eldre versjon? Den nye installeres ved siden av. Logg inn på samme konto, og slett deretter den gamle.",
   w1: "Last ned installasjonsfilen og åpne den.",
   w2: "Windows kan vise en advarsel fordi appen ikke er signert ennå. Hvis filen kommer fra denne siden, trykk på «Mer informasjon» og så «Kjør likevel».",
   w3: "Velg en mappe og fullfør installasjonen.",

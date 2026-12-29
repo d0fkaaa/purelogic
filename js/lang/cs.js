@@ -118,6 +118,7 @@ LANGUAGE('cs', {
   a2: "Pokud se Android zeptá, povol prohlížeči instalovat aplikace.",
   a4: "Google může zobrazit varování, protože aplikace není z jeho obchodu. Pokračuj, jen pokud je soubor z této stránky.",
   a3: "Stiskni „Instalovat“.",
+  oldA: "Máš starší verzi? Nová se nainstaluje vedle ní. Přihlas se ke stejnému účtu a starou pak smaž.",
   w1: "Stáhni instalační soubor a otevři ho.",
   w2: "Windows může zobrazit varování, protože aplikace ještě není podepsaná. Pokud je soubor z této stránky, klikni na „Další informace“ a pak na „Přesto spustit“.",
   w3: "Vyber složku a dokonči instalaci.",

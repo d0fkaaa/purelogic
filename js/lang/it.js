@@ -118,6 +118,7 @@ LANGUAGE('it', {
   a2: "Se Android lo chiede, permetti al browser di installare app.",
   a4: "Google può mostrare un avviso, perché l’app non viene dal suo store. Continua solo se il file viene da questa pagina.",
   a3: "Premi “Installa”.",
+  oldA: "Hai una versione precedente? La nuova si installa accanto. Accedi allo stesso account e poi elimina quella vecchia.",
   w1: "Scarica il programma di installazione e aprilo.",
   w2: "Windows potrebbe mostrare un avviso, perché l’app non è ancora firmata. Se il file viene da questa pagina, premi “Ulteriori informazioni” e poi “Esegui comunque”.",
   w3: "Scegli una cartella e completa l’installazione.",

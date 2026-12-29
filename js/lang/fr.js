@@ -118,6 +118,7 @@ LANGUAGE('fr', {
   a2: "Si Android le demande, autorisez votre navigateur à installer des applis.",
   a4: "Google peut afficher un avertissement, car l’appli ne vient pas de sa boutique. Continuez seulement si le fichier vient de cette page.",
   a3: "Appuyez sur « Installer ».",
+  oldA: "Tu as une version plus ancienne ? La nouvelle s’installe à côté. Connecte-toi au même compte, puis supprime l’ancienne.",
   w1: "Téléchargez le programme d’installation et ouvrez-le.",
   w2: "Windows peut afficher un avertissement, car l’appli n’est pas encore signée. Si le fichier vient de cette page, cliquez sur « Informations complémentaires », puis sur « Exécuter quand même ».",
   w3: "Choisissez un dossier et terminez l’installation.",

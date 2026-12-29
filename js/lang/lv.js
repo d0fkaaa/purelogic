@@ -118,6 +118,7 @@ LANGUAGE('lv', {
   a2: "Ja Android jautā, atļauj pārlūkam instalēt lietotnes.",
   a4: "Google var parādīt brīdinājumu, jo lietotne nav no tā veikala. Turpini tikai tad, ja fails ir no šīs lapas.",
   a3: "Nospied “Instalēt”.",
+  oldA: "Vai tev ir vecāka versija? Jaunā tiks instalēta tai blakus. Pieslēdzies tajā pašā kontā un tad izdzēs veco.",
   w1: "Lejupielādē instalētāju un atver to.",
   w2: "Windows var brīdināt, jo lietotne vēl nav parakstīta. Ja fails ir no šīs lapas, nospied “Papildinformācija”, tad “Tik un tā palaist”.",
   w3: "Izvēlies mapi un pabeidz instalēšanu.",

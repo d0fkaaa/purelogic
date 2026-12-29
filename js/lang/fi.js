@@ -118,6 +118,7 @@ LANGUAGE('fi', {
   a2: "Jos Android kysyy, salli selaimen asentaa sovelluksia.",
   a4: "Google voi näyttää varoituksen, koska sovellus ei ole sen kaupasta. Jatka vain, jos tiedosto on tältä sivulta.",
   a3: "Paina ”Asenna”.",
+  oldA: "Onko sinulla vanhempi versio? Uusi asentuu sen rinnalle. Kirjaudu samalle tilille ja poista sitten vanha.",
   w1: "Lataa asennustiedosto ja avaa se.",
   w2: "Windows voi varoittaa, koska sovellusta ei ole vielä allekirjoitettu. Jos tiedosto on tältä sivulta, paina ”Lisätietoja” ja sitten ”Suorita joka tapauksessa”.",
   w3: "Valitse kansio ja viimeistele asennus.",

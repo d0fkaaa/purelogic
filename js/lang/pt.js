@@ -118,6 +118,7 @@ LANGUAGE('pt', {
   a2: "Se o Android perguntar, permita que o navegador instale apps.",
   a4: "A Google pode mostrar um aviso, porque a app não vem da loja dela. Continue só se o ficheiro for desta página.",
   a3: "Toque em “Instalar”.",
+  oldA: "Tens uma versão mais antiga? A nova é instalada ao lado dela. Entra na mesma conta e depois apaga a antiga.",
   w1: "Transfira o instalador e abra-o.",
   w2: "O Windows pode mostrar um aviso, porque a app ainda não está assinada. Se o ficheiro veio desta página, clique em “Mais informações” e depois em “Executar mesmo assim”.",
   w3: "Escolha uma pasta e conclua a instalação.",

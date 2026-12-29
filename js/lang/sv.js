@@ -118,6 +118,7 @@ LANGUAGE('sv', {
   a2: "Om Android frågar, tillåt webbläsaren att installera appar.",
   a4: "Google kan visa en varning, eftersom appen inte kommer från deras butik. Fortsätt bara om filen kommer från den här sidan.",
   a3: "Tryck på ”Installera”.",
+  oldA: "Har du en äldre version? Den nya installeras bredvid den. Logga in på samma konto och ta sedan bort den gamla.",
   w1: "Ladda ner installationsfilen och öppna den.",
   w2: "Windows kan varna eftersom appen ännu inte är signerad. Om filen kommer från den här sidan, tryck på ”Mer information” och sedan ”Kör ändå”.",
   w3: "Välj en mapp och slutför installationen.",

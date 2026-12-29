@@ -118,6 +118,7 @@ LANGUAGE('pl', {
   a2: "Jeśli Android zapyta, pozwól przeglądarce instalować aplikacje.",
   a4: "Google może pokazać ostrzeżenie, bo aplikacja nie pochodzi z jego sklepu. Kontynuuj tylko wtedy, gdy plik jest z tej strony.",
   a3: "Naciśnij „Zainstaluj”.",
+  oldA: "Masz starszą wersję? Nowa zainstaluje się obok niej. Zaloguj się na to samo konto, a potem usuń starą.",
   w1: "Pobierz instalator i otwórz go.",
   w2: "Windows może wyświetlić ostrzeżenie, bo aplikacja nie jest jeszcze podpisana. Jeśli plik pochodzi z tej strony, naciśnij „Więcej informacji”, a potem „Uruchom mimo to”.",
   w3: "Wybierz folder i dokończ instalację.",

@@ -118,6 +118,7 @@ LANGUAGE('nl', {
   a2: "Als Android erom vraagt, sta je browser toe om apps te installeren.",
   a4: "Google kan een waarschuwing tonen, omdat de app niet uit zijn winkel komt. Ga alleen verder als het bestand van deze pagina komt.",
   a3: "Druk op ‘Installeren’.",
+  oldA: "Heb je een oudere versie? De nieuwe wordt ernaast geïnstalleerd. Log in op hetzelfde account en verwijder daarna de oude.",
   w1: "Download het installatiebestand en open het.",
   w2: "Windows kan waarschuwen, omdat de app nog niet is ondertekend. Komt het bestand van deze pagina, klik dan op ‘Meer informatie’ en daarna op ‘Toch uitvoeren’.",
   w3: "Kies een map en rond de installatie af.",

@@ -118,6 +118,7 @@ LANGUAGE('es', {
   a2: "Si Android pregunta, permite que tu navegador instale apps.",
   a4: "Google puede mostrar un aviso, porque la app no viene de su tienda. Continúa solo si el archivo es de esta página.",
   a3: "Pulsa «Instalar».",
+  oldA: "¿Tienes una versión anterior? La nueva se instala junto a ella. Inicia sesión en la misma cuenta y luego borra la antigua.",
   w1: "Descarga el instalador y ábrelo.",
   w2: "Windows puede mostrar un aviso porque la app aún no está firmada. Si el archivo es de esta página, pulsa «Más información» y luego «Ejecutar de todas formas».",
   w3: "Elige una carpeta y termina la instalación.",

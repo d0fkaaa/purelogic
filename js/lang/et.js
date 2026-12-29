@@ -118,6 +118,7 @@ LANGUAGE('et', {
   a2: "Kui Android küsib, luba brauseril rakendusi paigaldada.",
   a4: "Google võib näidata hoiatust, sest rakendus pole tema poest. Jätka ainult siis, kui fail on pärit sellelt lehelt.",
   a3: "Vajuta „Installi“.",
+  oldA: "Kas sul on vanem versioon? Uus paigaldatakse selle kõrvale. Logi sisse samale kontole ja kustuta siis vana.",
   w1: "Laadi paigaldusfail alla ja ava see.",
   w2: "Windows võib hoiatada, sest rakendus pole veel allkirjastatud. Kui fail pärineb sellelt lehelt, vajuta „Lisateave“ ja siis „Käivita ikkagi“.",
   w3: "Vali kaust ja lõpeta paigaldamine.",

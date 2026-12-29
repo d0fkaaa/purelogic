@@ -118,6 +118,7 @@ LANGUAGE('de', {
   a2: "Falls Android fragt, erlaube deinem Browser, Apps zu installieren.",
   a4: "Google zeigt vielleicht eine Warnung, weil die App nicht aus seinem Store kommt. Mach nur weiter, wenn die Datei von dieser Seite stammt.",
   a3: "Tippe auf „Installieren“.",
+  oldA: "Hast du eine ältere Version? Die neue wird daneben installiert. Melde dich mit demselben Konto an und lösche dann die alte.",
   w1: "Lade die Installationsdatei herunter und öffne sie.",
   w2: "Windows warnt eventuell, weil die App noch nicht signiert ist. Wenn die Datei von dieser Seite stammt, klick auf „Weitere Informationen“ und dann auf „Trotzdem ausführen“.",
   w3: "Wähle einen Ordner und schließe die Installation ab.",
