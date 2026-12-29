@@ -33,6 +33,7 @@ try { if ((localStorage.getItem('lang') || 'en') !== 'en') document.documentElem
   <nav>
     <a href="#soundz">SoundZ</a>
     <a href="#lumiqo">Lumiqo</a>
+    <a href="#install" data-t="install">How to install</a>
     <a href="#download" data-t="download">Download</a>
   </nav>
   <label class="lang"><span class="sr" data-t="language">Language</span><select id="lang"><option value="en">English</option></select></label>
@@ -41,43 +42,23 @@ try { if ((localStorage.getItem('lang') || 'en') !== 'en') document.documentElem
 
 <main id="top">
 
+  <!-- Pirmas ekranas: abi programėlės ir po vieną mygtuką kiekvienai -->
   <section class="hero" data-lights="word">
     <p class="plain" data-studio>Pure Logic</p>
     <button class="cord" id="cord" type="button"><svg viewBox="-120 0 240 300" width="240" height="300" aria-hidden="true"><path fill="none"/><circle r="7"/></svg></button>
     <button class="bulb" id="bulb" type="button"></button>
-    <div class="lead">
-      <h1 data-t="title">Apps that make life simpler</h1>
-      <p data-t="intro">{studio} makes small free apps for everyday things. The first two are SoundZ for music and Lumiqo for lights.</p>
-      <a class="take" href="#download"><b data-t="download">Download</b><i class="down" aria-hidden="true"></i></a>
-    </div>
-    <div class="mood">
-      <div class="paint">
-        <div class="fx" id="fx" hidden>
-          <button type="button" data-fx="aurora" aria-pressed="true"><i></i><span data-t="fxAurora">Aurora</span></button>
-          <button type="button" data-fx="candy" aria-pressed="false"><i></i><span data-t="fxCandy">Candy cane</span></button>
-          <button type="button" data-fx="fire" aria-pressed="false"><i></i><span data-t="fxFire">Fire</span></button>
-          <button type="button" data-fx="rainbow" aria-pressed="false"><i></i><span data-t="fxRainbow">Rainbow</span></button>
-          <button type="button" data-fx="gold" aria-pressed="false" hidden><i></i><span data-t="fxGold">Gold</span></button>
-        </div>
-        <button class="switch" type="button" role="switch" aria-checked="false" data-switch="colour"><span data-t="colours">Colours</span><i></i></button>
+    <div class="lead" id="download">
+      <button class="mine" id="mine" type="button" hidden></button>
+      <h1 data-t="title">Free apps that make life simpler</h1>
+      <div class="gets">
+        <div class="get" data-app="soundz"></div>
+        <div class="get" data-app="lumiqo"></div>
       </div>
-      <p class="hint" data-t="hint">Press the lights to send a wave.</p>
-    </div>
-  </section>
-
-  <!-- Ko siekia Pure Logic -->
-  <section id="about">
-    <div class="scene" data-lights="logo">
-      <div class="text">
-        <h2 class="head" data-t="mT">Our goal is a simpler life</h2>
-        <p class="big" data-t="mP">Many everyday things take more steps than they should. {studio} makes apps that remove the extra ones.</p>
+      <div class="else">
+        <h2 data-t="dev">Choose your device</h2>
+        <div class="devs" id="devs" role="group" data-label="dev"></div>
       </div>
     </div>
-    <ul class="steps">
-      <li data-lights="tangle"><h3 data-t="m1t">Fewer steps</h3><p data-t="m1d">An app should do its job in a few presses. If it needs long instructions, we have not finished it.</p></li>
-      <li data-lights="coin"><h3 data-t="m2t">Free</h3><p data-t="m2d">The apps cost nothing and have no locked parts. If you like one, you can buy a coffee.</p></li>
-      <li data-lights="grow"><h3 data-t="m3t">More than sound and light</h3><p data-t="m3d">Music and lights are only the beginning. {studio} will grow into other areas where everyday life can be simpler.</p></li>
-    </ul>
   </section>
 
   <section id="soundz">
@@ -96,18 +77,19 @@ try { if ((localStorage.getItem('lang') || 'en') !== 'en') document.documentElem
     </figure>
     <ul class="steps">
       <li data-lights="note"><h3 data-t="sF1t">Move in with one link</h3><p data-t="sF1d">Paste a playlist from Spotify, YouTube, SoundCloud or Deezer. SoundZ finds its songs and puts them in your library.</p></li>
-      <li data-lights="fade"><h3 data-t="sF3t">No silence between songs</h3><p data-t="sF3d">The next song starts while the last one is still fading out. You choose how long they overlap.</p></li>
-      <li data-lights="slow"><h3 data-t="sF7t">Slowed. Nightcore. One press.</h3><p data-t="sF7d">The same song can play slow and deep or fast and high. You can also set the speed and pitch yourself.</p></li>
+      <li data-lights="loop"><h3 data-t="sN1t">Phone and computer play together</h3><p data-t="sN1d">Music plays on the computer, and you change songs and volume from your phone. It also works the other way round.</p></li>
       <li data-lights="theme"><h3 data-t="sF2t">Paint the whole player</h3><p data-t="sF2d">In the theme studio you choose the colours, shapes, letters and what moves in the background. All of it is free.</p></li>
-      <li data-lights="loop"><h3 data-t="sF6t">Music that does not stop</h3><p data-t="sF6d">When the queue ends, SoundZ keeps playing similar songs.</p></li>
-      <li data-lights="moon"><h3 data-t="sF4t">Fall asleep to music</h3><p data-t="sF4d">Set the sleep timer. In the last half minute the music slowly fades away, so the sudden silence does not wake you.</p></li>
     </ul>
-    <div class="sheet" data-lights="read">
-      <h3 data-t="more">What else it can do</h3>
-      <div>
+    <div class="folds wide" data-lights="read">
+      <details class="fold">
+        <summary data-t="more">What else it can do</summary>
         <ul class="list">
-          <li><h4 data-t="sF5t">Finds the song you mean</h4><p data-t="sF5d">SoundZ searches SoundCloud, YouTube and YouTube Music at once and shows the best match first.</p></li>
-          <li><h4 data-t="sA7t">In the car</h4><p data-t="sA7d">SoundZ opens on the Android Auto screen, with your playlists, downloaded songs and voice search.</p></li>
+          <li><h4 data-t="sF5t">Finds the song you mean</h4><p data-t="sF5d">SoundZ searches SoundCloud, YouTube and YouTube Music at once. The original song comes first, remixes and covers wait below.</p></li>
+          <li><h4 data-t="sA7t">In the car</h4><p data-t="sA7d">On the Android Auto screen SoundZ looks much like on the phone: your covers, playlists, downloaded songs and voice search.</p></li>
+          <li><h4 data-t="sF3t">No silence between songs</h4><p data-t="sF3d">The next song starts while the last one is still fading out. You choose how long they overlap.</p></li>
+          <li><h4 data-t="sF7t">Slowed. Nightcore. One press.</h4><p data-t="sF7d">The same song can play slow and deep or fast and high. You can also set the speed and pitch yourself.</p></li>
+          <li><h4 data-t="sF6t">Music that does not stop</h4><p data-t="sF6d">When the queue ends, SoundZ keeps playing similar songs.</p></li>
+          <li><h4 data-t="sF4t">Fall asleep to music</h4><p data-t="sF4d">Set the sleep timer. In the last half minute the music slowly fades away, so the sudden silence does not wake you.</p></li>
           <li><h4 data-t="sA1t">Discover</h4><p data-t="sA1d">Swipe through songs picked from what you listen to.</p></li>
           <li><h4 data-t="sA2t">Your sound</h4><p data-t="sA2d">Ready equalizer presets, more bass, a wider space and left and right balance.</p></li>
           <li><h4 data-t="sA5t">SoundZ Wrapped</h4><p data-t="sA5d">See how many minutes you listened, and your top songs and artists.</p></li>
@@ -116,24 +98,24 @@ try { if ((localStorage.getItem('lang') || 'en') !== 'en') document.documentElem
           <li><h4 data-t="sA6t">Private listening</h4><p data-t="sA6d">Songs you play this way do not appear in your history or statistics.</p></li>
         </ul>
         <p class="note" data-t="macOld">The Mac version is still 1.1, so it does not have everything described here yet.</p>
-      </div>
-    </div>
-    <div class="sheet" data-lights="read">
-      <h3 data-t="start">How to start</h3>
+      </details>
+      <details class="fold">
+        <summary data-t="start">How to start</summary>
       <ol class="count">
         <li data-t="sS1">Open SoundZ and create an account, or continue without one.</li>
         <li data-t="sS2">Paste the link of your playlist or search for a song.</li>
         <li data-t="sS3">Press play and choose a theme you like.</li>
       </ol>
-    </div>
-    <div class="sheet" data-lights="read">
-      <h3 data-t="facts">Good to know</h3>
-      <ul class="list">
+      </details>
+      <details class="fold">
+        <summary data-t="facts">Good to know</summary>
+        <ul class="list">
         <li><h4 data-t="kSystem">System</h4><p><span data-t="reqA">Needs Android 7.0 or newer.</span> <span data-t="reqW">Needs 64-bit Windows 10 or newer.</span> <span data-t="reqM">Needs macOS 11 or newer.</span></p></li>
         <li><h4 data-t="kAccount">Account</h4><p data-t="fAccount">Not required. One account works in both apps. What you save is kept on our server, so you will find it on another device too.</p></li>
         <li><h4 data-t="kNet">Internet</h4><p data-t="sNet">Required, because the music comes from SoundCloud and YouTube.</p></li>
         <li><h4 data-t="kPerm">Permissions</h4><p data-t="sPerm">Notifications, so you can control the music from the lock screen. The microphone is not needed.</p></li>
       </ul>
+      </details>
     </div>
   </section>
 
@@ -155,10 +137,8 @@ try { if ((localStorage.getItem('lang') || 'en') !== 'en') document.documentElem
     </div>
     <ul class="steps">
       <li data-lights="scan"><h3 data-t="lF1t">The phone learns your tree</h3><p data-t="lF1d">Point the camera at it. The lights blink, the phone finds where each one is, and from then on snow falls straight down.</p></li>
-      <li data-lights="bars"><h3 data-t="lF2t">Lights that hear the bass</h3><p data-t="lF2d">The phone listens to the music in the room and the lights jump with it. The sound is not recorded.</p></li>
-      <li data-lights="paint"><h3 data-t="lF3t">Draw on the lights with your finger</h3><p data-t="lF3d">Draw a line on the screen and the same line lights up on the tree. Or mix your own effect from patterns and colours.</p></li>
+      <li data-lights="bars"><h3 data-t="lN1t">The keyboard shows your health</h3><p data-t="lN1d">Every key lights up on its own. In CS2 and Dota 2 the keyboard, the Squares and other lights show your health, ammo or a timer.</p></li>
       <li data-lights="room"><h3 data-t="lF4t">One picture across the whole room</h3><p data-t="lF4d">Place the tree, the window and the shelf the way they really stand. A wave will start on one and end on another.</p></li>
-      <li data-lights="squares"><h3 data-t="lF8t">Squares that tell you things</h3><p data-t="lF8d">Twinkly Squares become a small screen with the clock, the weather outside, a timer or your own text.</p></li>
     </ul>
     <div class="scene" id="rule" data-lights="branch">
       <div class="text">
@@ -177,28 +157,13 @@ try { if ((localStorage.getItem('lang') || 'en') !== 'en') document.documentElem
         <p class="note" data-t="rN">A real routine can have several conditions and many steps. The app shows which conditions are true right now.</p>
       </div>
     </div>
-    <ul class="steps">
-      <li data-lights="film"><h3 data-t="lF7t">When you sit at the computer</h3><p data-t="lF7d">Lumiqo for Windows spreads the colours of a film around the room and shows your health in CS2 or Dota 2. When you shut the computer down, the lights can go off too. You can also control them from your phone, in a browser.</p></li>
-    </ul>
     <figure class="shot" data-lights="calm">
       <div class="tilt"><img src="img/lumiqo-windows.jpg" width="1920" height="1200" alt="Lumiqo, Windows" loading="lazy"></div>
     </figure>
-    <div class="sheet" data-lights="read">
-      <h3 data-t="more">What else it can do</h3>
-      <ul class="list">
-        <li><h4 data-t="lA1t">More than 200 effects</h4><p data-t="lA1d">Tap one and you see it on the 3D tree and on your real lights. It stays only if you press “Apply”.</p></li>
-        <li><h4 data-t="lA2t">Effect Studio</h4><p data-t="lA2d">Build your own effect from two layers, colours and movement.</p></li>
-        <li><h4 data-t="lF5t">One effect after another</h4><p data-t="lF5d">Put up to 8 effects in a playlist and set how long each one shines.</p></li>
-        <li><h4 data-t="lF6t">On and off by themselves</h4><p data-t="lF6d">Set a timer, or switch the lights from your home screen without opening the app.</p></li>
-        <li><h4 data-t="lA3t">Colours from a photo</h4><p data-t="lA3d">Pick a picture and the app takes three colours from it.</p></li>
-        <li><h4 data-t="lA4t">Moods</h4><p data-t="lA4d">Save the effect, colours, speed and brightness, then bring them back with one press.</p></li>
-        <li><h4 data-t="lA5t">Share with a link</h4><p data-t="lA5d">Send your effect to a friend. The whole effect is inside the link.</p></li>
-        <li><h4 data-t="lA6t">Works without the phone</h4><p data-t="lA6d">Save an effect in the memory of the lights and it plays even when the app is closed.</p></li>
-      </ul>
-    </div>
-    <div class="sheet" data-lights="read">
-      <h3 data-t="fits">Lights it works with</h3>
-      <ul class="list">
+    <div class="folds wide" data-lights="read">
+      <details class="fold">
+        <summary data-t="fits">Lights it works with</summary>
+<ul class="list">
         <li><h4 data-t="lW6t">Smart lamps</h4><p>Philips Hue, WiZ, LIFX, Nanoleaf, Govee, Yeelight, TP-Link Kasa, Shelly, Tasmota</p></li>
         <li><h4>Twinkly</h4><p data-t="lW2d">They have to be on the same Wi-Fi as your phone or computer.</p></li>
         <li><h4 data-t="lW3t">LED strips with Wi-Fi</h4><p>Magic Home, Zengge</p></li>
@@ -209,24 +174,101 @@ try { if ((localStorage.getItem('lang') || 'en') !== 'en') document.documentElem
         <li><h4 data-t="lWbt">Nothing to install</h4><p><span data-t="lWbd">In Chrome or Edge the browser version finds Philips Hue, WLED and your own boards, and connects Bluetooth strips and JBL speakers.</span> <a href="lumiqoonline/" data-t="lWba">Open Lumiqo in the browser</a></p></li>
         <li><h4 data-t="lW5t">No lights yet?</h4><p data-t="lW5d">Open the demo and try everything on pretend lights.</p></li>
       </ul>
-    </div>
-    <div class="sheet" data-lights="read">
-      <h3 data-t="start">How to start</h3>
+      </details>
+      <details class="fold">
+        <summary data-t="more">What else it can do</summary>
+        <ul class="list">
+          <li><h4 data-t="lF7t">When you sit at the computer</h4><p data-t="lF7d">Lumiqo for Windows spreads the colours of a film around the room and shows your health in CS2 or Dota 2. When you shut the computer down, the lights can go off too. From your phone you can turn off all the lights of the computer with one switch.</p></li>
+          <li><h4 data-t="lF2t">Lights that hear the bass</h4><p data-t="lF2d">The phone listens to the music in the room and the lights jump with it. The sound is not recorded.</p></li>
+          <li><h4 data-t="lF3t">Draw on the lights with your finger</h4><p data-t="lF3d">Draw a line on the screen and the same line lights up on the tree. Or mix your own effect from patterns and colours.</p></li>
+          <li><h4 data-t="lF8t">Squares that tell you things</h4><p data-t="lF8d">Twinkly Squares become a small screen with the clock, the weather outside, a timer or your own text.</p></li>
+          <li><h4 data-t="lA1t">More than 200 effects</h4><p data-t="lA1d">Tap one and you see it on the 3D tree and on your real lights. It stays only if you press “Apply”.</p></li>
+          <li><h4 data-t="lA2t">Effect Studio</h4><p data-t="lA2d">Build your own effect from two layers, colours and movement.</p></li>
+          <li><h4 data-t="lF5t">One effect after another</h4><p data-t="lF5d">Put up to 8 effects in a playlist and set how long each one shines.</p></li>
+          <li><h4 data-t="lF6t">On and off by themselves</h4><p data-t="lF6d">Set a timer, or switch the lights from your home screen without opening the app.</p></li>
+          <li><h4 data-t="lA3t">Colours from a photo</h4><p data-t="lA3d">Pick a picture and the app takes three colours from it.</p></li>
+          <li><h4 data-t="lA4t">Moods</h4><p data-t="lA4d">Save the effect, colours, speed and brightness, then bring them back with one press.</p></li>
+          <li><h4 data-t="lA5t">Share with a link</h4><p data-t="lA5d">Send your effect to a friend. The whole effect is inside the link.</p></li>
+          <li><h4 data-t="lA6t">Works without the phone</h4><p data-t="lA6d">Save an effect in the memory of the lights and it plays even when the app is closed.</p></li>
+        </ul>
+      </details>
+      <details class="fold">
+        <summary data-t="start">How to start</summary>
       <ol class="count">
         <li data-t="lS1">Plug in the lights and open Lumiqo.</li>
         <li data-t="lS2">Add a light. The app looks for it by Bluetooth and Wi-Fi.</li>
         <li data-t="lS3">Tap an effect to see it on your lights, then press “Apply”.</li>
       </ol>
-    </div>
-    <div class="sheet" data-lights="read">
-      <h3 data-t="facts">Good to know</h3>
-      <ul class="list">
+      </details>
+      <details class="fold">
+        <summary data-t="facts">Good to know</summary>
+        <ul class="list">
         <li><h4 data-t="kSystem">System</h4><p><span data-t="reqA">Needs Android 7.0 or newer.</span> <span data-t="reqW">Needs 64-bit Windows 10 or newer.</span></p></li>
         <li><h4 data-t="kAccount">Account</h4><p data-t="fAccount">Not required. One account works in both apps. What you save is kept on our server, so you will find it on another device too.</p></li>
         <li><h4 data-t="kNet">Internet</h4><p data-t="lNet">Needed only for the weather and your account. The app talks to the lights over your home Wi-Fi or Bluetooth.</p></li>
         <li><h4 data-t="kPerm">Permissions</h4><p data-t="lPerm">Camera for scanning, microphone for music mode, Bluetooth for finding lights. If you refuse one, the rest still works.</p></li>
       </ul>
+      </details>
     </div>
+  </section>
+
+  <!-- Kaip įdiegti: ta pati instrukcija atsidaro ir paspaudus mygtuką -->
+  <section class="install" id="install" data-lights="read">
+      <h2 data-t="install">How to install</h2>
+      <div class="devs" id="devs2" role="group" data-label="dev"></div>
+      <div class="guide" id="guide">
+        <div class="stage" id="stage" aria-hidden="true"></div>
+        <div class="ways">
+          <div data-sys="iPhone">
+            <h3>iPhone, iPad</h3>
+            <p class="links2"><a class="go" id="openweb" href="soundzonline/" target="_blank" rel="noopener">SoundZ</a><button type="button" class="go ghost" id="copy" data-t="copy">Copy link</button></p>
+            <ol class="count">
+              <li><button type="button" data-t="i1">Open the link in Safari.</button></li>
+              <li><button type="button" data-t="i2">Press the share icon at the bottom, a square with an arrow pointing up. If it is not there, press ••• first.</button></li>
+              <li><button type="button" data-t="i3">Scroll down and choose “Add to Home Screen”.</button></li>
+              <li><button type="button" data-t="i4">Type a name and press “Add”.</button></li>
+            </ol>
+            <p class="note" data-t="iN">It opens full screen like any other app. There is nothing to download and it is not in the App Store.</p>
+            <p class="note" data-for="Lumiqo" data-t="iL">On iPhone, Lumiqo controls your lights through Lumiqo on a Windows computer. Without a computer you can try it with virtual lights.</p>
+          </div>
+          <div data-sys="Android" hidden>
+            <h3>Android</h3>
+            <ol class="count">
+              <li><button type="button" data-t="a1">Wait until the file downloads, then press “Open”. You will also find it in the “Downloads” folder.</button></li>
+              <li><button type="button" data-t="a2">If the phone asks, turn on “Allow from this source” and go back. You do this only once.</button></li>
+              <li><button type="button" data-t="a3">Press “Install” and wait a few seconds. Then press “Open”.</button></li>
+              <li><button type="button" data-t="a4">If Google shows a warning, it is only because the app is not from its store. When the file came from this page, press “More details”, then “Install anyway”.</button></li>
+            </ol>
+            <p class="note" data-t="reqA">Needs Android 7.0 or newer.</p>
+            <p class="note" data-t="oldA">Have an older version? The new one installs next to it. Sign in to the same account, then delete the old one.</p>
+          </div>
+          <div data-sys="Windows" hidden>
+            <h3>Windows</h3>
+            <ol class="count">
+              <li data-only="setup"><button type="button" data-t="w1">Open the downloaded file. It is at the top right of your browser and in the “Downloads” folder.</button></li>
+              <li data-only="portable"><button type="button" data-t="p1">Open the file. It runs right away, there is nothing to install.</button></li>
+              <li><button type="button" data-t="w2">Windows may show a blue window, because it does not know the app yet. If the file came from this page, press “More info”, then “Run anyway”.</button></li>
+              <li data-only="setup"><button type="button" data-t="w3">Press “Next” until the installation is finished. The app will open by itself.</button></li>
+            </ol>
+            <p class="note" data-t="reqW">Needs 64-bit Windows 10 or newer.</p>
+          </div>
+          <div data-sys="Mac" hidden>
+            <h3>Mac</h3>
+            <ol class="count">
+              <li><button type="button" data-t="m1">Check your chip in the Apple menu, “About This Mac”, and download the right file: Apple M1+ or Intel.</button></li>
+              <li><button type="button" data-t="m2">Open the file and drag SoundZ onto the folder next to it.</button></li>
+              <li><button type="button" data-t="m3">Open SoundZ. The first time, your Mac will block it, because Apple has not checked the app.</button></li>
+              <li><button type="button" data-t="m4">If the file came from this page, open “Privacy &amp; Security” in System Settings, scroll down and press “Open Anyway”.</button></li>
+            </ol>
+            <p class="note" data-t="reqM">Needs macOS 11 or newer.</p>
+          </div>
+        </div>
+      </div>
+      <details class="fold">
+        <summary data-t="sum">All files and their codes (SHA-256)</summary>
+        <p data-t="sumP">If the code of your file is the same, nobody has changed the file.</p>
+        <div id="codes"></div>
+      </details>
   </section>
 
   <section id="coffee">
@@ -247,78 +289,18 @@ try { if ((localStorage.getItem('lang') || 'en') !== 'en') document.documentElem
     </div>
   </section>
 
-  <section id="download">
-    <div class="scene" data-lights="arrow">
+  <!-- Ko siekia Pure Logic -->
+  <section id="about">
+    <div class="scene" data-lights="logo">
       <div class="text">
-        <h2 class="head" data-t="download">Download</h2>
-        <p class="big" data-t="dP">Press the button. We already picked the right version for your device. No registration.</p>
-        <div class="gets">
-          <div class="get" data-app="soundz"></div>
-          <div class="get" data-app="lumiqo"></div>
-        </div>
-        <div class="else">
-          <h3 data-t="other">Other devices</h3>
-          <div class="devs" id="devs" role="group" data-label="dev"></div>
-        </div>
-        <figure class="qr" id="phoneqr" hidden><svg viewBox="-3 -3 39 39" aria-hidden="true"></svg><figcaption data-t="scan">Point your phone camera here and the link will open on the phone.</figcaption></figure>
+        <h2 class="head" data-t="mT">Our goal is a simpler life</h2>
+        <p class="big" data-t="mP">Many everyday things take more steps than they should. {studio} makes apps that remove the extra ones.</p>
+        <ul class="list">
+          <li><h4 data-t="m1t">Fewer steps</h4><p data-t="m1d">An app should do its job in a few presses. If it needs long instructions, we have not finished it.</p></li>
+          <li><h4 data-t="m2t">Free</h4><p data-t="m2d">The apps cost nothing and have no locked parts. If you like one, you can buy a coffee.</p></li>
+          <li><h4 data-t="m3t">More than sound and light</h4><p data-t="m3d">Music and lights are only the beginning. {studio} will grow into other areas where everyday life can be simpler.</p></li>
+        </ul>
       </div>
-    </div>
-    <div class="install" id="install" data-lights="read">
-      <h2 data-t="install">How to install</h2>
-      <div class="guide" id="guide">
-        <div class="stage" id="stage" aria-hidden="true"></div>
-        <div class="ways">
-          <div data-sys="iPhone">
-            <h3>iPhone, iPad</h3>
-            <p class="links2"><a class="go" id="openweb" href="soundzonline/" target="_blank" rel="noopener">SoundZ</a><button type="button" class="go ghost" id="copy" data-t="copy">Copy link</button></p>
-            <ol class="count">
-              <li><button type="button" data-t="i1">Open the link in Safari.</button></li>
-              <li><button type="button" data-t="i2">Press the share icon at the bottom, a square with an arrow pointing up. If it is not there, press ••• first.</button></li>
-              <li><button type="button" data-t="i3">Scroll down and choose “Add to Home Screen”.</button></li>
-              <li><button type="button" data-t="i4">Type a name and press “Add”.</button></li>
-            </ol>
-            <p class="note" data-t="iN">It opens full screen like any other app. There is nothing to download and it is not in the App Store.</p>
-            <p class="note" data-t="iL">On iPhone, Lumiqo controls your lights through Lumiqo on a Windows computer. Without a computer you can try it with virtual lights.</p>
-          </div>
-          <div data-sys="Android" hidden>
-            <h3>Android</h3>
-            <ol class="count">
-              <li><button type="button" data-t="a1">Download the APK file on your phone and open it.</button></li>
-              <li><button type="button" data-t="a2">If Android asks, allow your browser to install apps.</button></li>
-              <li><button type="button" data-t="a4">Google may show a warning, because the app is not from its store. Continue only if the file came from this page.</button></li>
-              <li><button type="button" data-t="a3">Press Install.</button></li>
-            </ol>
-            <p class="note" data-t="reqA">Needs Android 7.0 or newer.</p>
-            <p class="note" data-t="oldA">Have an older version? The new one installs next to it. Sign in to the same account, then delete the old one.</p>
-          </div>
-          <div data-sys="Windows" hidden>
-            <h3>Windows</h3>
-            <ol class="count">
-              <li data-only="setup"><button type="button" data-t="w1">Download the installer and open it.</button></li>
-              <li data-only="portable"><button type="button" data-t="p1">Open the file. It runs right away, there is nothing to install.</button></li>
-              <li><button type="button" data-t="w2">Windows may warn you, because the app is not signed yet. If the file came from this page, press “More info”, then “Run anyway”.</button></li>
-              <li data-only="setup"><button type="button" data-t="w3">Choose a folder and finish the installation.</button></li>
-            </ol>
-            <p class="note" data-t="reqW">Needs 64-bit Windows 10 or newer.</p>
-          </div>
-          <div data-sys="Mac" hidden>
-            <h3>Mac</h3>
-            <ol class="count">
-              <li><button type="button" data-t="m1">Check your chip in the Apple menu, “About This Mac”, and download the right file: Apple M1+ or Intel.</button></li>
-              <li><button type="button" data-t="m2">Open the file and drag SoundZ onto the folder next to it.</button></li>
-              <li><button type="button" data-t="m3">Open SoundZ. The first time, your Mac will block it, because Apple has not checked the app.</button></li>
-              <li><button type="button" data-t="m4">If the file came from this page, open “Privacy &amp; Security” in System Settings, scroll down and press “Open Anyway”.</button></li>
-            </ol>
-            <p class="note" data-t="reqM">Needs macOS 11 or newer.</p>
-          </div>
-          <figure class="qr" id="qr" hidden><svg viewBox="-3 -3 39 39" aria-hidden="true"></svg><figcaption data-t="scan">Point your phone camera here and the link will open on the phone.</figcaption></figure>
-        </div>
-      </div>
-      <details class="fold">
-        <summary data-t="sum">All files and their codes (SHA-256)</summary>
-        <p data-t="sumP">If the code of your file is the same, nobody has changed the file.</p>
-        <div id="codes"></div>
-      </details>
     </div>
   </section>
 
@@ -331,8 +313,8 @@ try { if ((localStorage.getItem('lang') || 'en') !== 'en') document.documentElem
           <details class="fold"><summary data-t="q2">Why are they not on Google Play?</summary><p data-t="r2">For now this page is the only place to get them. That is also why Android asks you to allow the installation.</p></details>
           <details class="fold"><summary data-t="q3">Why do I see a warning?</summary><p data-t="r3">Android, Windows and Mac warn about apps from developers they do not know yet. Make sure the file came from purelogic.fun.</p></details>
           <details class="fold"><summary data-t="q4">Is there an iPhone version?</summary><p data-t="r4">Yes, in the browser. Open it in Safari, add it to the home screen and it works like an app. There is no App Store version yet.</p></details>
-          <details class="fold"><summary data-t="q5">What do you know about me?</summary><p data-t="r5">Without an account, nothing. If you create one, our server keeps your email and what the apps save: playlists, themes, listening statistics and your lights. If you sign in to Lumiqo on a computer, its name and link code are kept too, so your phone can find it. You can delete it all in the app. If you choose a city in Lumiqo, the app asks open-meteo.com for its weather. If you control the lights from your phone, the commands pass through our server encrypted and are not stored. There are no ads and no tracking. This page only remembers your language, colours and found secrets in your own browser.</p></details>
-          <details class="fold"><summary data-t="q6">How do I get a new version?</summary><p data-t="r6">Come back to this page. The apps do not update by themselves yet.</p></details>
+          <details class="fold"><summary data-t="q5">What do you know about me?</summary><p data-t="r5">Without an account, nothing. If you create one, our server keeps your email and what the apps save: playlists, themes, listening statistics and your lights. The names of your devices and a link code are kept too, so they can find each other. You can delete it all in the app. If you choose a city in Lumiqo, the app asks open-meteo.com for its weather. If you control one device from another, the commands pass through our server encrypted and are not stored. There are no ads and no tracking. This page only remembers your language, colours and found secrets in your own browser.</p></details>
+          <details class="fold"><summary data-t="q6">How do I get a new version?</summary><p data-t="r6">The app tells you by itself. A big update is shown the same day, a small fix the next day. Press the button and install the new version over the old one.</p></details>
           <details class="fold"><summary data-t="q9">How do I turn on Android Auto?</summary><p data-t="r9">SoundZ needs your permission once, because it is not from Google Play. Open the Android Auto settings on your phone, press the version ten times, then open the developer settings in the ⋮ menu and turn on “Unknown sources”. The same steps are in the SoundZ settings, under “Automobilis”.</p></details>
           <details class="fold"><summary data-t="q7">What will you make next?</summary><p data-t="r7">We will show it here when it is ready. It will make some other everyday job simpler.</p></details>
           <details class="fold"><summary data-t="q8">Can I play with the lights on this page?</summary><p data-t="r8">Yes. Press them, type a word or pull the cord at the top. There are also 16 secrets hidden here.</p></details>
@@ -352,10 +334,13 @@ try { if ((localStorage.getItem('lang') || 'en') !== 'en') document.documentElem
   </div>
 </footer>
 
-<!-- Ką daryti paspaudus atsisiuntimą -->
+<!-- Paspaudus mygtuką: po vieną žingsnį -->
 <dialog id="next">
-  <header><h2 data-t="go">The download has started. Here is what to do next.</h2><form method="dialog"><button class="round" value="close" data-label="close"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 3L17 17M17 3L3 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></form></header>
+  <header><h2></h2><form method="dialog"><button class="round" value="close" data-label="close"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 3L17 17M17 3L3 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></form></header>
+  <div class="far"><svg viewBox="-3 -3 39 39" aria-hidden="true"></svg><p class="say" data-t="scan">Point your phone camera here and the page will open on the phone.</p></div>
   <div class="slot"></div>
+  <div class="walk"><b id="step"></b><button type="button" class="go ghost" id="prev" data-t="back">Back</button><button type="button" class="go" id="fwd"></button></div>
+  <p class="help"><a id="again" data-t="again">The download did not start? Press here</a><span><span data-t="mail">Something does not work? Write to</span> <a href="mailto:info@purelogic.fun">info@purelogic.fun</a></span></p>
 </dialog>
 
 <!-- Meniu -->
@@ -376,6 +361,13 @@ try { if ((localStorage.getItem('lang') || 'en') !== 'en') document.documentElem
       <div class="files short" data-app="soundz"></div>
       <div class="files short" data-app="lumiqo"></div>
       <div class="switches">
+        <div class="fx" id="fx" hidden>
+          <button type="button" data-fx="aurora" aria-pressed="true"><i></i><span data-t="fxAurora">Aurora</span></button>
+          <button type="button" data-fx="candy" aria-pressed="false"><i></i><span data-t="fxCandy">Candy cane</span></button>
+          <button type="button" data-fx="fire" aria-pressed="false"><i></i><span data-t="fxFire">Fire</span></button>
+          <button type="button" data-fx="rainbow" aria-pressed="false"><i></i><span data-t="fxRainbow">Rainbow</span></button>
+          <button type="button" data-fx="gold" aria-pressed="false" hidden><i></i><span data-t="fxGold">Gold</span></button>
+        </div>
         <button class="switch" type="button" role="switch" aria-checked="false" data-switch="colour"><span data-t="colours">Colours</span><i></i></button>
         <button class="switch" type="button" role="switch" aria-checked="false" data-switch="day"><span data-t="daylight">Light background</span><i></i></button>
       </div>
@@ -431,6 +423,12 @@ try { if ((localStorage.getItem('lang') || 'en') !== 'en') document.documentElem
   <span data-t="hLogic">One small light in the footer speaks Morse code.</span>
   <span data-t="dev">Choose your device</span>
   <span data-t="other">Other devices</span>
+  <span data-t="fwd">Next</span>
+  <span data-t="done">Done</span>
+  <span data-t="anyway">Download the file to this computer</span>
+  <span data-t="sS">Music without ads</span>
+  <span data-t="lS">Control your LED lights</span>
+  <span data-t="hint">Press the lights to send a wave.</span>
   <span data-t="web">Open in the browser</span>
   <span data-t="webI">Add to the home screen</span>
   <span data-t="copied">Copied</span>

@@ -3,9 +3,9 @@
 // Pavadinimai mygtukuose paimami iš pačių žingsnių tekstų (tai, kas juose parašyta kabutėse)
 // ============================================================================
 const Guide = (() => {
-  const guide = $('#guide'), stage = $('#stage'), dialog = $('#next'), home = guide.parentElement, after = guide.nextElementSibling;
+  const guide = $('#guide'), stage = $('#stage'), dialog = $('#next'), home = guide.parentElement, after = guide.nextElementSibling, prev = $('#prev'), fwd = $('#fwd');
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
-  let sys = 'iPhone', app = 'SoundZ', portable = false, at = 0, seen = false, held = false;
+  let sys = 'iPhone', app = 'SoundZ', portable = false, at = 0, seen = false, held = false, file = null;
 
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const quoted = (key) => [...Site.t(key).matchAll(/[“”„«「『‘‚]\s*([^“”„«»」』’]+?)\s*[”“»」』’]/g)].map((m) => m[1]);
@@ -39,8 +39,8 @@ const Guide = (() => {
     i3: () => phone(safari() + sheet(quoted('i3')[0] || '+') + g('flashB', box(30, 284, 160, 40, 9, 'ink'), txt(42, 308, quoted('i3')[0] || '+', 11.5, 'strong inv', 112)) + tap(130, 304, 'b')),
     i4: () => phone(g('hideB', box(17, 60, 186, 340, 20, 'card'), icon(32, 124, 40), box(82, 124, 108, 40, 9), txt(92, 149, app, 14, 'strong'), `<path d="M${app === 'SoundZ' ? 142 : 140} 135v19" class="line caret"/>`, txt(190, 91, quoted('i4')[0] || 'Add', 13, 'end strong', 90)) + g('showB', homeScreen(g('pop', icon(156, 162, 30)), txt(171, 203, app, 7.5, 'mid'))) + tap(176, 87, 'a', [-40, 90])),
     a1: () => phone(txt(110, 74, app, 25, 'mid big') + blocks(40, 100, 140, 6) + box(30, 40, 160, 0.1, 0) + g('riseA', box(26, 292, 168, 56, 14, 'card'), icon(36, 303, 34), txt(80, 318, `${app}.apk`, 12, 'strong', 104), g('fill', box(80, 328, 100, 5, 2.5, 'ink')), box(80, 328, 100, 5, 2.5)) + tap(120, 320, 'b')),
-    a2: () => phone(icon(88, 72, 44) + txt(110, 138, quoted('a2')[0] || 'Chrome', 13, 'mid strong') + box(28, 168, 164, 52, 14) + box(40, 188, 78, 12, 6) + g('sw', box(146, 182, 34, 22, 11, 'hi'), g('swOn', box(146, 182, 34, 22, 11, 'ink')), `<circle cx="157" cy="193" r="7.5" class="knob"/>`) + blocks(34, 244, 150, 3) + tap(163, 193)),
-    a4: () => phone(blocks(40, 60, 140, 12) + box(28, 110, 164, 190, 20, 'card') + `<path d="M110 130l20 7v15c0 12-9 20-20 25c-11-5-20-13-20-25v-15zM110 142v14M110 162v2" class="line"/>` + blocks(46, 196, 128, 2) + g('showA', box(46, 238, 128, 26, 13, 'ink'), `<path d="M101 251l6 6l12 -12" class="line inv"/>`) + `<path d="M104 276l6 6l6 -6" class="line"/>` + tap(110, 278) + tap(110, 251, 'b')),
+    a2: () => phone(icon(88, 72, 44) + txt(110, 138, 'Chrome', 13, 'mid strong') + box(28, 168, 164, 52, 14) + txt(38, 197, quoted('a2')[0] || '', 11, 'strong', 100) + g('sw', box(146, 182, 34, 22, 11, 'hi'), g('swOn', box(146, 182, 34, 22, 11, 'ink')), `<circle cx="157" cy="193" r="7.5" class="knob"/>`) + blocks(34, 244, 150, 3) + tap(163, 193)),
+    a4: () => phone(blocks(40, 60, 140, 12) + box(28, 110, 164, 190, 20, 'card') + `<path d="M110 130l20 7v15c0 12-9 20-20 25c-11-5-20-13-20-25v-15zM110 142v14M110 162v2" class="line"/>` + blocks(46, 196, 128, 2) + g('hideA', txt(110, 272, quoted('a4')[0] || '…', 11.5, 'mid under', 120)) + g('showA', box(42, 238, 136, 28, 14, 'ink'), txt(110, 256, quoted('a4')[1] || 'OK', 11, 'mid inv strong', 116)) + tap(110, 270) + tap(110, 251, 'b')),
     a3: () => phone(homeScreen() + g('hideB', box(28, 132, 164, 136, 20, 'card'), icon(88, 148, 44), txt(110, 212, app, 14, 'mid strong'), g('hideA', box(104, 230, 72, 25, 12.5, 'ink'), txt(140, 246, quoted('a3')[0] || 'OK', 11, 'mid inv strong', 62)), g('showA', box(46, 238, 128, 6, 3), g('fillB', box(46, 238, 128, 6, 3, 'ink')))) + g('showB', g('pop', icon(156, 162, 30)), txt(171, 203, app, 7.5, 'mid')) + tap(142, 243)),
     w1: () => desk(pageDesk(txt(60, 110, app, 26, 'big'), blocks(60, 128, 130, 3), g('showA', box(230, 74, 150, 62, 9, 'card'), icon(242, 86, 30), txt(282, 100, `${app}-Setup.exe`, 10.5, 'strong', 90), box(282, 110, 86, 5, 2.5), g('fillB', box(282, 110, 86, 5, 2.5, 'ink'))), `<path d="M352 50v12M347 57l5 5l5 -5M346 66h12" class="line"/>`) + tap(330, 106, 'b')),
     p1: () => desk(pageDesk(box(230, 74, 150, 62, 9, 'card'), icon(242, 86, 30), txt(282, 100, `${app}-Portable.exe`, 10.5, 'strong', 90), blocks(60, 100, 130, 4)) + g('showA', win(70, 44, 280, 170, false, box(84, 70, 60, 130, 7), box(154, 70, 182, 78, 7), blocks(154, 162, 150, 2), txt(245, 116, app, 20, 'mid big'))) + tap(318, 106)),
@@ -51,23 +51,25 @@ const Guide = (() => {
     m3: () => desk(box(12, 8, 396, 14, 0) + g('hideA', icon(185, 96, 52), txt(211, 166, app, 12, 'mid')) + g('showA', win(135, 52, 150, 156, true, icon(190, 76, 40), `<g transform="translate(228 112)"><circle r="10" class="ink"/><path d="M0 -5V1M0 4.5V5" class="line inv"/></g>`, blocks(155, 132, 110, 2), box(155, 178, 110, 20, 6, 'hi'))) + tap(211, 122)),
     m4: () => desk(box(12, 8, 396, 14, 0) + win(50, 34, 320, 200, true, box(62, 60, 84, 164, 7), box(70, 98, 68, 20, 5, 'hi'), txt(76, 111, quoted('m4')[0] || '…', 8.5, 'strong', 58), `<clipPath id="pane"><rect x="156" y="58" width="206" height="168"/></clipPath><g clip-path="url(#pane)">${g('scroll', blocks(166, 70, 170, 7), box(162, 236, 194, 62, 8), icon(172, 248, 28), blocks(208, 250, 60, 2), box(276, 252, 74, 26, 6, 'ink'), txt(313, 269, quoted('m4')[1] || 'OK', 10, 'mid inv strong', 66))}</g>`) + tap(313, 169, 'b')),
   };
-  const STEPS = { iPhone: ['i1', 'i2', 'i3', 'i4'], Android: ['a1', 'a2', 'a4', 'a3'], Windows: ['w1', 'w2', 'w3'], Mac: ['m1', 'm2', 'm3', 'm4'] };
+  const STEPS = { iPhone: ['i1', 'i2', 'i3', 'i4'], Android: ['a1', 'a2', 'a3', 'a4'], Windows: ['w1', 'w2', 'w3'], Mac: ['m1', 'm2', 'm3', 'm4'] };
   const list = () => (sys === 'Windows' && portable ? ['p1', 'w2'] : STEPS[sys]);
-  const buttons = () => $$(`#guide [data-sys=${sys}] button`).filter((b) => !b.parentElement.hidden);
+  const buttons = () => $$(`#guide [data-sys=${sys}] .count button`).filter((b) => !b.parentElement.hidden);
 
   function show(i) {
     const keys = list(); at = (i + keys.length) % keys.length;
     stage.innerHTML = SCENES[keys[at]]();
     stage.firstElementChild.classList.add('tick');
     buttons().forEach((b, n) => { if (n === at) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+    // lange matomas tik vienas žingsnis
+    $('#step').textContent = `${at + 1} / ${keys.length}`; prev.hidden = !at; fwd.textContent = Site.t(at === keys.length - 1 ? 'done' : 'fwd');
+    dialog.dataset.at = at;
   }
   function draw() {
     $$('#guide [data-sys]').forEach((el) => { el.hidden = el.dataset.sys !== sys; });
     $$('#guide [data-only]').forEach((el) => { el.hidden = (el.dataset.only === 'portable') !== portable; });
     const link = SITE.downloads[app.toLowerCase()].web, a = $('#openweb');
     a.textContent = dialog.open ? Site.t('web') : app; a.href = link;
-    const qr = $('#qr'); qr.hidden = Device.name === 'iPhone' || Device.name === 'Android' || !dialog.open && sys !== 'iPhone';
-    qr.firstElementChild.innerHTML = `<path d="${SITE.downloads[app.toLowerCase()].qr}"/>`;
+    $$('#guide [data-for]').forEach((el) => { el.hidden = dialog.open && el.dataset.for !== app; });
     show(0);
   }
   // žingsniai eina patys, kol lankytojas pasirenka vieną iš jų
@@ -81,13 +83,21 @@ const Guide = (() => {
       try { await navigator.clipboard.writeText(url); c.textContent = Site.t('copied'); setTimeout(() => { c.textContent = Site.t('copy'); }, 2200); } catch (err) { prompt('', url); }
     }
   });
-  // paspaudus atsisiuntimą, ta pati instrukcija parodoma lange
-  function open(name, system, isPortable) {
-    sys = system; app = name; portable = isPortable; held = false;
-    $('#next h2').textContent = system === 'iPhone' ? `${name}, iPhone` : Site.t('go');
-    $('#next .slot').append(guide); if (!dialog.open) dialog.showModal(); draw(); dialog.scrollTop = 0;
+  // paspaudus mygtuką, instrukcija atsidaro lange ir eina po vieną žingsnį. „far“ – failas skirtas telefonui, o žiūrima iš kompiuterio
+  const url = (d) => (d.from || SITE.from) + encodeURIComponent(d.file);
+  function open(which, d, far) {
+    sys = d.system; app = which.name; portable = d.note === 'portable'; held = true; file = d.file ? d : null;
+    $('#next h2').textContent = `${app}, ${sys === 'iPhone' ? 'iPhone' : sys}`;
+    dialog.classList.toggle('scan', !!far);
+    const again = $('#again'); again.hidden = !file; again.textContent = Site.t(far ? 'anyway' : 'again');
+    if (file) { again.href = url(d); again.download = d.file; }
+    $('#next .slot').append(guide); if (!dialog.open) dialog.showModal(); draw(); dialog.scrollTop = 0; fwd.focus({ preventScroll: true });
   }
-  dialog.addEventListener('close', () => { home.insertBefore(guide, after); portable = false; sys = Device.pick; draw(); });
+  $('#next .far svg').innerHTML = `<path d="${SITE.qr}"/>`;
+  $('#again').addEventListener('click', () => { dialog.classList.remove('scan'); $('#again').textContent = Site.t('again'); });
+  prev.addEventListener('click', () => { show(at - 1); dialog.scrollTop = 0; });
+  fwd.addEventListener('click', () => { if (at === list().length - 1) dialog.close(); else { show(at + 1); dialog.scrollTop = 0; } });
+  dialog.addEventListener('close', () => { if (dialog.open) return; home.insertBefore(guide, after); portable = false; held = false; app = 'SoundZ'; sys = Device.pick; draw(); });
   dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
   Site.onLanguage(draw);
   return { open, set(system) { sys = system; app = 'SoundZ'; portable = false; held = false; draw(); } };

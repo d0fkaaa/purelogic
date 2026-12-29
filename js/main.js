@@ -48,31 +48,34 @@ const Site = (() => {
   const tag = (name, text, ...inside) => { const el = document.createElement(name); if (text) el.textContent = text; el.append(...inside); return el; };
   const address = (d) => (d.from || SITE.from) + encodeURIComponent(d.file), weight = (d) => `${d.mb}\u00a0MB`;
   const arrow = (d) => { const i = tag('i'); i.className = d; i.setAttribute('aria-hidden', 'true'); return i; };
-  const next = (app, d) => () => { const menu = $('#menu'); if (menu.open) menu.close(); Guide.open(app.name, d.system, d.note === 'portable'); };
+  // telefonui skirtas mygtukas kompiuteryje nieko nesiunčia: parodo kodą, kurį nuskaito telefonas
+  const PHONES = ['iPhone', 'Android'], far = (system) => PHONES.includes(system) && !PHONES.includes(Device.name);
+  const next = (app, d) => (e) => { const menu = $('#menu'); if (menu.open) menu.close(); if (far(d.system) || !d.file) e.preventDefault(); Guide.open(app, d, far(d.system)); };
   function drawFiles(box) {
     const app = SITE.downloads[box.dataset.app], big = box.classList.contains('get'), short = box.classList.contains('short');
-    const system = big ? Device.pick : Device.name || 'Windows', files = SITE.downloadsReady ? app.files.filter((d) => d.system === system && d.note !== 'portable') : [];
+    const system = Device.pick, files = SITE.downloadsReady ? app.files.filter((d) => d.system === system && d.note !== 'portable') : [];
     const quiet = (text, href, fn) => { const a = tag('a', text); a.href = href; if (fn) a.addEventListener('click', fn); return a; };
     const main = tag('a'), others = [];
-    let label, about = system;
+    let label = texts.download, about = system;
     if (files.length) {
       const d = files[0];
-      label = texts.download; about = `${d.system}${d.system === 'Mac' ? ' (M1+)' : ''}, ${weight(d)}`;
+      about = `${d.system}${d.system === 'Mac' ? ' (M1+)' : ''}, ${weight(d)}`;
       main.href = address(d); main.download = d.file; main.addEventListener('click', next(app, d));
       others.push(...files.slice(1).map((e) => { const a = quiet(`${e.system} (Intel), ${weight(e)}`, address(e), next(app, e)); a.download = e.file; return a; }));
       others.push(quiet(texts.web, app.web));
     } else {
       main.href = app.web;                                  // failo šiam įrenginiui nėra – veikia versija naršyklei
       label = system === 'iPhone' ? texts.webI : texts.web;
-      if (system === 'iPhone') { about = 'iPhone, iPad'; main.addEventListener('click', (e) => { e.preventDefault(); next(app, { system })(); }); others.push(quiet(texts.web, app.web)); }
+      if (system === 'iPhone') { about = 'iPhone, iPad'; main.addEventListener('click', next(app, { system })); others.push(quiet(texts.web, app.web)); }
     }
     main.className = 'take'; main.setAttribute('aria-label', `${label}: ${app.name}, ${about}`);
     main.addEventListener('click', () => { const r = main.getBoundingClientRect(); Lights.wave(r.left + r.width / 2, r.top + r.height / 2, 1.2); });
-    const sign = arrow(files.length ? 'down' : system === 'iPhone' ? 'plus' : 'out'), line = tag('p', '', ...others); line.className = 'also';
+    const sign = arrow(files.length ? 'down' : system === 'iPhone' ? 'plus' : 'out'), line = tag('p', '', tag('span', about), ...others); line.className = 'also';
     if (short) { main.append(tag('b', app.name), sign); box.replaceChildren(main); return; }
     main.append(tag('b', label), sign);
-    if (big) { box.replaceChildren(tag('div', '', tag('h3', app.name), tag('small', about)), main, line); return; }
-    line.prepend(tag('span', about)); if (others.length) line.append(quiet(texts.other, '#download'));
+    box.classList.toggle('long', !files.length);
+    if (big) { box.replaceChildren(tag('div', '', tag('h3', app.name), tag('small', texts[app.what])), main, line); return; }
+    if (others.length) line.append(quiet(texts.other, '#download'));
     box.replaceChildren(main, line);
   }
   // visi failai vienoje vietoje, su kodais patikrai
@@ -89,17 +92,19 @@ const Site = (() => {
   $('#year').textContent = Math.max(2026, new Date().getFullYear());
   select.addEventListener('change', () => { setLanguage(select.value); store.set('lang', select.value); });
 
-  // įrenginio pasirinkimas skyriuje „Atsisiųsti“
-  $('#phoneqr svg').innerHTML = `<path d="${SITE.qr}"/>`;
-  $('#devs').replaceChildren(...Device.SYSTEMS.map((s) => { const b = tag('button', s === 'iPhone' ? 'iPhone, iPad' : s); b.type = 'button'; b.dataset.dev = s; b.addEventListener('click', () => Device.set(s)); return b; }));
+  // įrenginio pasirinkimas pirmame ekrane ir prie diegimo instrukcijos
+  $$('.devs').forEach((box) => box.replaceChildren(...Device.SYSTEMS.map((s) => { const b = tag('button', s === 'iPhone' ? 'iPhone, iPad' : s); b.type = 'button'; b.dataset.dev = s; b.addEventListener('click', () => Device.set(s)); return b; })));
   Device.onPick((s) => {
-    $$('#devs button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.dev === s)));
-    // telefonui skirtą failą iš kompiuterio patogiau atsidaryti pačiame telefone
-    $('#phoneqr').hidden = !['iPhone', 'Android'].includes(s) || ['iPhone', 'Android'].includes(Device.name);
-    if (!root.classList.contains('wait')) $$('.get[data-app]').forEach(drawFiles);
+    $$('.devs button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.dev === s)));
+    if (!root.classList.contains('wait')) $$('[data-app]').forEach(drawFiles);
   });
 
-  setLanguage(store.get('lang') || 'en');                  // pirmą kartą visada angliškai
+  // pirmą kartą visada angliškai, bet lankytojo kalba pasiūloma pirmame ekrane
+  const own = (navigator.languages || [navigator.language]).map((l) => String(l).toLowerCase().split('-')[0].replace(/^n[bn]$/, 'no')).find((l) => l !== 'en' && LANGUAGES[l]), mine = $('#mine');
+  if (own && READ[own] && !store.get('lang')) { mine.textContent = READ[own]; mine.lang = own; mine.hidden = false; }
+  mine.addEventListener('click', () => { select.value = own; select.dispatchEvent(new Event('change')); });
+  listeners.push(() => { if (asked !== 'en') mine.hidden = true; });
+  setLanguage(store.get('lang') || 'en');
   return { t: (k) => texts[k], onLanguage: (fn) => { listeners.push(fn); fn(); } };
 })();
 
@@ -127,7 +132,7 @@ const Stage = (() => {
 
 // Telefone figūra stovi virš teksto. Kai sąrašas pakyla iki vidurio, siena pritemsta, kad netrukdytų skaityti
 const pose = (el) => {
-  const list = innerWidth < 900 && el.querySelector('.get, .folds');
+  const list = innerWidth < 900 && el.querySelector('.folds');
   return list && list.getBoundingClientRect().top < innerHeight / 2 ? 'read' : el.dataset.lights;
 };
 const centre = new IntersectionObserver((entries) => {
@@ -141,10 +146,10 @@ const over = new IntersectionObserver((entries) => {
   const scene = entries[entries.length - 1].target.closest('[data-lights]'), r = scene.getBoundingClientRect(), mid = innerHeight / 2;
   if (r.top < mid && r.bottom > mid) Stage.set(pose(scene));
 }, { rootMargin: '-50% 0px -50% 0px' });
-$$('.get, .folds').forEach((el) => over.observe(el));
+$$('.scene .folds').forEach((el) => over.observe(el));
 
-const rise = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); rise.unobserve(e.target); } }), { threshold: 0.12 });
-$$('.lead, .mood, .head, .big, .else, .text .files, .text .note, .shot figcaption, .sheet > h3, .sheet .list li, .sheet .count li, .get, .install h2, .guide, .folds').forEach((el) => { el.classList.add('rise'); rise.observe(el); });
+const rise = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); rise.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+$$('.lead, .mood, .head, .big, .text .files, .text .note, .shot figcaption, .install h2, .guide, .folds').forEach((el) => { el.classList.add('rise'); rise.observe(el); });
 
 // ---------- spalvos: iš pradžių juodai balta, spalvas įjungia lankytojas ----------
 const Colour = (() => {
