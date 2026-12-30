@@ -1,6 +1,74 @@
 {
   "soundz": {
-    "android": { "v": "2.0", "big": true, "at": "2026-12-29", "url": "https://purelogic.fun/#download", "text": "Telefonas ir kompiuteris valdo vienas kitą, originalai paieškoje viršuje, Android Auto panašesnis į telefoną." },
-    "windows": { "v": "2.0.0", "big": true, "at": "2026-12-29", "url": "https://purelogic.fun/#download", "text": "Telefonas ir kompiuteris valdo vienas kitą, originalai paieškoje viršuje." }
+    "android": {
+      "v": "2.1",
+      "big": true,
+      "at": "2026-12-30",
+      "url": "https://purelogic.fun/#download",
+      "text": "Visi „Spotify“ grojaraščiai persikelia iš karto, naujos temos, metų „SoundZ Wrapped“, prisijungimas su Google.",
+      "en": "All Spotify playlists move over at once, new themes, SoundZ Wrapped for the year and signing in with Google.",
+      "apk": {
+        "url": "https://github.com/d0fkaaa/purelogic/releases/download/soundz-2.1/SoundZ-2.1.apk",
+        "sha256": "07a86b19d315b097c77b920f3795e93ba267b4adbf021cbd871545b13225da3d",
+        "size": 18106769,
+        "sig": "ZYGaCXh4HABVcVlv5WoM/Ggp7RV6EA9teRILtFBCUQqwq7/nxfR4MifDYZVFNYDLAgG9EtPGSPbmiHCuFbDJAA=="
+      }
+    },
+    "windows": {
+      "v": "2.1.0",
+      "big": true,
+      "at": "2026-12-30",
+      "url": "https://purelogic.fun/#download",
+      "text": "Visi „Spotify“ grojaraščiai persikelia iš karto, naujos temos, metų „SoundZ Wrapped“, prisijungimas su Google.",
+      "en": "All Spotify playlists move over at once, new themes, SoundZ Wrapped for the year and signing in with Google.",
+      "setup": {
+        "url": "https://github.com/d0fkaaa/purelogic/releases/download/soundz-2.1/SoundZ-Setup-2.1.exe",
+        "sha256": "68ff965111b5d3c461350fcf209dcb4c5e9025819f6ba38661cff8d2ae1cf053",
+        "size": 77440032,
+        "sig": "UWTZAfMflm+CupeWvQJB7vIBihWBXO3vwcw6NDVG8tebxc6imY20i0ffkp24Di7XSqqZIxtwM8cFCsF4PzorAA=="
+      },
+      "portable": {
+        "url": "https://github.com/d0fkaaa/purelogic/releases/download/soundz-2.1/SoundZ-Portable-2.1.exe",
+        "sha256": "351e7bf52751e932d85218c307a63c96670d7a9538d0717fe9585d961370ad2f",
+        "size": 77219492,
+        "sig": "NxUWRYUZ3vFpcoVWPoYo4l4QuDEvZtYCW33ieN4smVURzNbAKQvE+FLBwo1q1fAiwH8j0j0+4IazNti+ijVKDQ=="
+      }
+    }
+  },
+  "lumiqo": {
+    "android": {
+      "v": "2.1",
+      "big": true,
+      "at": "2026-12-30",
+      "url": "https://purelogic.fun/#download",
+      "text": "Šviesos užgęsta, kai išeini iš namų, rutinose atsirado „Kitaip“, o valdymas daug paprastesnis.",
+      "en": "Lights turn off when you leave home, routines have “Otherwise” and everything is much simpler.",
+      "apk": {
+        "url": "https://github.com/d0fkaaa/purelogic/releases/download/lumiqo-2.1/Lumiqo-2.1.apk",
+        "sha256": "f26b9fa869088f1321b97a8e4684fce1c46371ed842855ff3a8692f1dc3a90f8",
+        "size": 17374523,
+        "sig": "J43ePGjn8JrvWETRakyw6p5U/+sHd9XF+araTmfbSNVwHZxR0tK4WH5ydkUkOrjbUjoY7at7oSw4GpJCMD5tCA=="
+      }
+    },
+    "windows": {
+      "v": "2.1.0",
+      "big": true,
+      "at": "2026-12-30",
+      "url": "https://purelogic.fun/#download",
+      "text": "Šviesos užgęsta, kai išeini iš namų, rutinose atsirado „Kitaip“, o valdymas daug paprastesnis.",
+      "en": "Lights turn off when you leave home, routines have “Otherwise” and everything is much simpler.",
+      "setup": {
+        "url": "https://github.com/d0fkaaa/purelogic/releases/download/lumiqo-2.1/Lumiqo-Setup-2.1.exe",
+        "sha256": "2f32c8dae088160a873a2b62d6c765750b93d36f77e8c093b89edf0d6365495f",
+        "size": 74797762,
+        "sig": "LaoyGyS7xdgHyTbY1gpBXNQnNGMWqtWhDLw0LXGkVHtDTuGWpNmwjx3zY2u9WufzPtv5+Oo09Wf3txSSxQOjAA=="
+      },
+      "portable": {
+        "url": "https://github.com/d0fkaaa/purelogic/releases/download/lumiqo-2.1/Lumiqo-Portable-2.1.exe",
+        "sha256": "9aa0d5ab9de79e5b38463e946aed9830c60b84981e88659c58a425138b676007",
+        "size": 74578332,
+        "sig": "EkcFRlnHuwcs84aC/YUrgV4tmloac/Q9wfd8PpoHB1Xx1gk0PfJzDLEsQShzYaDgASIxA0sUbRG/nV8Z7gahAw=="
+      }
+    }
   }
 }

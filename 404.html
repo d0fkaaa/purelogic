@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="wall">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,7 +15,7 @@
 main { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 22px; padding: 24px 24px 12vh; text-align: center; }
 h1 { position: relative; isolation: isolate; font-size: clamp(22px, 2.6vw, 36px); }
 h1::before { content: ""; position: absolute; z-index: -1; inset: -40px -90px; background: radial-gradient(closest-side, var(--bg) 55%, transparent); }
-main a { padding: 13px 30px; border-radius: 99px; background: var(--text); color: var(--bg); text-decoration: none; font-weight: 600; }
+main a { position: relative; padding: 13px 30px; border-radius: 99px; background: var(--text); color: var(--bg); text-decoration: none; font-weight: 600; }
 </style>
 </head>
 <body>
@@ -31,12 +31,11 @@ main a { padding: 13px 30px; border-radius: 99px; background: var(--text); color
 // Pasiklydai? Vadinasi, radai vieną paslaptį.
 try {
   if (localStorage.getItem('day') === '1') { document.documentElement.classList.add('day'); Lights.day(true); }
-  const fx = localStorage.getItem('fx');
-  Lights.setFx(localStorage.getItem('colour') === '1' ? (fx in Lights.PALETTES ? fx : 'aurora') : 'mono');
+  Lights.setFx(localStorage.getItem('gold') === '1' ? 'gold' : 'mono');
   const had = (localStorage.getItem('secrets') || '').split(',').filter(Boolean);
   if (!had.includes('lost')) localStorage.setItem('secrets', had.concat('lost').join(','));
 } catch (e) { Lights.setFx('mono'); }
-Lights.ambient('rain');
+Lights.awake(true); Lights.show('word', undefined, 1.2); Lights.ambient('rain');
 addEventListener('pointermove', (e) => Lights.hand(e.clientX, e.clientY, true));
 addEventListener('pointerdown', (e) => Lights.blast(e.clientX, e.clientY));
 </script>

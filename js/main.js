@@ -1,5 +1,5 @@
 // ============================================================================
-// Kalbos, atsisiuntimas, meniu, spalvos ir slinkimo efektai
+// Kalbos, atsisiuntimas, meniu, paspaudžiami pavyzdžiai ir lempučių sienos valdymas
 // ============================================================================
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
@@ -11,7 +11,7 @@ const root = document.documentElement;
 
 // ---------- įrenginys: iš kur žiūrima svetainė ----------
 const Device = (() => {
-  const ua = navigator.userAgent, SYSTEMS = ['iPhone', 'Android', 'Windows', 'Mac'], listeners = [];
+  const ua = navigator.userAgent, SYSTEMS = ['iPhone', 'Android', 'Windows', 'Mac', 'Web'], listeners = [];
   const name = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? 'iPhone' : /Android/.test(ua) ? 'Android' : /Macintosh/.test(ua) ? 'Mac' : /Windows/.test(ua) ? 'Windows' : '';
   let pick = name || 'Windows';
   return { SYSTEMS, name, get pick() { return pick; }, set(s) { pick = s; listeners.forEach((fn) => fn(s)); }, onPick(fn) { listeners.push(fn); fn(pick); } };
@@ -29,7 +29,7 @@ const Site = (() => {
 
   async function setLanguage(code) {
     if (!LANGUAGES[code]) code = 'en';
-    asked = code; select.value = code;
+    asked = code; select.value = code; $('#code').textContent = code.toUpperCase();
     if (code !== 'en') await loadLanguage(code);
     if (asked !== code) return;                            // kol krovėsi, pasirinko kitą
     texts = { ...english, ...TEXTS[code] };
@@ -39,44 +39,35 @@ const Site = (() => {
     $$('[data-app]').forEach(drawFiles); drawAll();
     Lights.side(root.dir === 'rtl' ? -1 : 1);
     root.classList.remove('wait');
-    if (Lights.shape === 'word') Lights.redraw();           // teksto aukštis pasikeitė
     listeners.forEach((fn) => fn());
   }
 
-  // Kiekvienai programėlei – vienas mygtukas su failu tam įrenginiui, kuriuo žiūrima (skyriuje „Atsisiųsti“ galima pasirinkti kitą).
-  // Visi kiti failai guli sąraše skyriaus apačioje.
+  // Kiekvienai programėlei – viena kortelė su vienu mygtuku tam įrenginiui, kuris pasirinktas (iš pradžių – tas, kuriuo žiūrima).
   const tag = (name, text, ...inside) => { const el = document.createElement(name); if (text) el.textContent = text; el.append(...inside); return el; };
   const address = (d) => (d.from || SITE.from) + encodeURIComponent(d.file), weight = (d) => `${d.mb}\u00a0MB`;
-  const arrow = (d) => { const i = tag('i'); i.className = d; i.setAttribute('aria-hidden', 'true'); return i; };
   // telefonui skirtas mygtukas kompiuteryje nieko nesiunčia: parodo kodą, kurį nuskaito telefonas
   const PHONES = ['iPhone', 'Android'], far = (system) => PHONES.includes(system) && !PHONES.includes(Device.name);
-  const next = (app, d) => (e) => { const menu = $('#menu'); if (menu.open) menu.close(); if (far(d.system) || !d.file) e.preventDefault(); Guide.open(app, d, far(d.system)); };
+  const next = (app, d) => (e) => { if (far(d.system) || !d.file) e.preventDefault(); Guide.open(app, d, far(d.system)); };
   function drawFiles(box) {
-    const app = SITE.downloads[box.dataset.app], big = box.classList.contains('get'), short = box.classList.contains('short');
-    const system = Device.pick, files = SITE.downloadsReady ? app.files.filter((d) => d.system === system && d.note !== 'portable') : [];
+    const app = SITE.downloads[box.dataset.app], system = Device.pick, files = SITE.downloadsReady ? app.files.filter((d) => d.system === system && d.note !== 'portable') : [];
     const quiet = (text, href, fn) => { const a = tag('a', text); a.href = href; if (fn) a.addEventListener('click', fn); return a; };
     const main = tag('a'), others = [];
-    let label = texts.download, about = system;
+    let label = texts.tryW, about = app.web.replace(/^/, 'purelogic.fun/').replace(/\/$/, '');
     if (files.length) {
       const d = files[0];
-      about = `${d.system}${d.system === 'Mac' ? ' (M1+)' : ''}, ${weight(d)}`;
+      label = texts.download; about = `${d.system}${d.system === 'Mac' ? ' (M1+)' : ''}, ${weight(d)}`;
       main.href = address(d); main.download = d.file; main.addEventListener('click', next(app, d));
-      others.push(...files.slice(1).map((e) => { const a = quiet(`${e.system} (Intel), ${weight(e)}`, address(e), next(app, e)); a.download = e.file; return a; }));
-      others.push(quiet(texts.web, app.web));
+      others.push(...files.slice(1).map((e) => { const a = quiet(`${e.system} (Intel), ${weight(e)}`, address(e), next(app, e)); a.download = e.file; return a; }), quiet(texts.tryW, app.web));
     } else {
       main.href = app.web;                                  // failo šiam įrenginiui nėra – veikia versija naršyklei
-      label = system === 'iPhone' ? texts.webI : texts.web;
-      if (system === 'iPhone') { about = 'iPhone, iPad'; main.addEventListener('click', next(app, { system })); others.push(quiet(texts.web, app.web)); }
+      if (system === 'iPhone') { if (far(system)) main.addEventListener('click', next(app, { system })); others.push(quiet(texts.webI, app.web, next(app, { system }))); }
     }
-    main.className = 'take'; main.setAttribute('aria-label', `${label}: ${app.name}, ${about}`);
-    main.addEventListener('click', () => { const r = main.getBoundingClientRect(); Lights.wave(r.left + r.width / 2, r.top + r.height / 2, 1.2); });
-    const sign = arrow(files.length ? 'down' : system === 'iPhone' ? 'plus' : 'out'), line = tag('p', '', tag('span', about), ...others); line.className = 'also';
-    if (short) { main.append(tag('b', app.name), sign); box.replaceChildren(main); return; }
-    main.append(tag('b', label), sign);
-    box.classList.toggle('long', !files.length);
-    if (big) { box.replaceChildren(tag('div', '', tag('h3', app.name), tag('small', texts[app.what])), main, line); return; }
-    if (others.length) line.append(quiet(texts.other, '#download'));
-    box.replaceChildren(main, line);
+    main.className = 'go'; main.setAttribute('aria-label', `${label}: ${app.name}, ${about}`);
+    const sign = tag('i'); sign.className = files.length ? 'down' : 'out'; sign.setAttribute('aria-hidden', 'true');
+    main.append(tag('span', label), sign);
+    const line = tag('p', '', tag('span', about), ...others), pic = new Image(); line.className = 'also';
+    const phone = PHONES.includes(system); pic.src = `img/${app.name.toLowerCase()}-${phone ? (app.name === 'SoundZ' ? 'phone' : 'tree') : app.name === 'SoundZ' ? '1' : 'pc'}.webp`; pic.alt = ''; pic.className = phone ? 'phone' : 'screenshot';
+    box.replaceChildren(tag('div', '', tag('h3', app.name), tag('p', texts[app.what]), main, line), pic);
   }
   // visi failai vienoje vietoje, su kodais patikrai
   function drawAll() {
@@ -92,94 +83,70 @@ const Site = (() => {
   $('#year').textContent = Math.max(2026, new Date().getFullYear());
   select.addEventListener('change', () => { setLanguage(select.value); store.set('lang', select.value); });
 
-  // įrenginio pasirinkimas pirmame ekrane ir prie diegimo instrukcijos
-  $$('.devs').forEach((box) => box.replaceChildren(...Device.SYSTEMS.map((s) => { const b = tag('button', s === 'iPhone' ? 'iPhone, iPad' : s); b.type = 'button'; b.dataset.dev = s; b.addEventListener('click', () => Device.set(s)); return b; })));
+  // įrenginio pasirinkimas: savasis jau paspaustas, kitą galima paspausti
+  const which = () => { $('#which').textContent = texts[Device.name && Device.pick === Device.name ? 'devMine' : 'dev']; $('#devs [data-dev=Web]').textContent = texts.webC; };
+  $('#devs').replaceChildren(...Device.SYSTEMS.map((s) => { const b = tag('button', s === 'iPhone' ? 'iPhone, iPad' : s); b.type = 'button'; b.dataset.dev = s; b.addEventListener('click', () => Device.set(s)); return b; }));
   Device.onPick((s) => {
-    $$('.devs button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.dev === s)));
-    if (!root.classList.contains('wait')) $$('[data-app]').forEach(drawFiles);
+    $$('#devs button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.dev === s)));
+    $('#install').hidden = s === 'Web';                     // naršyklėje nieko diegti nereikia
+    if (!root.classList.contains('wait')) { $$('[data-app]').forEach(drawFiles); which(); }
   });
+  listeners.push(which);
 
-  // pirmą kartą visada angliškai, bet lankytojo kalba pasiūloma pirmame ekrane
+  // pirmą kartą visada angliškai, bet lankytojo kalba pasiūloma juostoje pačiame viršuje
   const own = (navigator.languages || [navigator.language]).map((l) => String(l).toLowerCase().split('-')[0].replace(/^n[bn]$/, 'no')).find((l) => l !== 'en' && LANGUAGES[l]), mine = $('#mine');
-  if (own && READ[own] && !store.get('lang')) { mine.textContent = READ[own]; mine.lang = own; mine.hidden = false; }
+  if (own && READ[own] && !store.get('lang')) { mine.textContent = READ[own]; mine.lang = own; mine.hidden = false; root.classList.add('offer'); }
   mine.addEventListener('click', () => { select.value = own; select.dispatchEvent(new Event('change')); });
-  listeners.push(() => { if (asked !== 'en') mine.hidden = true; });
+  listeners.push(() => { if (asked !== 'en') { mine.hidden = true; root.classList.remove('offer'); } });
   setLanguage(store.get('lang') || 'en');
   return { t: (k) => texts[k], onLanguage: (fn) => { listeners.push(fn); fn(); } };
 })();
 
-// ---------- scena: ką dabar rodo lemputės ----------
+// ---------- lempučių siena: paprastai jos nėra, ją parodo tik paslaptys ir meniu ----------
 const Stage = (() => {
-  const MODES = ['quiet', 'sleep', 'play', 'menu'];
-  let base = 'word', busy = false, timer = 0;
-  return {
+  const MODES = ['quiet', 'sleep', 'play', 'menu'], plain = $('#plain');
+  let busy = false, timer = 0, off = 0;
+  const api = {
     get busy() { return busy; },
-    set(name) { base = name; if (!busy) Lights.show(name); },
-    // Laikinai parodo ką nors kita, o tada grįžta prie puslapio
+    // Puslapis pritemsta, o lemputės parodo figūrą arba žodį; hold – po kiek sekundžių puslapis grįžta (0 – pats negrįžta)
     play(name, arg, { hold = 3.5, dur = 1.1, mode = 'quiet' } = {}) {
-      clearTimeout(timer); busy = true;
-      document.body.classList.remove(...MODES); document.body.classList.add(mode);
-      Lights.show(name, arg, dur);
-      if (hold) timer = setTimeout(this.release, hold * 1000 + dur * 1000);
+      clearTimeout(timer); clearTimeout(off); busy = true;
+      root.classList.add('wall'); document.body.classList.remove(...MODES); document.body.classList.add(mode);
+      Lights.awake(true); Lights.show(name, arg, dur);
+      plain.textContent = name === 'say' ? arg : name === 'word' ? SITE.studio : '';      // kai naršyklė nemoka WebGL
+      if (hold) timer = setTimeout(api.release, (hold + dur) * 1000);
     },
     release() {
       clearTimeout(timer); if (!busy) return;
-      busy = false; document.body.classList.remove(...MODES);
-      Lights.show(base);
+      busy = false; document.body.classList.remove(...MODES); root.classList.remove('wall');
+      off = setTimeout(() => Lights.awake(false), 700);
     },
+    // efektams be figūros: kritimui, bangoms, sprogimui
+    wall(hold) { if (busy) return; api.play('word', undefined, { hold, dur: 0.7 }); },
   };
+  return api;
 })();
 
-// Telefone figūra stovi virš teksto. Kai sąrašas pakyla iki vidurio, siena pritemsta, kad netrukdytų skaityti
-const pose = (el) => {
-  const list = innerWidth < 900 && el.querySelector('.folds');
-  return list && list.getBoundingClientRect().top < innerHeight / 2 ? 'read' : el.dataset.lights;
-};
-const centre = new IntersectionObserver((entries) => {
-  for (const e of entries) {
-    if (e.target.tagName === 'LI') e.target.classList.toggle('on', e.isIntersecting);
-    if (e.isIntersecting) Stage.set(pose(e.target));
-  }
-}, { rootMargin: '-50% 0px -50% 0px' });
-$$('[data-lights]').forEach((el) => centre.observe(el));
-const over = new IntersectionObserver((entries) => {
-  const scene = entries[entries.length - 1].target.closest('[data-lights]'), r = scene.getBoundingClientRect(), mid = innerHeight / 2;
-  if (r.top < mid && r.bottom > mid) Stage.set(pose(scene));
-}, { rootMargin: '-50% 0px -50% 0px' });
-$$('.scene .folds').forEach((el) => over.observe(el));
-
 const rise = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); rise.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
-$$('.lead, .mood, .head, .big, .text .files, .text .note, .shot figcaption, .install h2, .guide, .folds').forEach((el) => { el.classList.add('rise'); rise.observe(el); });
+$$('.pad > .head, .pad > .big, .devs, .get, .tile, .intro > *, .paint > *, .facts li, .ruler > *, .show.wide').forEach((el) => { el.classList.add('rise'); rise.observe(el); });
 
-// ---------- spalvos: iš pradžių juodai balta, spalvas įjungia lankytojas ----------
+// ---------- lempučių spalvos: visada baltos, tik diskotekoje įvairios, o radus visas paslaptis – auksinės ----------
 const Colour = (() => {
-  let on = store.get('colour') === '1', fx = Lights.PALETTES[store.get('fx')] && store.get('fx') !== 'mono' ? store.get('fx') : 'aurora';
-  const draw = () => {
-    root.classList.toggle('colour', on); $('#fx').hidden = !on;
-    Lights.setFx(on ? fx : 'mono');
-    $$('[data-switch=colour]').forEach((b) => b.setAttribute('aria-checked', String(on)));
-    $$('#fx button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.fx === fx)));
-  };
-  const api = {
-    get state() { return { on, fx }; },
-    // save = false: tik laikinai (pavyzdžiui, diskotekai)
-    set(next, save = true) { ({ on = on, fx = fx } = next); if (save) { store.set('colour', on ? '1' : ''); store.set('fx', fx); } draw(); },
-  };
-  $$('#fx button').forEach((b) => {
-    const [c1, c2] = Lights.PALETTES[b.dataset.fx].css;
-    b.querySelector('i').style.background = `linear-gradient(135deg, ${c1} 35%, ${c2} 65%)`;
-    b.addEventListener('click', () => { api.set({ fx: b.dataset.fx }); const r = b.getBoundingClientRect(); Lights.wave(r.left + 22, r.top + 22, 1.1); });
-  });
-  $$('[data-switch=colour]').forEach((b) => b.addEventListener('click', () => { api.set({ on: !on }); const r = b.getBoundingClientRect(); Lights.wave(r.left + r.width / 2, r.top + r.height / 2, 1.3); }));
+  let on = store.get('gold') === '1', fx = 'gold';
+  const draw = () => { root.classList.toggle('colour', on); Lights.setFx(on ? fx : 'mono'); };
   draw();
-  return api;
+  return {
+    get state() { return { on, fx }; },
+    set(next) { ({ on = on, fx = fx } = next); draw(); },
+    keep() { store.set('gold', '1'); this.set({ on: true, fx: 'gold' }); },
+  };
 })();
 
 // ---------- diena ir naktis ----------
 const Day = (() => {
   const paint = (on) => {
-    root.classList.toggle('day', on); Lights.day(on);
-    $('meta[name=theme-color]').content = on ? '#f2f2f2' : '#070707';
+    root.classList.toggle('day', on); Lights.day(on); dispatchEvent(new Event('day'));
+    $('meta[name=theme-color]').content = on ? '#ffffff' : '#070707';
     $$('[data-switch=day]').forEach((b) => b.setAttribute('aria-checked', String(on)));
   };
   if (store.get('day') === '1') paint(true);
@@ -197,20 +164,44 @@ const Day = (() => {
   return { flip };
 })();
 
+// ---------- atsisiųsti: nuoroda į skyrių atidaro ir diegimo instrukciją ----------
+{
+  const open = () => { if (location.hash === '#install') $('#install').open = true; };
+  open(); addEventListener('hashchange', open);
+}
+
+// ---------- paveikslėlio pakeitimas: naujas išryškėja ant seno ----------
+const swap = async (box, src) => {
+  if (box.dataset.src === src) return;
+  box.dataset.src = src;
+  const old = box.querySelector('img'), img = old.cloneNode(); img.loading = 'eager'; img.src = src;
+  try { await img.decode(); } catch (e) { return; }
+  if (box.dataset.src !== src) return;                      // kol krovėsi, paspaudė kitą
+  img.classList.add('fresh'); box.append(img);
+  setTimeout(() => { while (box.children.length > 1) box.firstElementChild.remove(); box.firstElementChild.classList.remove('fresh'); }, 450);
+};
+
+// ---------- „Nudažyk visą grotuvą“ ----------
+$('#paints').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  $$('#paints button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  swap($('#show'), `img/soundz-${b.dataset.pic}.webp`);
+});
+
+// ---------- „Kartu dar geriau“: paspaudus groti, plytelė šviečia pagal muziką ----------
+$('#jam').addEventListener('click', () => { const on = $('#duo').classList.toggle('on'); $('#jam').setAttribute('aria-pressed', String(on)); });
+$('#week').children[(new Date().getDay() + 6) % 7].className = 'on';
+
 // ---------- „jei, tada, kitaip“: paspausk, kas vyksta namuose, ir pažiūrėk, ką padarys šviesos ----------
 {
-  const box = $('#rule'), chips = $$('#rule [data-do]'), then = $('#then');
+  const chips = $$('#rule [data-do]'), then = $('#then');
   let on = null;
   const draw = () => {
     chips.forEach((b) => b.setAttribute('aria-pressed', String(b === on)));
     then.textContent = on ? Site.t(on.dataset.then) : '…';
     $$('#rule [data-way]').forEach((el) => el.classList.toggle('on', (el.dataset.way === 'then') === !!on));
   };
-  chips.forEach((b) => b.addEventListener('click', () => {
-    on = b === on ? null : b; draw();
-    box.dataset.lights = on ? b.dataset.do : 'tree'; Stage.set(box.dataset.lights);     // sąlyga negalioja – įprastas efektas
-    const r = b.getBoundingClientRect(); Lights.wave(r.left + r.width / 2, r.top + r.height / 2, 0.7);
-  }));
+  chips.forEach((b) => b.addEventListener('click', () => { on = b === on ? null : b; draw(); swap($('#screen'), `img/lumiqo-${on ? b.dataset.do : 'tree'}.webp`); }));   // sąlyga negalioja – įprastas efektas
   Site.onLanguage(draw);
 }
 
@@ -226,7 +217,6 @@ const Day = (() => {
   };
   $$('[data-cup]').forEach((b) => b.addEventListener('click', () => {
     at = Math.min(info.packs.length - 1, Math.max(0, at + Number(b.dataset.cup))); draw();
-    const r = b.getBoundingClientRect(); Lights.wave(r.left + r.width / 2, r.top + r.height / 2, 0.5);
   }));
   Site.onLanguage(draw);
   fetch('kava/kava.json').then((r) => r.json()).then((o) => {
@@ -248,22 +238,10 @@ const Day = (() => {
   menu.addEventListener('close', () => { if (document.body.classList.contains('menu')) Stage.release(); });
 }
 
-// ---------- slinkimas ----------
+// ---------- slinkimas: juosta viršuje pasislepia einant žemyn ----------
 {
-  const top = $('.top'), scrolled = [...$$('.tilt'), $('.phones')];
-  let before = 0, due = false;
-  const update = () => {
-    due = false;
-    const y = scrollY, h = innerHeight;
-    if (Math.abs(y - before) > 6) { top.classList.toggle('up', y > before && y > 120); before = y; }
-    if (Lights.calm.matches) return;
-    for (const el of scrolled) {
-      const r = el.parentElement.getBoundingClientRect(), box = el.classList.contains('phones') ? el.getBoundingClientRect() : r;
-      el.style.setProperty('--in', Math.min(1, Math.max(0, (box.top - h * 0.12) / (h * 0.8))).toFixed(3));
-    }
-  };
-  addEventListener('scroll', () => { if (!due) { due = true; requestAnimationFrame(update); } }, { passive: true });
-  update();
+  let before = 0;
+  addEventListener('scroll', () => { const y = scrollY; if (Math.abs(y - before) > 6) { $('.top').classList.toggle('up', y > before && y > 120); before = y; } }, { passive: true });
 }
 
 // ---------- pelė ir prisilietimai ----------
@@ -280,30 +258,3 @@ addEventListener('pointerdown', (e) => {
 }, { passive: true });
 for (const type of ['pointerup', 'pointercancel']) addEventListener(type, (e) => { if (e.pointerType !== 'mouse') { mouse.on = false; Lights.hand(e.clientX, e.clientY, false); } }, { passive: true });
 root.addEventListener('pointerleave', () => { mouse.on = false; Lights.hand(mouse.x, mouse.y, false); });
-
-for (const tilt of $$('.tilt')) {
-  tilt.addEventListener('pointermove', (e) => {
-    if (e.pointerType !== 'mouse' || Lights.calm.matches) return;
-    const r = tilt.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height, s = tilt.style;
-    s.setProperty('--ry', ((x - 0.5) * 7).toFixed(2)); s.setProperty('--rx', ((0.5 - y) * 6).toFixed(2));
-    s.setProperty('--gx', x * 100 + '%'); s.setProperty('--gy', y * 100 + '%'); s.setProperty('--shine', 1);
-  });
-  tilt.addEventListener('pointerleave', () => ['--rx', '--ry', '--shine'].forEach((k) => tilt.style.removeProperty(k)));
-}
-
-// ---------- programėlių pavadinimai: raidės storėja prie pelės ----------
-const letters = $$('.name').flatMap((h) => {
-  const word = h.textContent;
-  h.setAttribute('aria-label', word);
-  h.replaceChildren(...[...word].map((c) => { const s = document.createElement('span'); s.textContent = c; s.setAttribute('aria-hidden', 'true'); return s; }));
-  return [...h.children].map((el) => ({ el, w: 420 }));
-});
-Lights.each((soft) => {
-  for (const l of letters) {
-    const r = l.el.parentElement.getBoundingClientRect();
-    if (r.bottom < 0 || r.top > innerHeight) continue;
-    const b = l.el.getBoundingClientRect(), d = Math.hypot(mouse.x - b.left - b.width / 2, mouse.y - b.top - b.height / 2);
-    l.w += (420 + (mouse.on ? Math.max(0, 1 - d / 300) ** 1.5 * 480 : 0) - l.w) * soft(0.14);
-    l.el.style.setProperty('--w', l.w.toFixed(0));
-  }
-});

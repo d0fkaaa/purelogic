@@ -17,7 +17,7 @@
     row.setAttribute('aria-label', `${Site.t('secrets')}: ${tally()}`);
     $('#count').textContent = toast.querySelector('b').textContent = tally();
     $('#list').replaceChildren(...IDS.map((id) => { const li = document.createElement('li'); li.textContent = hint(id); li.classList.toggle('lit', found.has(id)); return li; }));
-    $('#won').hidden = $('[data-fx=gold]').hidden = found.size < IDS.length;
+    $('#won').hidden = found.size < IDS.length;
     input.placeholder = Site.t('typeHere');
     $('#bulb').setAttribute('aria-label', hint('bulb')); $('#cord').setAttribute('aria-label', hint('cord'));
   }
@@ -38,14 +38,14 @@
   const fireworks = (n, gentle) => { for (let i = 0; i < n; i++) setTimeout(() => { const x = innerWidth * (0.15 + Math.random() * 0.7), y = innerHeight * (0.15 + Math.random() * 0.5); gentle || i % 3 ? Lights.wave(x, y, 1.6) : Lights.blast(x, y); }, i * 420); };
   function finale() {
     if (box.open) box.close();
-    Colour.set({ on: true, fx: 'gold' }); Stage.play('star', undefined, { hold: 9 }); fireworks(16, true);
+    Colour.keep(); Stage.play('star', undefined, { hold: 9 }); fireworks(16, true);
   }
 
   // ---------- 1. atsilaisvinusi lemputė ----------
   const bulb = $('#bulb');
   const screw = () => bulb.classList.add('fixed');
   if (found.has('bulb')) screw();
-  bulb.addEventListener('click', () => { screw(); const r = bulb.getBoundingClientRect(); Lights.wave(r.left + 22, r.top + 22, 1.6); find('bulb'); });
+  bulb.addEventListener('click', () => { screw(); const r = bulb.getBoundingClientRect(); Strand.wave(r.left + 22); find('bulb'); });
 
   // ---------- 2. bet koks žodis ----------
   let typed = '', typeTimer = 0;
@@ -66,7 +66,7 @@
     [list('lumiqo'), () => { Stage.play('tree', undefined, { hold: 8 }); fireworks(4, true); }],
     [list('dark tamsa'), () => blackout()],
     [list('light sviesa day diena'), () => Day.flip(...mid())],
-    [list('boom firework fireworks fejerverkas'), () => fireworks(9)],
+    [list('boom firework fireworks fejerverkas'), () => { Stage.wall(6); fireworks(9); }],
   ];
   function cast(text) {
     const word = plain(text), digits = word.replace(/\s/g, '');
@@ -103,9 +103,10 @@
   const CODE = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
   let codeAt = 0, tune = '';
   function key(n) {
+    Stage.wall(3);
     Lights.wave(innerWidth * ((n - 0.5) / 8), innerHeight * 0.55, 1.2);
     tune = (tune + n).slice(-7);
-    if (tune === '1155665') { tune = ''; setTimeout(() => { weather('stars'); Stage.play('star', undefined, { hold: 5 }); find('twinkle'); }, 500); }
+    if (tune === '1155665') { tune = ''; setTimeout(() => { weather('stars'); Stage.play('star', undefined, { hold: 6 }); find('twinkle'); }, 500); }
   }
   addEventListener('keydown', (e) => {
     if (e.key === 'Escape') { if (game) endGame(); goHome(); lightsOn(); land(); typed = ''; if (Stage.busy) Stage.release(); return; }
@@ -123,7 +124,7 @@
   // ---------- 3. virvutė: diena ir naktis ----------
   {
     const cord = $('#cord'), path = cord.querySelector('path'), knob = cord.querySelector('circle');
-    const n = 9, L = Math.min(104, innerHeight * 0.13), seg = L / (n - 1);
+    const n = 9, L = Math.min(104, innerHeight * 0.12), seg = L / (n - 1);
     const pts = Array.from({ length: n }, (_, i) => ({ x: 0, y: i * seg, px: 0, py: i * seg }));
     let drag = null, frame = 0, rest = 0, pulled = false;
     const render = () => {
@@ -160,25 +161,29 @@
       if (pulled) { pulled = false; return; }
       drag = { x: 0, y: L + 42 }; wake(); setTimeout(() => { drag = null; wake(); pull(); }, e.detail ? 130 : 200);
     });
+    let was = 0;
     addEventListener('pointermove', (e) => {                             // pelė užkliudo virvutę
+      const step = e.clientX - was; was = e.clientX;
       if (drag || calm.matches || e.pointerType !== 'mouse') return;
       const r = cord.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
-      if (y < L + 20 && Math.abs(x) < 26 && Math.abs(e.movementX) > 1) { const i = Math.max(1, Math.min(n - 1, Math.round(y / seg))); pts[i].x += Math.max(-9, Math.min(9, e.movementX * 0.5)); wake(); }
+      if (y < L + 20 && Math.abs(x) < 26 && Math.abs(step) > 1) { const i = Math.max(1, Math.min(n - 1, Math.round(y / seg))); pts[i].x += Math.max(-9, Math.min(9, step * 0.5)); wake(); }
     }, { passive: true });
     render(); if (!calm.matches) { pts[n - 1].px = -5; wake(); }
   }
 
   // ---------- 4. palaikyk lemputes ----------
   {
-    let start = null, timer = 0;
-    const cancel = () => { clearInterval(timer); if (start) Lights.pull(start.x, start.y, 0); start = null; };
+    // tik pradžios ekrane ir apačioje, kad kitur netrukdytų žymėti teksto
+    let start = null, timer = 0, shown = false;
+    const cancel = () => { clearInterval(timer); if (start) Lights.pull(start.x, start.y, 0); start = null; if (shown) Stage.release(); shown = false; };
     addEventListener('pointerdown', (e) => {
-      if (isControl(e.target) || e.button > 0 || root.classList.contains('dark')) return;
+      if (isControl(e.target) || e.button > 0 || Stage.busy || game || root.classList.contains('dark') || !e.target.closest('.hero, footer')) return;
       cancel(); start = { x: e.clientX, y: e.clientY, t: performance.now() };
       timer = setInterval(() => {
         const v = Math.min(1, (performance.now() - start.t - 350) / 1500);
+        if (v > 0 && !shown) { shown = true; Stage.play('word', undefined, { hold: 0, dur: 0.3 }); }
         if (v > 0) Lights.pull(start.x, start.y, v * v);
-        if (v >= 1) { const s = start; cancel(); Lights.blast(s.x, s.y); if (navigator.vibrate) navigator.vibrate(60); find('nova'); }
+        if (v >= 1) { const s = start; shown = false; cancel(); Stage.play('word', undefined, { hold: 3.2, dur: 0.6 }); Lights.blast(s.x, s.y); if (navigator.vibrate) navigator.vibrate(60); find('nova'); }
       }, 30);
     });
     addEventListener('pointermove', (e) => { if (start && Math.hypot(e.clientX - start.x, e.clientY - start.y) > 34) cancel(); }, { passive: true });
@@ -192,14 +197,14 @@
   function blackout() {
     if (root.classList.contains('dark')) return;
     torch({ clientX: mouse.x, clientY: mouse.y });
-    root.classList.add('dark'); Lights.power(0.9);
+    root.classList.add('dark');
     addEventListener('pointermove', torch, { passive: true }); addEventListener('pointerdown', torch, { passive: true });
     darkTimer = setTimeout(lightsOn, 45000);
     find('blackout');
   }
   function lightsOn() {
     if (!root.classList.contains('dark')) return;
-    clearTimeout(darkTimer); root.classList.remove('dark'); Lights.power(1); Lights.wave(...mid(), 1.5);
+    clearTimeout(darkTimer); root.classList.remove('dark');
     removeEventListener('pointermove', torch); removeEventListener('pointerdown', torch);
   }
   $('#brand').addEventListener('click', () => {
@@ -209,12 +214,17 @@
   });
 
   // ---------- 6. papurtyk ----------
-  const drop = () => { Lights.fall(); find('shake'); };
+  const drop = () => { Stage.wall(4.6); setTimeout(() => Lights.fall(), 500); find('shake'); };
   {
-    let dir = 0, turns = [], seen = 0, last = 0;
+    let dir = 0, turns = [], seen = 0, last = 0, was = null;
+    addEventListener('pointerdown', (e) => { was = e.clientX; }, { passive: true });
     addEventListener('pointermove', (e) => {
-      if (game || $('dialog[open]') || root.classList.contains('dark') || Math.abs(e.movementX) < 14) return;
-      const d = Math.sign(e.movementX), t = performance.now();
+      if (was === null) was = e.clientX;
+      const step = e.clientX - was;                                      // telefonai „movementX“ skaičiuoja nevienodai
+      if (Math.abs(step) < 14) return;
+      was = e.clientX;
+      if (game || Stage.busy || $('dialog[open]') || root.classList.contains('dark')) return;
+      const d = Math.sign(step), t = performance.now();
       if (d !== dir) { dir = d; turns = [...turns.filter((v) => t - v < 1100), t]; if (turns.length >= 7) { turns = []; drop(); } }
     }, { passive: true });
     if (window.DeviceMotionEvent && !DeviceMotionEvent.requestPermission) addEventListener('devicemotion', (e) => {
@@ -228,20 +238,20 @@
   {
     let idle = 0, asleep = false, left = 0;
     const nap = () => {
-      if (document.hidden || Stage.busy || game || $('dialog[open]') || root.classList.contains('dark')) { wake(); return; }
-      asleep = true; Lights.power(0.55); Lights.speed(0.35); Stage.play('say', 'z z z', { hold: 0, dur: 3, mode: 'sleep' });
+      if (document.hidden || Stage.busy || game || $('dialog[open]') || root.classList.contains('dark') || scrollY > innerHeight * 0.5) { wake(); return; }     // skaitančio žemiau netrukdo
+      asleep = true; Lights.speed(0.35); Stage.play('say', 'z z z', { hold: 0, dur: 3, mode: 'sleep' });
     };
     const wake = () => {
       clearTimeout(idle); idle = setTimeout(nap, 60000);
       if (!asleep) return;
-      asleep = false; Lights.power(1); Lights.speed(1); Stage.release(); Lights.wave(mouse.x, mouse.y, 1.3); find('sleep');
+      asleep = false; Lights.speed(1); Stage.release(); find('sleep');
     };
     for (const t of ['pointermove', 'pointerdown', 'keydown', 'scroll', 'touchstart']) addEventListener(t, wake, { passive: true });
     wake();
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) { left = performance.now(); document.title = '○ ' + SITE.studio; return; }
       document.title = '● ' + SITE.studio; setTimeout(() => { document.title = SITE.studio; }, 2500);
-      if (left && performance.now() - left > 2500) { Lights.wave(...mid(), 1.5); find('away'); }
+      if (left && performance.now() - left > 2500) find('away');
     });
   }
 
@@ -377,9 +387,9 @@
     if (falling || calm.matches) { find('gravity'); return; }
     if (box.open) box.close();
     if (Stage.busy) Stage.release();
-    Lights.fall(); find('gravity');
+    find('gravity');
     const floor = innerHeight;
-    const things = $$('.brand, nav a, #open, .lang, .lead h1, .mine, .go, .lead .take, .fx button, .hero .switch, .hint, .head, .name span, .big, .text .files > *, .get > *, .else h2, .devs button, .text .note, .tilt, .shot figcaption, .phones img, .steps li.on > *, .sheet h3, .list h4, .list p, .count li, .install h2, .fold, .row i, .small p')
+    const things = $$('.brand, .tools, .mine, .half > *, .bar .logo, .bar .go, .head, .big, .devs button, .get, .tile, .intro .name, .intro .go, .paint > *, .facts li, .ruler h3, .chips button, .rule > div, .screen, .show.wide, .cups > *, .fold, .row i, .small p')
       .map((el) => ({ el, r: el.getBoundingClientRect() })).filter(({ r }) => r.width && r.bottom > 0 && r.top < floor)
       .map(({ el, r }) => ({ el, r, x: 0, y: 0, a: 0, vx: (Math.random() - 0.5) * 260, vy: -Math.random() * 260, va: (Math.random() - 0.5) * 110, wait: Math.random() * 0.5 }));
     things.forEach((o) => { o.el.style.transition = 'none'; o.el.classList.add('falling'); });
@@ -423,15 +433,16 @@
   let sky = '', skyTimer = 0;
   function weather(name) {
     clearTimeout(skyTimer);
-    if (Stage.busy) Stage.release();
-    Lights.ambient(name); skyTimer = setTimeout(() => Lights.ambient(sky), 25000);
+    Stage.play('word', undefined, { hold: 9, dur: 0.8 });
+    Lights.ambient(name); skyTimer = setTimeout(() => Lights.ambient(sky), 11000);
   }
   {
     const d = new Date(), h = d.getHours(), day = d.getDate(), month = d.getMonth() + 1;
     if (month === 12 && day >= 24 && day <= 26) sky = 'snow';
     if (h < 5) { sky = 'stars'; setTimeout(find, 5000, 'night'); }
     Lights.ambient(sky);
-    if (month === 1 && day === 1) setTimeout(() => { Stage.play('say', String(d.getFullYear()), { hold: 5 }); fireworks(12, true); }, 2600);
+    if (month === 1 && day === 1 && store.get('year') !== String(d.getFullYear())) setTimeout(() => {       // vieną kartą per Naujuosius
+      store.set('year', String(d.getFullYear())); Stage.play('say', String(d.getFullYear()), { hold: 3.5 }); fireworks(8, true); }, 2600);
   }
 
   // ---------- nuoroda su žinute: purelogic.fun/#say=labas ----------

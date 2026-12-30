@@ -3,7 +3,7 @@
 // Pavadinimai mygtukuose paimami iš pačių žingsnių tekstų (tai, kas juose parašyta kabutėse)
 // ============================================================================
 const Guide = (() => {
-  const guide = $('#guide'), stage = $('#stage'), dialog = $('#next'), home = guide.parentElement, after = guide.nextElementSibling, prev = $('#prev'), fwd = $('#fwd');
+  const guide = $('#guide'), stage = $('#stage'), dialog = $('#next'), home = guide.parentElement, prev = $('#prev'), fwd = $('#fwd');
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   let sys = 'iPhone', app = 'SoundZ', portable = false, at = 0, seen = false, held = false, file = null;
 
@@ -97,9 +97,9 @@ const Guide = (() => {
   $('#again').addEventListener('click', () => { dialog.classList.remove('scan'); $('#again').textContent = Site.t('again'); });
   prev.addEventListener('click', () => { show(at - 1); dialog.scrollTop = 0; });
   fwd.addEventListener('click', () => { if (at === list().length - 1) dialog.close(); else { show(at + 1); dialog.scrollTop = 0; } });
-  dialog.addEventListener('close', () => { if (dialog.open) return; home.insertBefore(guide, after); portable = false; held = false; app = 'SoundZ'; sys = Device.pick; draw(); });
+  dialog.addEventListener('close', () => { if (dialog.open) return; home.append(guide); portable = false; held = false; app = 'SoundZ'; if (STEPS[Device.pick]) sys = Device.pick; draw(); });
   dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
   Site.onLanguage(draw);
-  return { open, set(system) { sys = system; app = 'SoundZ'; portable = false; held = false; draw(); } };
+  return { open, set(system) { if (!STEPS[system]) return; sys = system; app = 'SoundZ'; portable = false; held = false; draw(); } };
 })();
 Device.onPick((d) => Guide.set(d));
