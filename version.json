@@ -1,40 +1,5 @@
 {
-  "soundz": {
-    "android": {
-      "v": "2.1",
-      "big": true,
-      "at": "2026-12-30",
-      "url": "https://purelogic.fun/#download",
-      "text": "Visi „Spotify“ grojaraščiai persikelia iš karto, naujos temos, metų „SoundZ Wrapped“, prisijungimas su Google.",
-      "en": "All Spotify playlists move over at once, new themes, SoundZ Wrapped for the year and signing in with Google.",
-      "apk": {
-        "url": "https://github.com/d0fkaaa/purelogic/releases/download/soundz-2.1/SoundZ-2.1.apk",
-        "sha256": "07a86b19d315b097c77b920f3795e93ba267b4adbf021cbd871545b13225da3d",
-        "size": 18106769,
-        "sig": "ZYGaCXh4HABVcVlv5WoM/Ggp7RV6EA9teRILtFBCUQqwq7/nxfR4MifDYZVFNYDLAgG9EtPGSPbmiHCuFbDJAA=="
-      }
-    },
-    "windows": {
-      "v": "2.1.0",
-      "big": true,
-      "at": "2026-12-30",
-      "url": "https://purelogic.fun/#download",
-      "text": "Visi „Spotify“ grojaraščiai persikelia iš karto, naujos temos, metų „SoundZ Wrapped“, prisijungimas su Google.",
-      "en": "All Spotify playlists move over at once, new themes, SoundZ Wrapped for the year and signing in with Google.",
-      "setup": {
-        "url": "https://github.com/d0fkaaa/purelogic/releases/download/soundz-2.1/SoundZ-Setup-2.1.exe",
-        "sha256": "68ff965111b5d3c461350fcf209dcb4c5e9025819f6ba38661cff8d2ae1cf053",
-        "size": 77440032,
-        "sig": "UWTZAfMflm+CupeWvQJB7vIBihWBXO3vwcw6NDVG8tebxc6imY20i0ffkp24Di7XSqqZIxtwM8cFCsF4PzorAA=="
-      },
-      "portable": {
-        "url": "https://github.com/d0fkaaa/purelogic/releases/download/soundz-2.1/SoundZ-Portable-2.1.exe",
-        "sha256": "351e7bf52751e932d85218c307a63c96670d7a9538d0717fe9585d961370ad2f",
-        "size": 77219492,
-        "sig": "NxUWRYUZ3vFpcoVWPoYo4l4QuDEvZtYCW33ieN4smVURzNbAKQvE+FLBwo1q1fAiwH8j0j0+4IazNti+ijVKDQ=="
-      }
-    }
-  },
+  "soundz": {},
   "lumiqo": {
     "android": {
       "v": "2.1",
