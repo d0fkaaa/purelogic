@@ -138,7 +138,7 @@ try { if ((localStorage.getItem('lang') || 'en') !== 'en') document.documentElem
   <section class="app pink" id="soundz">
     <div class="intro">
       <h2 class="name">SoundZ</h2>
-      <div><p class="big" data-t="sP">A free music player without ads. Paste a link to your playlist and your music moves in.</p><a class="go" href="#download"><span data-t="download">Download</span><i class="down" aria-hidden="true"></i></a></div>
+      <div><p class="big" data-t="sP">A free music player without ads. Paste a link to your playlist and your music moves in.</p><a class="go" href="soundzonline/"><span data-t="web">Open in the browser</span><i class="out" aria-hidden="true"></i></a></div>
     </div>
     <div class="paint">
       <div class="show" id="show"><img src="img/soundz-1.webp" width="1360" height="871" alt="SoundZ" loading="lazy"></div>
@@ -152,14 +152,13 @@ try { if ((localStorage.getItem('lang') || 'en') !== 'en') document.documentElem
     <ul class="facts">
       <li><h3 data-t="sF1t">Move in with one link</h3><p data-t="sF1d">Paste a playlist link from YouTube, SoundCloud or Deezer. All your Spotify playlists move over at once through Exportify, a free website that SoundZ opens for you.</p></li>
       <li><h3 data-t="sN1t">Phone and computer play together</h3><p data-t="sN1d">Music plays on the computer, and you change songs and volume from your phone. It also works the other way round.</p></li>
-      <li><h3 data-t="sA7t">In the car</h3><p data-t="sA7d">On the Android Auto screen SoundZ looks much like on the phone: your covers, playlists, downloaded songs and voice search.</p></li>
+      <li><h3 data-t="sF5t">Finds the song you mean</h3><p data-t="sF5d">SoundZ searches SoundCloud, YouTube and YouTube Music at once. The original song comes first, remixes and covers wait below.</p></li>
     </ul>
     <div class="folds">
       <details class="fold">
         <summary data-t="more">What else it can do</summary>
         <ul class="list">
           <li><h4 data-t="sTt">Themes you earn</h4><p data-t="sTd">Some themes open when you listen more, others only in winter or spring. SoundZ reminds you before a season ends. None of them cost money.</p></li>
-          <li><h4 data-t="sF5t">Finds the song you mean</h4><p data-t="sF5d">SoundZ searches SoundCloud, YouTube and YouTube Music at once. The original song comes first, remixes and covers wait below.</p></li>
           <li><h4 data-t="sF3t">No silence between songs</h4><p data-t="sF3d">The next song starts while the last one is still fading out. You choose how long they overlap.</p></li>
           <li><h4 data-t="sF7t">Slowed. Nightcore. One press.</h4><p data-t="sF7d">The same song can play slow and deep or fast and high. You can also set the speed and pitch yourself.</p></li>
           <li><h4 data-t="sF6t">Music that does not stop</h4><p data-t="sF6d">When the queue ends, SoundZ keeps playing similar songs.</p></li>
@@ -168,10 +167,8 @@ try { if ((localStorage.getItem('lang') || 'en') !== 'en') document.documentElem
           <li><h4 data-t="sA2t">Your sound</h4><p data-t="sA2d">Ready equalizer presets, more bass, a wider space and left and right balance.</p></li>
           <li><h4 data-t="sA5t">SoundZ Wrapped</h4><p data-t="sA5d">Every December you see how long and why you listened, and your top 10 songs and artists.</p></li>
           <li><h4 data-t="sA3t">On your phone</h4><p data-t="sA3d">Swipe the cover to change the song. When you unplug the headphones, the music pauses by itself.</p></li>
-          <li><h4 data-t="sA4t">On your computer</h4><p data-t="sA4d">A small player stays above other windows, and the music can go on after you close the big one.</p></li>
           <li><h4 data-t="sA6t">Private listening</h4><p data-t="sA6d">Songs you play this way do not appear in your history or statistics.</p></li>
         </ul>
-        <p class="note" data-t="macOld">The Mac version is still 1.1, so it does not have everything described here yet.</p>
       </details>
       <details class="fold">
         <summary data-t="start">How to start</summary>
@@ -184,7 +181,6 @@ try { if ((localStorage.getItem('lang') || 'en') !== 'en') document.documentElem
       <details class="fold">
         <summary data-t="facts">Good to know</summary>
         <ul class="list">
-        <li><h4 data-t="kSystem">System</h4><p><span data-t="reqA">Needs Android 7.0 or newer.</span> <span data-t="reqW">Needs 64-bit Windows 10 or newer.</span> <span data-t="reqM">Needs macOS 11 or newer.</span></p></li>
         <li><h4 data-t="kAccount">Account</h4><p data-t="fAccount">Not required. One account works in both apps. What you save is kept on our server, so you will find it on another device too.</p></li>
         <li><h4 data-t="kNet">Internet</h4><p data-t="sNet">Required, because the music comes from SoundCloud and YouTube.</p></li>
         <li><h4 data-t="kPerm">Permissions</h4><p data-t="sPerm">Notifications, so you can control the music from the lock screen. The microphone is not needed.</p></li>
@@ -304,7 +300,6 @@ try { if ((localStorage.getItem('lang') || 'en') !== 'en') document.documentElem
           <details class="fold"><summary data-t="q4">Is there an iPhone version?</summary><p data-t="r4">Yes, in the browser. Open it in Safari, add it to the home screen and it works like an app. There is no App Store version yet.</p></details>
           <details class="fold"><summary data-t="q5">What do you know about me?</summary><p data-t="r5">Without an account, nothing. If you create one, our server keeps your email and what the apps save: playlists, themes, listening statistics and your lights. The names of your devices and a link code are kept too, so they can find each other. You can delete it all in the app. If you choose a city in Lumiqo, the app asks open-meteo.com for its weather. If you control one device from another, the commands pass through our server encrypted and are not stored. There are no ads and no tracking. This page only remembers your language, colours and found secrets in your own browser.</p></details>
           <details class="fold"><summary data-t="q6">How do I get a new version?</summary><p data-t="r6">The app tells you by itself. Press the button and it downloads and installs the new version. If you still have 2.0 or older, do it by hand once: download the new version here and install it over the old one.</p></details>
-          <details class="fold"><summary data-t="q9">How do I turn on Android Auto?</summary><p data-t="r9">SoundZ needs your permission once, because it is not from Google Play. Open the Android Auto settings on your phone, press the version ten times, then open the developer settings in the ⋮ menu and turn on “Unknown sources”. The same steps are in the SoundZ settings, under “Automobilis”.</p></details>
           <details class="fold"><summary data-t="q7">What will you make next?</summary><p data-t="r7">We will show it here when it is ready. It will make some other everyday job simpler.</p></details>
           <details class="fold"><summary data-t="q8">Can I play with the lights on this page?</summary><p data-t="r8">Yes. Press them, type a word or pull the cord at the top. There are also 16 secrets hidden here.</p></details>
         </div>

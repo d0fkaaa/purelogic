@@ -11,8 +11,8 @@ const root = document.documentElement;
 
 // ---------- įrenginys: iš kur žiūrima svetainė ----------
 const Device = (() => {
-  const ua = navigator.userAgent, SYSTEMS = ['iPhone', 'Android', 'Windows', 'Mac', 'Web'], listeners = [];
-  const name = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? 'iPhone' : /Android/.test(ua) ? 'Android' : /Macintosh/.test(ua) ? 'Mac' : /Windows/.test(ua) ? 'Windows' : '';
+  const ua = navigator.userAgent, SYSTEMS = ['iPhone', 'Android', 'Windows', 'Mac', 'Web'].filter((s) => s !== 'Mac' || Object.values(SITE.downloads).some((a) => a.files.some((f) => f.system === s))), listeners = [];
+  const name = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? 'iPhone' : /Android/.test(ua) ? 'Android' : /Macintosh/.test(ua) ? (SYSTEMS.includes('Mac') ? 'Mac' : 'Web') : /Windows/.test(ua) ? 'Windows' : '';
   let pick = name || 'Windows';
   return { SYSTEMS, name, get pick() { return pick; }, set(s) { pick = s; listeners.forEach((fn) => fn(s)); }, onPick(fn) { listeners.push(fn); fn(pick); } };
 })();
@@ -52,7 +52,7 @@ const Site = (() => {
     const app = SITE.downloads[box.dataset.app], system = Device.pick, files = SITE.downloadsReady ? app.files.filter((d) => d.system === system && d.note !== 'portable') : [];
     const quiet = (text, href, fn) => { const a = tag('a', text); a.href = href; if (fn) a.addEventListener('click', fn); return a; };
     const main = tag('a'), others = [];
-    let label = texts.tryW, about = app.web.replace(/^/, 'purelogic.fun/').replace(/\/$/, '');
+    let label = app.files.length ? texts.tryW : texts.web, about = app.web.replace(/^/, 'purelogic.fun/').replace(/\/$/, '');
     if (files.length) {
       const d = files[0];
       label = texts.download; about = `${d.system}${d.system === 'Mac' ? ' (M1+)' : ''}, ${weight(d)}`;
@@ -71,7 +71,7 @@ const Site = (() => {
   }
   // visi failai vienoje vietoje, su kodais patikrai
   function drawAll() {
-    $('#codes').replaceChildren(...Object.values(SITE.downloads).map((app) => tag('div', '', tag('h4', `${app.name} ${app.version}`), ...app.files.map((d) => {
+    $('#codes').replaceChildren(...Object.values(SITE.downloads).filter((app) => app.files.length).map((app) => tag('div', '', tag('h4', `${app.name} ${app.version}`), ...app.files.map((d) => {
       const note = d.note === 'setup' ? texts.setup : d.note === 'portable' ? texts.portable : d.note, a = tag('a', d.system);
       a.href = address(d); a.download = d.file; a.addEventListener('click', next(app, d));
       return tag('p', '', a, tag('small', `${note}, ${weight(d)}`), tag('code', d.sha));
