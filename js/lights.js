@@ -277,7 +277,7 @@ void main() {
       const end = smooth(clamp((49 - (age + far)) / 6, 0, 1)), a = Math.abs(u) % 5, b = Math.abs(v) % 5;
       return end * (a === 0 && b === 0 ? 1 + clamp(1 - age / 9, 0, 1) : a === 0 || b === 0 ? 0.2 + 0.6 * clamp(1 - age / 7, 0, 1) : 0);
     } }),
-    // SoundZ
+    // plokštelė
     disc: () => ({ light: (x, y, t) => {
       const r = Math.hypot(x, y) / 0.5, an = Math.atan2(y, x) + t * 0.9;
       if (r > 1.02 || r < 0.05) return 0;

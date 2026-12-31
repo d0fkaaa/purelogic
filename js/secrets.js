@@ -62,7 +62,6 @@
     [list('coffee kava kaffee cafe caffe kaffe kahve kahvi kohv'), () => Stage.play('cup', undefined, { hold: 7 })],
     [list('snow sniegas'), () => weather('snow')],
     [list('rain matrix lietus'), () => weather('rain')],
-    [list('soundz'), () => Stage.play('disc', undefined, { hold: 8 })],
     [list('lumiqo'), () => { Stage.play('tree', undefined, { hold: 8 }); fireworks(4, true); }],
     [list('dark tamsa'), () => blackout()],
     [list('light sviesa day diena'), () => Day.flip(...mid())],

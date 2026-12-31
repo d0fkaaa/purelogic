@@ -66,7 +66,7 @@ const Site = (() => {
     const sign = tag('i'); sign.className = files.length ? 'down' : 'out'; sign.setAttribute('aria-hidden', 'true');
     main.append(tag('span', label), sign);
     const line = tag('p', '', tag('span', about), ...others), pic = new Image(); line.className = 'also';
-    const phone = PHONES.includes(system); pic.src = `img/${app.name.toLowerCase()}-${phone ? (app.name === 'SoundZ' ? 'phone' : 'tree') : app.name === 'SoundZ' ? '1' : 'pc'}.webp`; pic.alt = ''; pic.className = phone ? 'phone' : 'screenshot';
+    const phone = PHONES.includes(system); pic.src = `img/${app.name.toLowerCase()}-${phone ? 'tree' : 'pc'}.webp`; pic.alt = ''; pic.className = phone ? 'phone' : 'screenshot';
     box.replaceChildren(tag('div', '', tag('h3', app.name), tag('p', texts[app.what]), main, line), pic);
   }
   // visi failai vienoje vietoje, su kodais patikrai
@@ -181,15 +181,7 @@ const swap = async (box, src) => {
   setTimeout(() => { while (box.children.length > 1) box.firstElementChild.remove(); box.firstElementChild.classList.remove('fresh'); }, 450);
 };
 
-// ---------- „Nudažyk visą grotuvą“ ----------
-$('#paints').addEventListener('click', (e) => {
-  const b = e.target.closest('button'); if (!b) return;
-  $$('#paints button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-  swap($('#show'), `img/soundz-${b.dataset.pic}.webp`);
-});
-
-// ---------- „Kartu dar geriau“: paspaudus groti, plytelė šviečia pagal muziką ----------
-$('#jam').addEventListener('click', () => { const on = $('#duo').classList.toggle('on'); $('#jam').setAttribute('aria-pressed', String(on)); });
+// ---------- savaitė: pažymėta šios dienos juostelė ----------
 $('#week').children[(new Date().getDay() + 6) % 7].className = 'on';
 
 // ---------- „jei, tada, kitaip“: paspausk, kas vyksta namuose, ir pažiūrėk, ką padarys šviesos ----------
